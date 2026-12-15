@@ -155,7 +155,7 @@ test('published bytes, track membership, seed episodes, service coverage and pro
       assert.ok(e.userMessage.length>=140 && e.userMessage.length<=(i?210:220));
       assert.deepEqual(e.assertions[0],{type:'app_evolved',value:i+1});
       assert.equal(e.assertions[1].type,'service_integrated');
-      if(single || i===1) assert.deepEqual(e.assertions[1].value,single?seed.apps[0]:c.apps);
+      if(single || i===1) assert.deepEqual(e.assertions[1].value,single&&seed.apps.length===1?seed.apps[0]:c.apps);
     }
     const [a,b]=seed.episodeGroups?.map((g:any)=>g.episodes)??[seed.episodes,seed.episodes];
     const find=(group:any[],kind:string)=>group.find(e=>e.kind===kind);
@@ -165,6 +165,17 @@ test('published bytes, track membership, seed episodes, service coverage and pro
     };
     counts[seed.caseType]=(counts[seed.caseType]??0)+1;
     same(eps[1],find(a,'submit'));
+    if(!seed.episodeGroups){
+      for(const check of eps[1].assertions){
+        const svc=check.type==='appworld_db_changed'?check.value:check.type==='appworld_api_called'&&check.value.includes('.')?check.value.split('.')[0]:null;
+        if(svc)assert.ok(prompt.split(' app where')[0].includes(svc),c.id);
+      }
+      if(seed.caseType==='multi_tool'||single&&seed.apps.length>1){
+        const initial=seed.apps.filter((s:string)=>prompt.split(' app where')[0].includes(s));
+        for(const svc of patches[0].assertions[1].value)assert.ok(patches[0].userMessage.includes(svc),c.id);
+        assert.equal(patches[0].userMessage.startsWith('Merge '),initial.length<seed.apps.length,c.id);
+      }
+    }
     same(eps.at(-1),find(b,'reopen')??find(a,'reopen'));
     if (seed.episodeGroups) {
       same(eps[2],find(a,'revise'));
@@ -202,7 +213,7 @@ test('published bytes, track membership, seed episodes, service coverage and pro
 });
 
 test('only transport and provider failures are retryable, including nested evidence', () => {
-  for (const error of ['HTTP 408','HTTP 429','HTTP 500','HTTP 502','HTTP 503','HTTP 504','transient 501','failed 529: busy','ETIMEDOUT','ECONNRESET','ECONNREFUSED','EAI_AGAIN','ENOTFOUND','fetch failed','socket hang up','timed out after 300ms','HTTP request deadline exceeded','Job abc timed out','rate-limit']) {
+  for (const error of ['HTTP 408','HTTP 529','HTTP 500: orchestrator model request timed out after 60000ms','HTTP 429','HTTP 500','HTTP 502','HTTP 503','HTTP 504','transient 501','failed 529: busy','ETIMEDOUT','ECONNRESET','ECONNREFUSED','EAI_AGAIN','ENOTFOUND','fetch failed','socket hang up','timed out after 300ms','HTTP request deadline exceeded','Job abc timed out','rate-limit']) {
     assert.ok(isTransientApiFailure({status:'failed',error}),error);
     assert.ok(isTransientApiFailure({groups:[{error}]}));
     assert.ok(isTransientApiFailure({groups:[{episodes:[{error}]}]}));
@@ -211,7 +222,7 @@ test('only transport and provider failures are retryable, including nested evide
     assert.ok(!isTransientApiFailure({groups:[{episodes:[{assertions:[{passed:true,message:error}]}]}]}));
   }
   assert.equal(isTransientApiFailure(null),false);
-  for (const error of ['/agent/action: HTTP 500: native result review rejected: empty playlist','/agent/action: HTTP 500: agent agents.action rejected: ambiguous request','/agent/action: HTTP 502: grounded action did not pass verification: missing entity','/agent/run: HTTP 502: Preview Designer Agent failed to produce a valid preview after 3 attempt(s)','HTTP 500: orchestrator model did not return JSON','orchestrator model did not return JSON','patch failed validation','Generation did not return an app_created package','visible result missing grounded entity','appworld api create_note not called','HTTP 400','HTTP 422']) {
+  for (const error of ['HTTP 500: Bad escaped character in JSON at position 10','HTTP 500: agent agents.app exceeded handoff limits','/agent/run: HTTP 500: orchestrator output missing route for agent_turn_1','HTTP 500: orchestrator output must include exactly 3 routes','/agent/action: HTTP 500: native result review rejected: empty playlist','/agent/action: HTTP 500: agent agents.action rejected: ambiguous request','/agent/action: HTTP 502: grounded action did not pass verification: missing entity','/agent/run: HTTP 502: Preview Designer Agent failed to produce a valid preview after 3 attempt(s)','HTTP 500: orchestrator model did not return JSON','orchestrator model did not return JSON','patch failed validation','Generation did not return an app_created package','visible result missing grounded entity','appworld api create_note not called','HTTP 400','HTTP 422']) {
     assert.equal(isTransientApiFailure({status:'failed',groups:[{episodes:[{error}]}]}),false,error);
   }
 });
@@ -237,6 +248,12 @@ test('parallel resume retains completed reports and retries transient and interr
   const report=await runParallel(parseParallelArgs([...args,'--resume']));
   assert.equal(report.resumedCompletedCases,2);
   assert.equal(report.retriedApiFailureCases,2);
+  assert.equal(report.failedApiAttempts,2);
+  for(const {worker} of report.results.slice(2)){
+    const remaining=await fs.readdir(worker.storage);
+    for(const f of ['worker.json','worker.log','runtime.log'])assert.ok(remaining.includes(f));
+    for(const f of ['world','snapshots','apps','evaluations','runtime.db','runtime.db-shm','runtime.db-wal'])assert.ok(!remaining.includes(f));
+  }
   assert.equal(report.comparable,false);
   assert.deepEqual(report.results.slice(0,2),saved.slice(0,2));
   assert.deepEqual(report.results.map((r:any)=>r.status),['passed','failed','skipped','skipped']);
@@ -275,4 +292,48 @@ test('concurrent resume keeps every score and links worker evidence without dupl
     assert.equal((await read(path.join(out,episode.episodeFile))).response.id,r.id);
   }
   await assert.rejects(fs.access(path.join(out,'workers')),/ENOENT/);
+});
+
+test('a completed managed worker interrupted before compaction resumes without re-executing',async()=>{
+  const out=path.join(tmp,'compact'), cases=path.join(tmp,'compact.json');
+  const id=smoke.id, child=path.join(out,'cases',id), dir=path.join(child,id,'group-1');
+  await fs.mkdir(dir,{recursive:true});
+  await fs.writeFile(cases,JSON.stringify([smoke]));
+  const payload='x'.repeat(2_000_000);
+  const appPackage={manifest:{appId:'notes',version:'0.1.0'},ui:payload,frontend:payload};
+  const execution={model:'offline',harness:'native'};
+  const assertions=[{type:'appworld_api_called',value:'create_note',passed:true}];
+  const changes=[{appName:'simple_note',delta:1}];
+  const group={appId:'notes',execution,passed:true,episodes:[
+    {id:'open',kind:'open',passed:true,assertions:[{type:'input_available',passed:true}]},
+    {id:'action',kind:'submit',passed:true,assertions,response:{
+      appPackage,trace:[{agent:'orchestrator',status:'ok',output:payload}],toolDbChanges:changes,
+      toolResults:{'appworld.simple_note.create_note#1':{result:payload}}}},
+  ]};
+  const config={evaluator:'behavior',nativeInteraction:'legacy',isolationEvidence:{runId:'existing'}};
+  const result={id,split:'dev',elapsedMs:100,status:'passed',groups:[group]};
+  await fs.writeFile(path.join(child,'report.json'),JSON.stringify({configuration:config,results:[result]}));
+  await fs.writeFile(path.join(dir,'generation.json'),JSON.stringify({execution,appPackage}));
+  const intermediate=[path.join(child,'report.partial.json'),path.join(child,id,'http-0001.json')];
+  for(const f of intermediate)await fs.writeFile(f,payload);
+  for(const d of ['api_docs','base_dbs'])await fs.mkdir(path.join(tmp,'data',d),{recursive:true});
+  const args=['--resume','--cases',cases,'--out',out,'--model','offline','--evaluator','behavior','--appworld-root',tmp,'--appworld-bin',process.execPath];
+  const report=await runParallel(parseParallelArgs(args));
+  assert.equal(report.resumedCompletedCases,1);
+  assert.equal(report.results[0].elapsedMs,100);
+  const persisted=await read(path.join(out,'report.json'));
+  const [open,action]=persisted.results[0].groups[0].episodes;
+  assert.equal(open.appVersion,'0.1.0');
+  assert.deepEqual(action.calledApis,['simple_note.create_note']);
+  assert.deepEqual(action.toolDbChanges,changes);
+  assert.deepEqual(action.assertions,assertions);
+  assert.deepEqual(action,await read(path.join(dir,'episode-2.json')));
+  assert.deepEqual((await read(path.join(dir,'generation.json'))).execution,execution);
+  assert.deepEqual((await read(path.join(child,id,'report.json'))).groups[0],await read(path.join(dir,'report.json')));
+  for(const f of intermediate)await assert.rejects(fs.access(f),/ENOENT/);
+  const files=await fs.readdir(child,{recursive:true,withFileTypes:true});
+  let size=0;
+  for(const f of files)if(f.isFile())size+=(await fs.stat(path.join(f.parentPath,f.name))).size;
+  assert.ok(size<100000);
+  assert.deepEqual((await runParallel(parseParallelArgs(args))).results,persisted.results);
 });

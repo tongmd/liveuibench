@@ -6,7 +6,7 @@ import path from 'node:path';
 import http from 'node:http';
 import {mapPool,parseParallelArgs} from '../scripts/liveuibench/parallel.js';
 import {lockResources} from '../scripts/liveuibench/resource-lock.js';
-import {parseArgs,runBenchmark} from '../scripts/liveuibench/run.js';
+import {compactEvidence,parseArgs,runBenchmark} from '../scripts/liveuibench/run.js';
 import {mockTransport} from '../scripts/liveuibench/mock-runtime.js';
 
 const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'liveui-parallel-test-'));
@@ -84,4 +84,29 @@ test('all shared-world scripted groups precede active evaluators and revision di
   assert.equal(calls.slice(0,firstDiagnostic).filter(x=>x==='/agent/query-state').length,2);
   assert.equal(calls.filter(x=>x==='/evaluator/run').length,2);
  }finally{await new Promise<void>(r=>server.close(()=>r()));}
+});
+
+test('managed port ranges have inclusive bounds and capacity for both listeners',()=>{
+ const args=['--model','test','--appworld-bin','./appworld','--appworld-root','./world'];
+ const bounds=(extra:string[])=>{
+  const {portMin,portMax}=parseParallelArgs([...args,...extra]);
+  return [portMin,portMax];
+ };
+ assert.deepEqual(bounds([]),[10000,30000]);
+ assert.deepEqual(bounds(['--port-range','16000-21999']),[16000,21999]);
+ for(const range of ['16000','10000-10002','9000-8000','0-1024','64000-65536','abc-def'])
+  assert.throws(()=>bounds(['--port-range',range]),/port-range/);
+});
+
+test('compact evidence retains versions, calls, execution and changes without raw payloads',async()=>{
+ const large='x'.repeat(2_000_000);
+ const execution={model:'test',harness:'native'};
+ const toolDbChanges=[{appName:'simple_note',delta:1}];
+ const raw={appPackage:{manifest:{appId:'notes',version:'0.1.2'},frontend:large,ui:large},
+  execution,trace:[{agent:'orchestrator',status:'ok',input:large,output:large}],toolDbChanges,
+  toolResults:{'appworld.spotify.like_song#1':{result:large},
+   'tool.mcp.call':{appworld:{appName:'simple_note',operationId:'create_note_notes_post',path:'/notes',method:'POST'},result:large}}};
+ const score=JSON.parse(JSON.stringify(compactEvidence(raw)));
+ assert.deepEqual(score,{appId:'notes',appVersion:'0.1.2',execution,trace:[{agent:'orchestrator',status:'ok'}],toolDbChanges,
+  calledApis:['spotify.like_song','simple_note.create_note']});
 });

@@ -398,6 +398,27 @@ function finish(seed, apps, task, steps, service = apps[0]) {
   };
 }
 
+const KNOWN_SERVICES = new Set(['amazon', 'file_system', 'gmail', 'phone', 'simple_note', 'splitwise', 'spotify', 'todoist', 'venmo']);
+function epServices(ep, fallbackApps) {
+  const services = new Set();
+  for (const {type, value} of ep.assertions) {
+    if (type === 'appworld_api_called' && value.includes('.')) {
+      const service = value.split('.')[0];
+      if (KNOWN_SERVICES.has(service)) services.add(service);
+    } else if (type === 'appworld_db_changed') {
+      if (KNOWN_SERVICES.has(value)) services.add(value);
+      else for (const left of KNOWN_SERVICES) {
+        const right = value.slice(left.length + 1);
+        if (value.startsWith(left + '_') && KNOWN_SERVICES.has(right)) {
+          services.add(left).add(right);
+          break;
+        }
+      }
+    }
+  }
+  return services.size ? [...services] : [fallbackApps[0]];
+}
+
 function requirement(seed) {
   const [topic, task, change, next] = single[seed.id];
   const service = seed.apps[0];
@@ -405,8 +426,14 @@ function requirement(seed) {
   const follow = get(seed.episodes, 'followup');
   const reopen = get(seed.episodes, 'reopen');
   const tag = companions.get(seed.id);
-  const steps = [open, copy(get(seed.episodes, 'submit')),
-    patch(1, tag ? [service] : service, `Update this same ${service} app so I can ${change}. Keep my saved records and existing controls. Let me enter the change and see its effect here.`),
+  const submit = get(seed.episodes, 'submit');
+  const stage0 = seed.apps.filter(s => epServices(submit, seed.apps).includes(s));
+  const initSvcs = stage0.length ? stage0 : [service];
+  const additions = seed.apps.filter(s => !initSvcs.includes(s));
+  const lead = additions.length ? `Merge ${names(additions)} into` : 'Update';
+  const integrated = tag || seed.apps.length > 1 ? seed.apps : service;
+  const steps = [open, copy(submit),
+    patch(1, integrated, `${lead} this same ${names(initSvcs)} app so I can ${change}. Keep my saved records and existing controls. Let me enter the change and see its effect here.`),
     copy(revise)];
   if (tag) {
     const apps = [service, 'simple_note'];
@@ -419,11 +446,12 @@ function requirement(seed) {
     return finish(seed, apps, task, [...steps, copy(reopen)]);
   }
   assert.equal(Boolean(next), Boolean(follow));
-  steps.push(patch(2, service, next
-    ? `Extend the same ${service} app so I can ${next}. Keep previous records and controls available and show the updated result in this workspace.`
-    : `Add a read-only review to this ${service} app for my ${topic}. Check my saved entries against ${service === 'file_system' ? 'live folder contents' : 'live account data'}, show their current details and history, and never duplicate or overwrite them.`),
-    follow ? copy(follow) : audit(topic, [service], reopen, revise), copy(reopen));
-  return finish(seed, seed.apps, task, steps);
+  const liveData = seed.apps.length > 1 ? 'live data' : service === 'file_system' ? 'live folder contents' : 'live account data';
+  steps.push(patch(2, integrated, next
+    ? `Extend the same ${names(seed.apps)} app so I can ${next}. Keep previous records and controls available and show the updated result in this workspace.`
+    : `Add a read-only review to this ${names(seed.apps)} app for my ${topic}. Check my saved entries against ${liveData}, show their current details and history, and never duplicate or overwrite them.`),
+    follow ? copy(follow) : audit(topic, seed.apps, reopen, revise), copy(reopen));
+  return finish(seed, seed.apps, task, steps, names(initSvcs));
 }
 
 function merge(seed) {
@@ -431,26 +459,23 @@ function merge(seed) {
   const {episodes, apps} = seed;
   const submit = get(episodes, 'submit'), revise = get(episodes, 'revise');
   const follow = get(episodes, 'followup'), reopen = get(episodes, 'reopen');
-  const services = ep => ep.assertions.flatMap(({type, value}) => {
-    if (type === 'appworld_db_changed') return [value];
-    if (type === 'appworld_api_called' && value.includes('.')) return [value.split('.')[0]];
-    return [];
-  });
-  const primary = services(submit)[0] ?? apps[0];
-  const required = new Set([primary, ...services(submit), ...services(revise)]);
-  // The unqualified batch uses several services even without per-service assertions.
-  const first = required.size === 1 ? apps : apps.filter(s => required.has(s));
-  assert.ok([...required].every(s => first.includes(s)));
-  const additions = first.filter(s => s !== primary);
+  const initialSvcs = apps.filter(s => epServices(submit, apps).includes(s));
+  const stage0 = initialSvcs.length ? initialSvcs : [apps[0]];
+  const required1 = new Set([...stage0, ...epServices(revise, apps)]);
+  const first = required1.size === stage0.length && stage0.length < apps.length
+    ? apps : apps.filter(s => required1.has(s));
+  assert.ok([...required1].every(s => first.includes(s)));
+  const additions1 = first.filter(s => !stage0.includes(s));
+  const start = additions1.length ? `Merge ${names(additions1)} into` : 'Evolve';
   const remaining = apps.filter(s => !first.includes(s));
   const lead = remaining.length ? 'Merge ' + names(remaining) + ' into this workspace' : 'Extend the merged workspace';
   return finish(seed, apps, task, [
     open, copy(submit),
-    patch(1, first, `Merge ${names(additions)} into this same ${primary} app so I can ${change}. Keep all records and controls here and show the linked results together.`),
+    patch(1, first, `${start} this same ${names(stage0)} app so I can ${change}. Keep all records and controls here and show the linked results together.`),
     copy(revise),
     patch(2, apps, `${lead} so I can ${next}. Keep every service connected, reconcile the results and retain my earlier records and controls.`),
     follow ? copy(follow) : audit('household expenses and chores', apps, reopen, revise), copy(reopen),
-  ], primary);
+  ], names(stage0));
 }
 
 function unify(seed) {

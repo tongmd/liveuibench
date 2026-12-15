@@ -12,6 +12,9 @@ const o:Options=config.options;
 const evidence=o.isolationEvidence!;
 const storage=evidence.storage;
 const env={...process.env,DOTENV_CONFIG_PATH:'/dev/null',HOST:'127.0.0.1',PORT:String(evidence.runtimePort),
+ // The runtime otherwise aborts provider requests at 60s, even when the
+ // managed HTTP request still has several minutes of its budget remaining.
+ LIVEUIAGENT_ORCHESTRATOR_TIMEOUT_MS:process.env.LIVEUIAGENT_ORCHESTRATOR_TIMEOUT_MS??String(o.timeoutMs),
  DB_PATH:path.join(storage,'runtime.db'),GENERATED_APPS_DIR:path.join(storage,'apps'),
  LIVEUI_EVALUATION_DIR:path.join(storage,'evaluations'),LIVEUIBENCH_RUN_ID:evidence.runId,
  LIVEUIAGENT_DSH_API_BASE:'',LIVEUI_DEFAULT_HARNESS:'native',LIVEUIAGENT_APPWORLD_GROUNDING:'on',

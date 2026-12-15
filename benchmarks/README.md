@@ -8,7 +8,7 @@ Each new case has two `evolve` turns. The runner sends each new requirement to `
 
 The first 500 include 181 authored development variants. Sealed cases are excluded. New workflows reuse the seed fixture by ID when available. The merge track combines 97 multi-tool seeds, 17 shared-world pairs unified into one app, and six cases adding a simple_note decision log. A `revise` turn still acts on data. The initial prompt plus both patch prompts and their intervening newlines must fit within 1,000 characters. Rebuild with `node scripts/liveuibench/build-evolution-300.mjs` followed by `node scripts/longitudinal/expand-source.mjs`.
 
-Track names describe the application workflow. Of the 180 single-app seeds, 22 list two services. Among the 97 multi-tool seeds, 49 submit turns already assert multiple services through qualified APIs or database changes. Generation still requests only the primary service, so these cases can fail before the first merge. Eight shared-world pairs merge two workflows on the same service.
+Track names describe the application workflow. Of the 180 single-app seeds, 22 list two services. Among the 97 multi-tool seeds, 49 submit turns already assert multiple services through qualified APIs or database changes. The initial request names the services asserted at submission. The first patch brings in remaining services needed for revision. When all services are already present, it asks for a workflow change. Eight shared-world pairs merge two workflows on the same service.
 
 ## Parallel evaluation
 
@@ -26,7 +26,11 @@ npm run bench:parallel -- \
 
 Use `--split all --limit 800` for the full dataset. The zero-based `--offset` applies after split and ID filtering, before the limit. With `--split all`, select the new cases with `--offset 500 --limit 300`, or select each track with `--offset 500 --limit 180` and `--offset 680 --limit 120`.
 
-Choose a new output directory per model and configuration. To continue an interrupted parallel run, repeat the same command with `--resume`. It retains passes and completed model or assertion failures, archives prior reports for retries in `failed-api-attempts/`, and starts fresh workers for incomplete cases and transient API failures. Inspect `report.partial.json` while workers finish. Aggregate reports link large responses through `episodeFile` relative to the run directory. Each worker retains the full responses in its own report.
+Choose a new output directory per model and configuration. To continue an interrupted parallel run, repeat the same command with `--resume`. It retains passes and completed model or assertion failures, archives prior reports for retries in `failed-api-attempts/`, and starts fresh workers for incomplete cases and transient API failures. Inspect `report.partial.json` while workers finish. For concurrent runs, assign disjoint inclusive port ranges with `--port-range START-END` (default `10000-30000`). Each active worker needs two ports.
+
+After a worker exits, the runner removes its simulator copy, runtime database, app files, snapshots, evaluation files and HTTP captures. It keeps worker configuration and logs. Managed direct behavior reports retain assertion verdicts, errors, app versions, trace summaries, database changes and called API names. The `episodeFile` field points to compact evidence relative to the run directory.
+
+To analyze the 300 evolution cases, use the output directories `artifacts/liveuibench/eval300-evolution-MODEL` for `gpt-6-luna`, `claude-haiku-5-5` and `gemini-4-hydrogen`. After recovery, run `node scripts/liveuibench/analyze-evolution-300.mjs`. It checks the dataset hash, case identities, assertion alignment and transient failures before writing `benchmarks/evolution-300-results.json`. The paired comparison uses the same 20,000 task draws for all three model pairs with seed 20261215.
 
 Each case owns a runtime process, SQLite database, app registry, AppWorld instance, ports, and evidence directory. Episode groups within a case share its world. The runner bounds concurrency, retains failures, and stops its worker processes on completion or cancellation. Managed parallel evaluation supports **LiveUIAgent (`native`) only**.
 

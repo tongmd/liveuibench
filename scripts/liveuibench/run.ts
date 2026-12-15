@@ -4,7 +4,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {createHash,randomUUID} from 'node:crypto';
 import {spawn} from 'node:child_process';
 import type {ChildProcess} from 'node:child_process';
-import {includesAll,checkAssertion,executableActionByOrdinal,payloadForRoute,type BenchCase,type Episode} from './scorer.js';
+import {cleanApiName,includesAll,checkAssertion,executableActionByOrdinal,payloadForRoute,type BenchCase,type Episode} from './scorer.js';
 import {evaluateRenderedGui} from '../../liveuiagent/server/gui-evaluator-agent.js';
 import {httpTransport,type Transport} from './transport.js';
 import {NativeAppBrowser} from './native-browser.js';
@@ -99,6 +99,27 @@ export function observedNativeGuiActions(results:any[]){
   toolDbChanges:results.flatMap(result=>Array.isArray(result.toolDbChanges)?result.toolDbChanges:[]),
   observedActionCount:results.length,evidenceScope:'Actual action responses from this same visible GUI episode, in execution order'};
 }
+// Store the same compact evidence in every managed behavior report. Keep
+// repeated calls in order, including tools keyed by a FastAPI operationId.
+export function compactEvidence(response:any,appId?:string){
+ const manifest=response.appPackage?.manifest??response.apps?.find((a:any)=>a.appId===appId)?.appPackage?.manifest;
+ const calledApis:string[]=[];
+ for(const [key,call] of Object.entries<any>(response.toolResults??{})){
+  const tool=call?.tool??call?.appworld;
+  const api=cleanApiName(tool);
+  if(tool?.appName&&api)calledApis.push(tool.appName.toLowerCase()+'.'+api);
+  else {
+   const match=key.toLowerCase().match(/appworld[.:](\w+)[.:](\w+)(?:[#:]\d+)?$/);
+   if(match)calledApis.push(match[1]+'.'+match[2]);
+  }
+ }
+ const trace=response.trace?.map(({agent,role,status,elapsedMs,error}:any)=>({agent,role,status,elapsedMs,error}));
+ return {appId:manifest?.appId??response.appId??appId,appVersion:manifest?.version,execution:response.execution,
+  trace,toolDbChanges:response.toolDbChanges,calledApis};
+}
+function compactManaged(o:Options){
+ return Boolean(o.isolationEvidence)&&o.evaluator==='behavior'&&o.nativeInteraction==='legacy';
+}
 async function runCase(item:BenchCase,o:Options,out:string):Promise<any>{
  const started=Date.now();const groups=item.episodeGroups?.length?item.episodeGroups:[{intentionIndex:0,episodes:item.episodes||[]}];
  const reason=item.quarantined?'quarantined':item.episodesPending?'episodesPending':!groups.some(g=>g.episodes.length)?'no episodes':undefined;
@@ -112,14 +133,14 @@ async function runCase(item:BenchCase,o:Options,out:string):Promise<any>{
    let expectedHash:string|null=null;try{expectedHash=createHash('sha256').update(await fs.readFile(fixture)).digest('hex');}catch(e:any){if(e.code!=='ENOENT')throw e;}
    if(receipt.prepared!==true||receipt.caseId!==item.id||receipt.apiBase!==`http://127.0.0.1:${o.isolationEvidence.worldPort}`||receipt.fixtureSha256!==expectedHash||receipt.fixtureSeeded!==Boolean(expectedHash)||!Number.isInteger(receipt.pid))throw Error('Managed world preparation receipt does not match this case, port and fixture');
   }
-  let seq=0;const baseTransport=o.mode==='mock'?mockTransport():httpTransport(o.apiBase,'bench-'+randomUUID(),o.timeoutMs,record=>json(path.join(out,`http-${String(++seq).padStart(4,'0')}.json`),record));
+  let seq=0;const baseTransport=o.mode==='mock'?mockTransport():httpTransport(o.apiBase,'bench-'+randomUUID(),o.timeoutMs,compactManaged(o)?undefined:record=>json(path.join(out,`http-${String(++seq).padStart(4,'0')}.json`),record));
   const transport=o.mode==='live'&&o.harness==='dsh'?withDshWorkflowLlm(baseTransport,{model:o.model}):baseTransport;
   for(let gi=0;gi<groups.length;gi++){
    const group=groups[gi];const groupDir=path.join(out,`group-${gi+1}`);await fs.mkdir(groupDir);const intention=item.intentions[group.intentionIndex];const episodes:any[]=[];const record:any={intentionIndex:group.intentionIndex,episodes};groupResults.push(record);let browser:CompleteAppBrowser|undefined;let nativeBrowser:NativeAppBrowser|undefined;
    try{
     const knownPeople=(o.fixtureContacts?(fixtureData.people||[]):[]).map((p:any)=>({name:[p.firstName,p.lastName].filter(Boolean).join(' '),email:p.email,phone:p.phone}));
     const generationInput={prompt:intention.intention,platform:'web',harness:o.harness,llm:{model:o.model},...(knownPeople.length?{knownPeople}:{})};await json(path.join(groupDir,'generation-input.json'),generationInput);
-    const generated=o.artifactReplay?await reuseArtifact(transport,o.artifactReplay,item.id,gi,group.intentionIndex,intention.intention):await transport.request('/agent/run',generationInput);await json(path.join(groupDir,'generation.json'),generated);
+    const generated=o.artifactReplay?await reuseArtifact(transport,o.artifactReplay,item.id,gi,group.intentionIndex,intention.intention):await transport.request('/agent/run',generationInput);await json(path.join(groupDir,'generation.json'),compactManaged(o)?{type:generated.type,...compactEvidence(generated)}:generated);
     if(generated.type!==(o.artifactReplay?'artifact_reused':'app_created')||!generated.appPackage?.manifest?.appId)throw new Error('Generation did not return an app_created package');
     if(o.mode==='live'&&(generated.execution?.harness!==o.harness||generated.execution?.model!==o.model))throw new Error(`Requested runtime was not confirmed: expected ${o.harness}/${o.model}, received ${JSON.stringify(generated.execution||null)}`);
     let pkg=generated.appPackage;const appId=pkg.manifest.appId;const initialAppId=appId;record.appId=appId;record.execution=generated.execution||null;
@@ -163,7 +184,7 @@ async function runCase(item:BenchCase,o:Options,out:string):Promise<any>{
       if(nativeBrowser&&checked.passed&&['visible_result_grounded','state_persists'].includes(a.type)&&!includesAll(gui?.visibleText,a.value))return {...a,passed:false,message:'Backend evidence exists but the actual Native component surface does not visibly show this value'};
       const missingDshEvidence=browser&&!checked.passed&&['route_enters_orchestrator','appworld_api_called','appworld_db_changed','route_exists'].includes(a.type)&&!ctx.actionResult?.trace?.length&&!Object.keys(ctx.actionResult?.toolResults||{}).length&&!ctx.actionResult?.toolDbChanges?.length;
       return {...a,...checked,...(missingDshEvidence?{unsupported:true}:{})};
-     });const result={id:ep.id,kind:ep.kind,error,passed:!error&&assertions.length>0&&assertions.every(a=>a.passed),assertions,response,gui};episodes.push(result);await json(path.join(groupDir,`episode-${ei+1}.json`),result);
+     });const result={id:ep.id,kind:ep.kind,error,passed:!error&&assertions.length>0&&assertions.every(a=>a.passed),assertions,response:compactManaged(o)?compactEvidence(response??{},appId):response,gui};episodes.push(result);await json(path.join(groupDir,`episode-${ei+1}.json`),result);
     }
     if(o.evaluator!=='behavior'||o.nativeInteraction==='visible-gui-v1'){
      try{record.gui=nativeBrowser?(o.nativeInteraction==='visible-gui-v1'?await nativeBrowser.snapshotInteraction('gui-final'):await nativeBrowser.snapshot('gui-final')):browser?await browser.snapshot('gui-final'):evaluateRenderedGui({appPackage:pkg,appId});}catch(e:any){record.gui={passed:false,error:e.message};}await json(path.join(groupDir,'gui.json'),record.gui);

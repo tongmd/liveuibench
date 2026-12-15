@@ -91622,7 +91622,7 @@
         {
           "id": "evolve-app-amazon_venmo-category-cap-dashboard__evolve_1",
           "kind": "evolve",
-          "userMessage": "Update this same amazon app so I can edit a single category cap and recalculate the available amount. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
+          "userMessage": "Merge venmo into this same amazon app so I can edit a single category cap and recalculate the available amount. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -91630,7 +91630,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "amazon"
+              "value": [
+                "amazon",
+                "venmo"
+              ]
             },
             {
               "type": "input_available",
@@ -91672,7 +91675,7 @@
         {
           "id": "evolve-app-amazon_venmo-category-cap-dashboard__evolve_2",
           "kind": "evolve",
-          "userMessage": "Add a read-only review to this amazon app for my monthly spending. Check my saved entries against live account data, show their current details and history, and never duplicate or overwrite them.",
+          "userMessage": "Add a read-only review to this amazon and venmo app for my monthly spending. Check my saved entries against live data, show their current details and history, and never duplicate or overwrite them.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -91680,7 +91683,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "amazon"
+              "value": [
+                "amazon",
+                "venmo"
+              ]
             },
             {
               "type": "input_available",
@@ -91699,7 +91705,7 @@
         {
           "id": "evolve-app-amazon_venmo-category-cap-dashboard__followup",
           "kind": "followup",
-          "userMessage": "Please check the live records in amazon for my monthly spending. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
+          "userMessage": "Compare the live records across amazon and venmo for my monthly spending. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
           "assertions": [
             {
               "type": "route_enters_orchestrator",
@@ -91822,7 +91828,7 @@
         {
           "id": "evolve-app-amazon_venmo-trip-shared-cost-planner__evolve_1",
           "kind": "evolve",
-          "userMessage": "Update this same amazon app so I can mark purchases and request shares through Venmo with a payment check. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
+          "userMessage": "Merge venmo into this same amazon app so I can mark purchases and request shares through Venmo with a payment check. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -91830,7 +91836,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "amazon"
+              "value": [
+                "amazon",
+                "venmo"
+              ]
             },
             {
               "type": "input_available",
@@ -91884,7 +91893,7 @@
         {
           "id": "evolve-app-amazon_venmo-trip-shared-cost-planner__evolve_2",
           "kind": "evolve",
-          "userMessage": "Add a read-only review to this amazon app for my camping supplies. Check my saved entries against live account data, show their current details and history, and never duplicate or overwrite them.",
+          "userMessage": "Add a read-only review to this amazon and venmo app for my camping supplies. Check my saved entries against live data, show their current details and history, and never duplicate or overwrite them.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -91892,7 +91901,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "amazon"
+              "value": [
+                "amazon",
+                "venmo"
+              ]
             },
             {
               "type": "input_available",
@@ -91911,7 +91923,7 @@
         {
           "id": "evolve-app-amazon_venmo-trip-shared-cost-planner__followup",
           "kind": "followup",
-          "userMessage": "Please check the live records in amazon for my camping supplies. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
+          "userMessage": "Compare the live records across amazon and venmo for my camping supplies. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
           "assertions": [
             {
               "type": "route_enters_orchestrator",
@@ -92038,7 +92050,7 @@
         {
           "id": "evolve-app-amazon_venmo-price-drop-buy-signal__evolve_1",
           "kind": "evolve",
-          "userMessage": "Update this same amazon app so I can mark an item bought and change the minimum cash reserve. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
+          "userMessage": "Merge venmo into this same amazon app so I can mark an item bought and change the minimum cash reserve. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -92046,7 +92058,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "amazon"
+              "value": [
+                "amazon",
+                "venmo"
+              ]
             },
             {
               "type": "input_available",
@@ -92088,7 +92103,7 @@
         {
           "id": "evolve-app-amazon_venmo-price-drop-buy-signal__evolve_2",
           "kind": "evolve",
-          "userMessage": "Add a read-only review to this amazon app for my price watch. Check my saved entries against live account data, show their current details and history, and never duplicate or overwrite them.",
+          "userMessage": "Add a read-only review to this amazon and venmo app for my price watch. Check my saved entries against live data, show their current details and history, and never duplicate or overwrite them.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -92096,7 +92111,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "amazon"
+              "value": [
+                "amazon",
+                "venmo"
+              ]
             },
             {
               "type": "input_available",
@@ -92115,7 +92133,7 @@
         {
           "id": "evolve-app-amazon_venmo-price-drop-buy-signal__followup",
           "kind": "followup",
-          "userMessage": "Please check the live records in amazon for my price watch. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
+          "userMessage": "Compare the live records across amazon and venmo for my price watch. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
           "assertions": [
             {
               "type": "route_enters_orchestrator",
@@ -92230,7 +92248,7 @@
         {
           "id": "evolve-app-amazon_venmo-allowance-kid-orders__evolve_1",
           "kind": "evolve",
-          "userMessage": "Update this same amazon app so I can recalculate eligibility after an allowance change and keep approvals pending. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
+          "userMessage": "Merge venmo into this same amazon app so I can recalculate eligibility after an allowance change and keep approvals pending. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -92238,7 +92256,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "amazon"
+              "value": [
+                "amazon",
+                "venmo"
+              ]
             },
             {
               "type": "input_available",
@@ -92280,7 +92301,7 @@
         {
           "id": "evolve-app-amazon_venmo-allowance-kid-orders__evolve_2",
           "kind": "evolve",
-          "userMessage": "Add a read-only review to this amazon app for my allowance approvals. Check my saved entries against live account data, show their current details and history, and never duplicate or overwrite them.",
+          "userMessage": "Add a read-only review to this amazon and venmo app for my allowance approvals. Check my saved entries against live data, show their current details and history, and never duplicate or overwrite them.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -92288,7 +92309,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "amazon"
+              "value": [
+                "amazon",
+                "venmo"
+              ]
             },
             {
               "type": "input_available",
@@ -92307,7 +92331,7 @@
         {
           "id": "evolve-app-amazon_venmo-allowance-kid-orders__followup",
           "kind": "followup",
-          "userMessage": "Please check the live records in amazon for my allowance approvals. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
+          "userMessage": "Compare the live records across amazon and venmo for my allowance approvals. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
           "assertions": [
             {
               "type": "route_enters_orchestrator",
@@ -94970,7 +94994,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused gmail app where I can triage unread newsletters into tracked reading assignments. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused todoist app where I can triage unread newsletters into tracked reading assignments. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -95036,7 +95060,7 @@
         {
           "id": "evolve-app-gmail_todoist-newsletter-cleanup-queue__evolve_1",
           "kind": "evolve",
-          "userMessage": "Update this same gmail app so I can close reading tasks in Todoist and filter the remaining mail. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
+          "userMessage": "Merge gmail into this same todoist app so I can close reading tasks in Todoist and filter the remaining mail. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -95044,7 +95068,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "gmail"
+              "value": [
+                "gmail",
+                "todoist"
+              ]
             },
             {
               "type": "input_available",
@@ -95094,7 +95121,7 @@
         {
           "id": "evolve-app-gmail_todoist-newsletter-cleanup-queue__evolve_2",
           "kind": "evolve",
-          "userMessage": "Add a read-only review to this gmail app for my newsletter queue. Check my saved entries against live account data, show their current details and history, and never duplicate or overwrite them.",
+          "userMessage": "Add a read-only review to this gmail and todoist app for my newsletter queue. Check my saved entries against live data, show their current details and history, and never duplicate or overwrite them.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -95102,7 +95129,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "gmail"
+              "value": [
+                "gmail",
+                "todoist"
+              ]
             },
             {
               "type": "input_available",
@@ -95121,7 +95151,7 @@
         {
           "id": "evolve-app-gmail_todoist-newsletter-cleanup-queue__followup",
           "kind": "followup",
-          "userMessage": "Please check the live records in gmail for my newsletter queue. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
+          "userMessage": "Compare the live records across gmail and todoist for my newsletter queue. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
           "assertions": [
             {
               "type": "route_enters_orchestrator",
@@ -95196,7 +95226,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused gmail app where I can track warranty periods using purchase confirmation emails. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused todoist app where I can track warranty periods using purchase confirmation emails. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -95262,7 +95292,7 @@
         {
           "id": "evolve-app-gmail_todoist-receipt-warranty-tracker__evolve_1",
           "kind": "evolve",
-          "userMessage": "Update this same gmail app so I can add a Todoist reminder for another warranty with a custom term. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
+          "userMessage": "Merge gmail into this same todoist app so I can add a Todoist reminder for another warranty with a custom term. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -95270,7 +95300,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "gmail"
+              "value": [
+                "gmail",
+                "todoist"
+              ]
             },
             {
               "type": "input_available",
@@ -95324,7 +95357,7 @@
         {
           "id": "evolve-app-gmail_todoist-receipt-warranty-tracker__evolve_2",
           "kind": "evolve",
-          "userMessage": "Add a read-only review to this gmail app for my warranty records. Check my saved entries against live account data, show their current details and history, and never duplicate or overwrite them.",
+          "userMessage": "Add a read-only review to this gmail and todoist app for my warranty records. Check my saved entries against live data, show their current details and history, and never duplicate or overwrite them.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -95332,7 +95365,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "gmail"
+              "value": [
+                "gmail",
+                "todoist"
+              ]
             },
             {
               "type": "input_available",
@@ -95351,7 +95387,7 @@
         {
           "id": "evolve-app-gmail_todoist-receipt-warranty-tracker__followup",
           "kind": "followup",
-          "userMessage": "Please check the live records in gmail for my warranty records. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
+          "userMessage": "Compare the live records across gmail and todoist for my warranty records. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
           "assertions": [
             {
               "type": "route_enters_orchestrator",
@@ -95412,7 +95448,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused gmail app where I can turn billing emails into a list of due and paid bills. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused todoist app where I can turn billing emails into a list of due and paid bills. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -95482,7 +95518,7 @@
         {
           "id": "evolve-app-gmail_todoist-bill-due-dashboard__evolve_1",
           "kind": "evolve",
-          "userMessage": "Update this same gmail app so I can mark additional Todoist bills paid and recompute outstanding totals. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
+          "userMessage": "Merge gmail into this same todoist app so I can mark additional Todoist bills paid and recompute outstanding totals. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -95490,7 +95526,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "gmail"
+              "value": [
+                "gmail",
+                "todoist"
+              ]
             },
             {
               "type": "input_available",
@@ -95540,7 +95579,7 @@
         {
           "id": "evolve-app-gmail_todoist-bill-due-dashboard__evolve_2",
           "kind": "evolve",
-          "userMessage": "Add a read-only review to this gmail app for my bill deadlines. Check my saved entries against live account data, show their current details and history, and never duplicate or overwrite them.",
+          "userMessage": "Add a read-only review to this gmail and todoist app for my bill deadlines. Check my saved entries against live data, show their current details and history, and never duplicate or overwrite them.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -95548,7 +95587,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "gmail"
+              "value": [
+                "gmail",
+                "todoist"
+              ]
             },
             {
               "type": "input_available",
@@ -95567,7 +95609,7 @@
         {
           "id": "evolve-app-gmail_todoist-bill-due-dashboard__followup",
           "kind": "followup",
-          "userMessage": "Please check the live records in gmail for my bill deadlines. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
+          "userMessage": "Compare the live records across gmail and todoist for my bill deadlines. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
           "assertions": [
             {
               "type": "route_enters_orchestrator",
@@ -102226,7 +102268,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused file_system app where I can file countersigned agreements with an execution date. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused file_system and gmail app where I can file countersigned agreements with an execution date. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -102288,7 +102330,7 @@
         {
           "id": "evolve-app-file_system_gmail-contract-countersign-tracker__evolve_1",
           "kind": "evolve",
-          "userMessage": "Update this same file_system app so I can file another agreement and send the executed text via Gmail. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
+          "userMessage": "Update this same file_system and gmail app so I can file another agreement and send the executed text via Gmail. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -102296,7 +102338,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "file_system"
+              "value": [
+                "file_system",
+                "gmail"
+              ]
             },
             {
               "type": "input_available",
@@ -102354,7 +102399,7 @@
         {
           "id": "evolve-app-file_system_gmail-contract-countersign-tracker__evolve_2",
           "kind": "evolve",
-          "userMessage": "Add a read-only review to this file_system app for my signed contracts. Check my saved entries against live folder contents, show their current details and history, and never duplicate or overwrite them.",
+          "userMessage": "Add a read-only review to this file_system and gmail app for my signed contracts. Check my saved entries against live data, show their current details and history, and never duplicate or overwrite them.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -102362,7 +102407,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "file_system"
+              "value": [
+                "file_system",
+                "gmail"
+              ]
             },
             {
               "type": "input_available",
@@ -102381,7 +102429,7 @@
         {
           "id": "evolve-app-file_system_gmail-contract-countersign-tracker__followup",
           "kind": "followup",
-          "userMessage": "Please check the live records in file_system for my signed contracts. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
+          "userMessage": "Compare the live records across file_system and gmail for my signed contracts. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
           "assertions": [
             {
               "type": "route_enters_orchestrator",
@@ -102448,7 +102496,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused file_system app where I can organize research PDFs with a reading summary for each paper. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused simple_note app where I can organize research PDFs with a reading summary for each paper. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -102506,7 +102554,7 @@
         {
           "id": "evolve-app-file_system_simple_note-research-paper-vault__evolve_1",
           "kind": "evolve",
-          "userMessage": "Update this same file_system app so I can create topic folders and file new PDFs beside their reading notes. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
+          "userMessage": "Merge file_system into this same simple_note app so I can create topic folders and file new PDFs beside their reading notes. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -102514,7 +102562,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "file_system"
+              "value": [
+                "file_system",
+                "simple_note"
+              ]
             },
             {
               "type": "input_available",
@@ -102564,7 +102615,7 @@
         {
           "id": "evolve-app-file_system_simple_note-research-paper-vault__evolve_2",
           "kind": "evolve",
-          "userMessage": "Add a read-only review to this file_system app for my paper archive. Check my saved entries against live folder contents, show their current details and history, and never duplicate or overwrite them.",
+          "userMessage": "Add a read-only review to this file_system and simple_note app for my paper archive. Check my saved entries against live data, show their current details and history, and never duplicate or overwrite them.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -102572,7 +102623,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "file_system"
+              "value": [
+                "file_system",
+                "simple_note"
+              ]
             },
             {
               "type": "input_available",
@@ -102591,7 +102645,7 @@
         {
           "id": "evolve-app-file_system_simple_note-research-paper-vault__followup",
           "kind": "followup",
-          "userMessage": "Please check the live records in file_system for my paper archive. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
+          "userMessage": "Compare the live records across file_system and simple_note for my paper archive. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
           "assertions": [
             {
               "type": "route_enters_orchestrator",
@@ -102665,7 +102719,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused file_system app where I can compress a completed project folder into a delivery archive. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused file_system and todoist app where I can compress a completed project folder into a delivery archive. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -102727,7 +102781,7 @@
         {
           "id": "evolve-app-file_system_todoist-client-deliverable-packager__evolve_1",
           "kind": "evolve",
-          "userMessage": "Update this same file_system app so I can package further deliveries and update their Todoist checklists. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
+          "userMessage": "Update this same file_system and todoist app so I can package further deliveries and update their Todoist checklists. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -102735,7 +102789,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "file_system"
+              "value": [
+                "file_system",
+                "todoist"
+              ]
             },
             {
               "type": "input_available",
@@ -102793,7 +102850,7 @@
         {
           "id": "evolve-app-file_system_todoist-client-deliverable-packager__evolve_2",
           "kind": "evolve",
-          "userMessage": "Add a read-only review to this file_system app for my client handoff. Check my saved entries against live folder contents, show their current details and history, and never duplicate or overwrite them.",
+          "userMessage": "Add a read-only review to this file_system and todoist app for my client handoff. Check my saved entries against live data, show their current details and history, and never duplicate or overwrite them.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -102801,7 +102858,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "file_system"
+              "value": [
+                "file_system",
+                "todoist"
+              ]
             },
             {
               "type": "input_available",
@@ -102820,7 +102880,7 @@
         {
           "id": "evolve-app-file_system_todoist-client-deliverable-packager__followup",
           "kind": "followup",
-          "userMessage": "Please check the live records in file_system for my client handoff. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
+          "userMessage": "Compare the live records across file_system and todoist for my client handoff. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
           "assertions": [
             {
               "type": "route_enters_orchestrator",
@@ -103929,7 +103989,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused splitwise app where I can split shared maintenance costs among homeowners. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused splitwise and gmail app where I can split shared maintenance costs among homeowners. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -103999,7 +104059,7 @@
         {
           "id": "evolve-app-splitwise_gmail-hoa-shared-expenses__evolve_1",
           "kind": "evolve",
-          "userMessage": "Update this same splitwise app so I can send new receipts via Gmail and apply payments to group balances. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
+          "userMessage": "Update this same splitwise and gmail app so I can send new receipts via Gmail and apply payments to group balances. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -104007,7 +104067,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "splitwise"
+              "value": [
+                "splitwise",
+                "gmail"
+              ]
             },
             {
               "type": "input_available",
@@ -104069,7 +104132,7 @@
         {
           "id": "evolve-app-splitwise_gmail-hoa-shared-expenses__evolve_2",
           "kind": "evolve",
-          "userMessage": "Add a read-only review to this splitwise app for my association costs. Check my saved entries against live account data, show their current details and history, and never duplicate or overwrite them.",
+          "userMessage": "Add a read-only review to this splitwise and gmail app for my association costs. Check my saved entries against live data, show their current details and history, and never duplicate or overwrite them.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -104077,7 +104140,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "splitwise"
+              "value": [
+                "splitwise",
+                "gmail"
+              ]
             },
             {
               "type": "input_available",
@@ -104096,7 +104162,7 @@
         {
           "id": "evolve-app-splitwise_gmail-hoa-shared-expenses__followup",
           "kind": "followup",
-          "userMessage": "Please check the live records in splitwise for my association costs. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
+          "userMessage": "Compare the live records across splitwise and gmail for my association costs. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
           "assertions": [
             {
               "type": "route_enters_orchestrator",
@@ -104169,7 +104235,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused splitwise app where I can split grocery costs by dinner and keep menu details. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused splitwise and simple_note app where I can split grocery costs by dinner and keep menu details. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -104239,7 +104305,7 @@
         {
           "id": "evolve-app-splitwise_simple_note-supper-club-ledger__evolve_1",
           "kind": "evolve",
-          "userMessage": "Update this same splitwise app so I can fold extra receipts into a meal and update its simple_note record. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
+          "userMessage": "Update this same splitwise and simple_note app so I can fold extra receipts into a meal and update its simple_note record. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -104247,7 +104313,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "splitwise"
+              "value": [
+                "splitwise",
+                "simple_note"
+              ]
             },
             {
               "type": "input_available",
@@ -104305,7 +104374,7 @@
         {
           "id": "evolve-app-splitwise_simple_note-supper-club-ledger__evolve_2",
           "kind": "evolve",
-          "userMessage": "Add a read-only review to this splitwise app for my supper club. Check my saved entries against live account data, show their current details and history, and never duplicate or overwrite them.",
+          "userMessage": "Add a read-only review to this splitwise and simple_note app for my supper club. Check my saved entries against live data, show their current details and history, and never duplicate or overwrite them.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -104313,7 +104382,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "splitwise"
+              "value": [
+                "splitwise",
+                "simple_note"
+              ]
             },
             {
               "type": "input_available",
@@ -104332,7 +104404,7 @@
         {
           "id": "evolve-app-splitwise_simple_note-supper-club-ledger__followup",
           "kind": "followup",
-          "userMessage": "Please check the live records in splitwise for my supper club. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
+          "userMessage": "Compare the live records across splitwise and simple_note for my supper club. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
           "assertions": [
             {
               "type": "route_enters_orchestrator",
@@ -104916,7 +104988,7 @@
         {
           "id": "evolve-app-spotify_gmail-concert-buddy-coordinator__evolve_1",
           "kind": "evolve",
-          "userMessage": "Update this same spotify app so I can swap a track and share the updated plan by Gmail. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
+          "userMessage": "Merge gmail into this same spotify app so I can swap a track and share the updated plan by Gmail. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -104924,7 +104996,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "spotify"
+              "value": [
+                "spotify",
+                "gmail"
+              ]
             },
             {
               "type": "input_available",
@@ -104982,7 +105057,7 @@
         {
           "id": "evolve-app-spotify_gmail-concert-buddy-coordinator__evolve_2",
           "kind": "evolve",
-          "userMessage": "Add a read-only review to this spotify app for my concert preparation. Check my saved entries against live account data, show their current details and history, and never duplicate or overwrite them.",
+          "userMessage": "Add a read-only review to this spotify and gmail app for my concert preparation. Check my saved entries against live data, show their current details and history, and never duplicate or overwrite them.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -104990,7 +105065,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "spotify"
+              "value": [
+                "spotify",
+                "gmail"
+              ]
             },
             {
               "type": "input_available",
@@ -105009,7 +105087,7 @@
         {
           "id": "evolve-app-spotify_gmail-concert-buddy-coordinator__followup",
           "kind": "followup",
-          "userMessage": "Please check the live records in spotify for my concert preparation. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
+          "userMessage": "Compare the live records across spotify and gmail for my concert preparation. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
           "assertions": [
             {
               "type": "route_enters_orchestrator",
@@ -105090,7 +105168,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused spotify app where I can build a morning playlist around a wake-up time and genre. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused spotify and phone app where I can build a morning playlist around a wake-up time and genre. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -105160,7 +105238,7 @@
         {
           "id": "evolve-app-spotify_phone-wakeup-playlist-alarms__evolve_1",
           "kind": "evolve",
-          "userMessage": "Update this same spotify app so I can set phone alarms with different playlists for each weekday. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
+          "userMessage": "Update this same spotify and phone app so I can set phone alarms with different playlists for each weekday. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -105168,7 +105246,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "spotify"
+              "value": [
+                "spotify",
+                "phone"
+              ]
             },
             {
               "type": "input_available",
@@ -105226,7 +105307,7 @@
         {
           "id": "evolve-app-spotify_phone-wakeup-playlist-alarms__evolve_2",
           "kind": "evolve",
-          "userMessage": "Add a read-only review to this spotify app for my wake-up music. Check my saved entries against live account data, show their current details and history, and never duplicate or overwrite them.",
+          "userMessage": "Add a read-only review to this spotify and phone app for my wake-up music. Check my saved entries against live data, show their current details and history, and never duplicate or overwrite them.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -105234,7 +105315,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "spotify"
+              "value": [
+                "spotify",
+                "phone"
+              ]
             },
             {
               "type": "input_available",
@@ -105253,7 +105337,7 @@
         {
           "id": "evolve-app-spotify_phone-wakeup-playlist-alarms__followup",
           "kind": "followup",
-          "userMessage": "Please check the live records in spotify for my wake-up music. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
+          "userMessage": "Compare the live records across spotify and phone for my wake-up music. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
           "assertions": [
             {
               "type": "route_enters_orchestrator",
@@ -105323,7 +105407,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused spotify app where I can like songs and save my interpretation of the lyrics. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused spotify and simple_note app where I can like songs and save my interpretation of the lyrics. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -105385,7 +105469,7 @@
         {
           "id": "evolve-app-spotify_simple_note-song-lyric-annotations__evolve_1",
           "kind": "evolve",
-          "userMessage": "Update this same spotify app so I can use simple_note to annotate new favorites and extend older entries. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
+          "userMessage": "Update this same spotify and simple_note app so I can use simple_note to annotate new favorites and extend older entries. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -105393,7 +105477,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "spotify"
+              "value": [
+                "spotify",
+                "simple_note"
+              ]
             },
             {
               "type": "input_available",
@@ -105451,7 +105538,7 @@
         {
           "id": "evolve-app-spotify_simple_note-song-lyric-annotations__evolve_2",
           "kind": "evolve",
-          "userMessage": "Add a read-only review to this spotify app for my lyric journal. Check my saved entries against live account data, show their current details and history, and never duplicate or overwrite them.",
+          "userMessage": "Add a read-only review to this spotify and simple_note app for my lyric journal. Check my saved entries against live data, show their current details and history, and never duplicate or overwrite them.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -105459,7 +105546,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "spotify"
+              "value": [
+                "spotify",
+                "simple_note"
+              ]
             },
             {
               "type": "input_available",
@@ -105478,7 +105568,7 @@
         {
           "id": "evolve-app-spotify_simple_note-song-lyric-annotations__followup",
           "kind": "followup",
-          "userMessage": "Please check the live records in spotify for my lyric journal. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
+          "userMessage": "Compare the live records across spotify and simple_note for my lyric journal. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
           "assertions": [
             {
               "type": "route_enters_orchestrator",
@@ -105547,7 +105637,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused spotify app where I can collect pieces I can play in a playlist by song title. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused spotify and todoist app where I can collect pieces I can play in a playlist by song title. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -105617,7 +105707,7 @@
         {
           "id": "evolve-app-spotify_todoist-practice-repertoire-ladder__evolve_1",
           "kind": "evolve",
-          "userMessage": "Update this same spotify app so I can update Todoist practice assignments and like mastered tracks. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
+          "userMessage": "Update this same spotify and todoist app so I can update Todoist practice assignments and like mastered tracks. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -105625,7 +105715,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "spotify"
+              "value": [
+                "spotify",
+                "todoist"
+              ]
             },
             {
               "type": "input_available",
@@ -105683,7 +105776,7 @@
         {
           "id": "evolve-app-spotify_todoist-practice-repertoire-ladder__evolve_2",
           "kind": "evolve",
-          "userMessage": "Add a read-only review to this spotify app for my practice repertoire. Check my saved entries against live account data, show their current details and history, and never duplicate or overwrite them.",
+          "userMessage": "Add a read-only review to this spotify and todoist app for my practice repertoire. Check my saved entries against live data, show their current details and history, and never duplicate or overwrite them.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -105691,7 +105784,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "spotify"
+              "value": [
+                "spotify",
+                "todoist"
+              ]
             },
             {
               "type": "input_available",
@@ -105710,7 +105806,7 @@
         {
           "id": "evolve-app-spotify_todoist-practice-repertoire-ladder__followup",
           "kind": "followup",
-          "userMessage": "Please check the live records in spotify for my practice repertoire. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
+          "userMessage": "Compare the live records across spotify and todoist for my practice repertoire. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
           "assertions": [
             {
               "type": "route_enters_orchestrator",
@@ -105785,7 +105881,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused spotify app where I can queue song requests in a playlist after checking tips. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused spotify and venmo app where I can queue song requests in a playlist after checking tips. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -105851,7 +105947,7 @@
         {
           "id": "evolve-app-spotify_venmo-dj-request-tip-jar__evolve_1",
           "kind": "evolve",
-          "userMessage": "Update this same spotify app so I can request missing tips on Venmo and hold unpaid songs off the playlist. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
+          "userMessage": "Update this same spotify and venmo app so I can request missing tips on Venmo and hold unpaid songs off the playlist. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -105859,7 +105955,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "spotify"
+              "value": [
+                "spotify",
+                "venmo"
+              ]
             },
             {
               "type": "input_available",
@@ -105909,7 +106008,7 @@
         {
           "id": "evolve-app-spotify_venmo-dj-request-tip-jar__evolve_2",
           "kind": "evolve",
-          "userMessage": "Add a read-only review to this spotify app for my DJ requests. Check my saved entries against live account data, show their current details and history, and never duplicate or overwrite them.",
+          "userMessage": "Add a read-only review to this spotify and venmo app for my DJ requests. Check my saved entries against live data, show their current details and history, and never duplicate or overwrite them.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -105917,7 +106016,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "spotify"
+              "value": [
+                "spotify",
+                "venmo"
+              ]
             },
             {
               "type": "input_available",
@@ -105936,7 +106038,7 @@
         {
           "id": "evolve-app-spotify_venmo-dj-request-tip-jar__followup",
           "kind": "followup",
-          "userMessage": "Please check the live records in spotify for my DJ requests. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
+          "userMessage": "Compare the live records across spotify and venmo for my DJ requests. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
           "assertions": [
             {
               "type": "route_enters_orchestrator",
@@ -106629,7 +106731,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused amazon app where I can organize product details and prices as room-based invoice cards. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused file_system app where I can organize product details and prices as room-based invoice cards. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -106683,7 +106785,7 @@
         {
           "id": "evolve-app-amazon_file_system-appliance-invoice-filing__evolve_1",
           "kind": "evolve",
-          "userMessage": "Update this same amazon app so I can file more cards in file_system and total purchases across rooms. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
+          "userMessage": "Merge amazon into this same file_system app so I can file more cards in file_system and total purchases across rooms. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -106691,7 +106793,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "amazon"
+              "value": [
+                "amazon",
+                "file_system"
+              ]
             },
             {
               "type": "input_available",
@@ -106741,7 +106846,7 @@
         {
           "id": "evolve-app-amazon_file_system-appliance-invoice-filing__evolve_2",
           "kind": "evolve",
-          "userMessage": "Add a read-only review to this amazon app for my appliance purchases. Check my saved entries against live account data, show their current details and history, and never duplicate or overwrite them.",
+          "userMessage": "Add a read-only review to this amazon and file_system app for my appliance purchases. Check my saved entries against live data, show their current details and history, and never duplicate or overwrite them.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -106749,7 +106854,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "amazon"
+              "value": [
+                "amazon",
+                "file_system"
+              ]
             },
             {
               "type": "input_available",
@@ -106768,7 +106876,7 @@
         {
           "id": "evolve-app-amazon_file_system-appliance-invoice-filing__followup",
           "kind": "followup",
-          "userMessage": "Please check the live records in amazon for my appliance purchases. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
+          "userMessage": "Compare the live records across amazon and file_system for my appliance purchases. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
           "assertions": [
             {
               "type": "route_enters_orchestrator",
@@ -107267,7 +107375,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused splitwise app where I can split a vacation booking across a family group. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused splitwise and todoist app where I can split a vacation booking across a family group. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -107333,7 +107441,7 @@
         {
           "id": "evolve-app-splitwise_todoist-ski-trip-planner-costs__evolve_1",
           "kind": "evolve",
-          "userMessage": "Update this same splitwise app so I can record another payer's expenses and sync Todoist trip tasks. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
+          "userMessage": "Update this same splitwise and todoist app so I can record another payer's expenses and sync Todoist trip tasks. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -107341,7 +107449,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "splitwise"
+              "value": [
+                "splitwise",
+                "todoist"
+              ]
             },
             {
               "type": "input_available",
@@ -107407,7 +107518,7 @@
         {
           "id": "evolve-app-splitwise_todoist-ski-trip-planner-costs__evolve_2",
           "kind": "evolve",
-          "userMessage": "Add a read-only review to this splitwise app for my trip budget. Check my saved entries against live account data, show their current details and history, and never duplicate or overwrite them.",
+          "userMessage": "Add a read-only review to this splitwise and todoist app for my trip budget. Check my saved entries against live data, show their current details and history, and never duplicate or overwrite them.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -107415,7 +107526,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "splitwise"
+              "value": [
+                "splitwise",
+                "todoist"
+              ]
             },
             {
               "type": "input_available",
@@ -107434,7 +107548,7 @@
         {
           "id": "evolve-app-splitwise_todoist-ski-trip-planner-costs__followup",
           "kind": "followup",
-          "userMessage": "Please check the live records in splitwise for my trip budget. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
+          "userMessage": "Compare the live records across splitwise and todoist for my trip budget. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
           "assertions": [
             {
               "type": "route_enters_orchestrator",
@@ -107507,7 +107621,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused splitwise app where I can divide registration expenses across league members. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused splitwise and venmo app where I can divide registration expenses across league members. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -107577,7 +107691,7 @@
         {
           "id": "evolve-app-splitwise_venmo-league-fee-collector__evolve_1",
           "kind": "evolve",
-          "userMessage": "Update this same splitwise app so I can record fees and settlements and request shares via Venmo. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
+          "userMessage": "Update this same splitwise and venmo app so I can record fees and settlements and request shares via Venmo. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -107585,7 +107699,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "splitwise"
+              "value": [
+                "splitwise",
+                "venmo"
+              ]
             },
             {
               "type": "input_available",
@@ -107647,7 +107764,7 @@
         {
           "id": "evolve-app-splitwise_venmo-league-fee-collector__evolve_2",
           "kind": "evolve",
-          "userMessage": "Add a read-only review to this splitwise app for my league fees. Check my saved entries against live account data, show their current details and history, and never duplicate or overwrite them.",
+          "userMessage": "Add a read-only review to this splitwise and venmo app for my league fees. Check my saved entries against live data, show their current details and history, and never duplicate or overwrite them.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -107655,7 +107772,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "splitwise"
+              "value": [
+                "splitwise",
+                "venmo"
+              ]
             },
             {
               "type": "input_available",
@@ -107674,7 +107794,7 @@
         {
           "id": "evolve-app-splitwise_venmo-league-fee-collector__followup",
           "kind": "followup",
-          "userMessage": "Please check the live records in splitwise for my league fees. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
+          "userMessage": "Compare the live records across splitwise and venmo for my league fees. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
           "assertions": [
             {
               "type": "route_enters_orchestrator",
@@ -107745,7 +107865,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused venmo app where I can pay posted bounties when a bike repair passes inspection. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused venmo and todoist app where I can pay posted bounties when a bike repair passes inspection. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -107807,7 +107927,7 @@
         {
           "id": "evolve-app-venmo_todoist-chore-bounty-board__evolve_1",
           "kind": "evolve",
-          "userMessage": "Update this same venmo app so I can complete and post Todoist chores alongside new bounty payments. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
+          "userMessage": "Update this same venmo and todoist app so I can complete and post Todoist chores alongside new bounty payments. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -107815,7 +107935,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "venmo"
+              "value": [
+                "venmo",
+                "todoist"
+              ]
             },
             {
               "type": "input_available",
@@ -107877,7 +108000,7 @@
         {
           "id": "evolve-app-venmo_todoist-chore-bounty-board__evolve_2",
           "kind": "evolve",
-          "userMessage": "Add a read-only review to this venmo app for my shop chores. Check my saved entries against live account data, show their current details and history, and never duplicate or overwrite them.",
+          "userMessage": "Add a read-only review to this venmo and todoist app for my shop chores. Check my saved entries against live data, show their current details and history, and never duplicate or overwrite them.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -107885,7 +108008,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "venmo"
+              "value": [
+                "venmo",
+                "todoist"
+              ]
             },
             {
               "type": "input_available",
@@ -107904,7 +108030,7 @@
         {
           "id": "evolve-app-venmo_todoist-chore-bounty-board__followup",
           "kind": "followup",
-          "userMessage": "Please check the live records in venmo for my shop chores. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
+          "userMessage": "Compare the live records across venmo and todoist for my shop chores. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
           "assertions": [
             {
               "type": "route_enters_orchestrator",
@@ -108224,7 +108350,7 @@
         {
           "id": "evolve-app-simple_note_todoist-foodtruck-prep-sync__evolve_1",
           "kind": "evolve",
-          "userMessage": "Update this same simple_note app so I can sync completed and newly added Todoist tasks with the runsheet. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
+          "userMessage": "Merge todoist into this same simple_note app so I can sync completed and newly added Todoist tasks with the runsheet. Keep my saved records and existing controls. Let me enter the change and see its effect here.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -108232,7 +108358,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "simple_note"
+              "value": [
+                "simple_note",
+                "todoist"
+              ]
             },
             {
               "type": "input_available",
@@ -108290,7 +108419,7 @@
         {
           "id": "evolve-app-simple_note_todoist-foodtruck-prep-sync__evolve_2",
           "kind": "evolve",
-          "userMessage": "Add a read-only review to this simple_note app for my food truck prep. Check my saved entries against live account data, show their current details and history, and never duplicate or overwrite them.",
+          "userMessage": "Add a read-only review to this simple_note and todoist app for my food truck prep. Check my saved entries against live data, show their current details and history, and never duplicate or overwrite them.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -108298,7 +108427,10 @@
             },
             {
               "type": "service_integrated",
-              "value": "simple_note"
+              "value": [
+                "simple_note",
+                "todoist"
+              ]
             },
             {
               "type": "input_available",
@@ -108317,7 +108449,7 @@
         {
           "id": "evolve-app-simple_note_todoist-foodtruck-prep-sync__followup",
           "kind": "followup",
-          "userMessage": "Please check the live records in simple_note for my food truck prep. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
+          "userMessage": "Compare the live records across simple_note and todoist for my food truck prep. Show the saved names, details and current status alongside earlier entries. Leave everything unchanged.",
           "assertions": [
             {
               "type": "route_enters_orchestrator",
@@ -109071,7 +109203,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused todoist app where I can plan a move with a project and a starter checklist. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused todoist and file_system app where I can plan a move with a project and a starter checklist. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -109137,7 +109269,7 @@
         {
           "id": "evolve-merge-multitool-moving-day-hq__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge file_system and venmo into this same todoist app so I can track box inventories, completed tasks and deposit requests. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge venmo into this same todoist and file_system app so I can track box inventories, completed tasks and deposit requests. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -109302,7 +109434,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused amazon app where I can look up birthday gift options and compare current prices. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused amazon and venmo app where I can look up birthday gift options and compare current prices. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -109360,7 +109492,7 @@
         {
           "id": "evolve-merge-multitool-birthday-gift-pool__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge venmo and gmail into this same amazon app so I can track gift contributions and email the group. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge gmail into this same amazon and venmo app so I can track gift contributions and email the group. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -109540,7 +109672,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused splitwise app where I can set up a household ledger and split shared expenses. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused splitwise, todoist, and gmail app where I can set up a household ledger and split shared expenses. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -109622,7 +109754,7 @@
         {
           "id": "evolve-merge-multitool-roommate-household-hub__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge todoist and gmail into this same splitwise app so I can link chore assignments and housemate emails to the ledger. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Evolve this same splitwise, todoist, and gmail app so I can link chore assignments and housemate emails to the ledger. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -109765,7 +109897,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused amazon app where I can find exercise equipment and stage it in a shared gym cart. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused amazon and venmo app where I can find exercise equipment and stage it in a shared gym cart. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -109839,7 +109971,7 @@
         {
           "id": "evolve-merge-multitool-home-gym-coop__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge venmo into this same amazon app so I can revise equipment selections and adjust contribution requests. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge phone into this same amazon and venmo app so I can revise equipment selections and adjust contribution requests. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -109849,7 +109981,8 @@
               "type": "service_integrated",
               "value": [
                 "amazon",
-                "venmo"
+                "venmo",
+                "phone"
               ]
             },
             {
@@ -109904,7 +110037,7 @@
         {
           "id": "evolve-merge-multitool-home-gym-coop__evolve_2",
           "kind": "evolve",
-          "userMessage": "Merge phone into this workspace so I can text members about purchases and their shares. Keep every service connected, reconcile the results and retain my earlier records and controls.",
+          "userMessage": "Extend the merged workspace so I can text members about purchases and their shares. Keep every service connected, reconcile the results and retain my earlier records and controls.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -110010,7 +110143,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused amazon app where I can shop for weekly meal prep and stage ingredients in the cart. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused amazon, splitwise, and simple_note app where I can shop for weekly meal prep and stage ingredients in the cart. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -110100,7 +110233,7 @@
         {
           "id": "evolve-merge-multitool-mealprep-sunday-coop__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge splitwise and simple_note into this same amazon app so I can update grocery splits and cooking notes when the basket changes. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Evolve this same amazon, splitwise, and simple_note app so I can update grocery splits and cooking notes when the basket changes. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -110275,7 +110408,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused todoist app where I can set practice goals as a project with piano exercises. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused todoist and file_system app where I can set practice goals as a project with piano exercises. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -110345,7 +110478,7 @@
         {
           "id": "evolve-merge-multitool-piano-practice-log__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge file_system into this same todoist app so I can update a practice log file when I complete an exercise. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge gmail into this same todoist and file_system app so I can update a practice log file when I complete an exercise. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -110355,7 +110488,8 @@
               "type": "service_integrated",
               "value": [
                 "todoist",
-                "file_system"
+                "file_system",
+                "gmail"
               ]
             },
             {
@@ -110414,7 +110548,7 @@
         {
           "id": "evolve-merge-multitool-piano-practice-log__evolve_2",
           "kind": "evolve",
-          "userMessage": "Merge gmail into this workspace so I can email progress from the log and task list. Keep every service connected, reconcile the results and retain my earlier records and controls.",
+          "userMessage": "Extend the merged workspace so I can email progress from the log and task list. Keep every service connected, reconcile the results and retain my earlier records and controls.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -110516,7 +110650,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused spotify app where I can put together a music playlist for the morning carpool. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused spotify and splitwise app where I can put together a music playlist for the morning carpool. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -110594,7 +110728,7 @@
         {
           "id": "evolve-merge-multitool-carpool-commute-desk__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge splitwise into this same spotify app so I can track shared travel costs and swap tracks for the riders. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge phone into this same spotify and splitwise app so I can track shared travel costs and swap tracks for the riders. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -110604,7 +110738,8 @@
               "type": "service_integrated",
               "value": [
                 "spotify",
-                "splitwise"
+                "splitwise",
+                "phone"
               ]
             },
             {
@@ -110655,7 +110790,7 @@
         {
           "id": "evolve-merge-multitool-carpool-commute-desk__evolve_2",
           "kind": "evolve",
-          "userMessage": "Merge phone into this workspace so I can text riders updates based on the trip ledger and playlist. Keep every service connected, reconcile the results and retain my earlier records and controls.",
+          "userMessage": "Extend the merged workspace so I can text riders updates based on the trip ledger and playlist. Keep every service connected, reconcile the results and retain my earlier records and controls.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -110764,7 +110899,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused simple_note app where I can keep a planning note for a group cabin getaway. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused simple_note and venmo app where I can keep a planning note for a group cabin getaway. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -110834,7 +110969,7 @@
         {
           "id": "evolve-merge-multitool-getaway-cabin-circle__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge venmo into this same simple_note app so I can track deposit requests and append details to our trip note. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge phone into this same simple_note and venmo app so I can track deposit requests and append details to our trip note. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -110844,7 +110979,8 @@
               "type": "service_integrated",
               "value": [
                 "simple_note",
-                "venmo"
+                "venmo",
+                "phone"
               ]
             },
             {
@@ -110887,7 +111023,7 @@
         {
           "id": "evolve-merge-multitool-getaway-cabin-circle__evolve_2",
           "kind": "evolve",
-          "userMessage": "Merge phone into this workspace so I can text travel updates to the group from the saved plan. Keep every service connected, reconcile the results and retain my earlier records and controls.",
+          "userMessage": "Extend the merged workspace so I can text travel updates to the group from the saved plan. Keep every service connected, reconcile the results and retain my earlier records and controls.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -110997,7 +111133,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused spotify app where I can make a study playlist for final exams from catalog tracks. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused spotify and todoist app where I can make a study playlist for final exams from catalog tracks. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -111075,7 +111211,7 @@
         {
           "id": "evolve-merge-multitool-finals-focus-studio__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge todoist and amazon into this same spotify app so I can track study tasks and stage supplies as work progresses. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge amazon into this same spotify and todoist app so I can track study tasks and stage supplies as work progresses. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -111249,7 +111385,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused simple_note app where I can save study group plans and meeting details as notes. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused simple_note and splitwise app where I can save study group plans and meeting details as notes. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -111327,7 +111463,7 @@
         {
           "id": "evolve-merge-multitool-exam-study-group-hq__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge splitwise and phone into this same simple_note app so I can split group expenses, text members and update the notes. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge phone into this same simple_note and splitwise app so I can split group expenses, text members and update the notes. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -111492,7 +111628,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused amazon app where I can shop for shipping supplies for my craft business. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused amazon and file_system app where I can shop for shipping supplies for my craft business. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -111562,7 +111698,7 @@
         {
           "id": "evolve-merge-multitool-craft-shop-shipping-desk__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge file_system and phone into this same amazon app so I can maintain a shipping file and text dispatch updates. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge phone into this same amazon and file_system app so I can maintain a shipping file and text dispatch updates. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -111731,7 +111867,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused simple_note app where I can keep project briefs and client details in notes. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused simple_note and venmo app where I can keep project briefs and client details in notes. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -111797,7 +111933,7 @@
         {
           "id": "evolve-merge-multitool-freelance-client-studio__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge gmail and venmo into this same simple_note app so I can track client deposits, append changes and email clients. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge gmail into this same simple_note and venmo app so I can track client deposits, append changes and email clients. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -111963,7 +112099,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused todoist app where I can organize market stall setup into a checklist of jobs. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused todoist and splitwise app where I can organize market stall setup into a checklist of jobs. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -112037,7 +112173,7 @@
         {
           "id": "evolve-merge-multitool-market-stall-prep-hq__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge amazon and splitwise into this same todoist app so I can buy supplies and split the costs with other stallholders. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge amazon into this same todoist and splitwise app so I can buy supplies and split the costs with other stallholders. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -112460,7 +112596,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused todoist app where I can organize a care schedule with a project and daily tasks. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused todoist and amazon app where I can organize a care schedule with a project and daily tasks. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -112534,7 +112670,7 @@
         {
           "id": "evolve-merge-multitool-eldercare-care-desk__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge phone and amazon into this same todoist app so I can set alarms, text carers and add supplies to the cart. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge phone into this same todoist and amazon app so I can set alarms, text carers and add supplies to the cart. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -112728,7 +112864,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused amazon app where I can stage household restock supplies in my shopping cart. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused amazon and todoist app where I can stage household restock supplies in my shopping cart. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -112802,7 +112938,7 @@
         {
           "id": "evolve-merge-multitool-home-restock-weekend__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge todoist and gmail into this same amazon app so I can adjust household tasks and email restock plans. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge gmail into this same amazon and todoist app so I can adjust household tasks and email restock plans. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -112987,7 +113123,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused amazon app where I can find supplies for a shared woodshop and stage purchases. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused amazon and file_system app where I can find supplies for a shared woodshop and stage purchases. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -113061,7 +113197,7 @@
         {
           "id": "evolve-merge-multitool-woodshop-collective__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge file_system and gmail into this same amazon app so I can keep a materials file and email the workshop team. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge gmail into this same amazon and file_system app so I can keep a materials file and email the workshop team. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -115124,7 +115260,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused file_system app where I can file print jobs by moving designs into organized folders. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused file_system and simple_note app where I can file print jobs by moving designs into organized folders. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -115194,7 +115330,7 @@
         {
           "id": "evolve-merge-multitool-3d-printer-farm__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge amazon and simple_note into this same file_system app so I can update shop notes and order printing supplies. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge amazon into this same file_system and simple_note app so I can update shop notes and order printing supplies. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -115642,7 +115778,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused phone app where I can send invitations for a baby shower by text. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused phone and venmo app where I can send invitations for a baby shower by text. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -115712,7 +115848,7 @@
         {
           "id": "evolve-merge-multitool-babyshower-hosting__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge venmo and gmail into this same phone app so I can manage contribution requests and reply to guest emails. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge gmail into this same phone and venmo app so I can manage contribution requests and reply to guest emails. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -116162,7 +116298,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused simple_note app where I can find the current inventory in our shared cabin pantry notes. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused simple_note and amazon app where I can find the current inventory in our shared cabin pantry notes. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -116236,7 +116372,7 @@
         {
           "id": "evolve-merge-multitool-cabin-communal-pantry__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge splitwise and amazon into this same simple_note app so I can stage pantry purchases and split the cost among residents. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge splitwise into this same simple_note and amazon app so I can stage pantry purchases and split the cost among residents. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -116689,7 +116825,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused spotify app where I can build a playlist of music for an upcoming church service. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused spotify and todoist app where I can build a playlist of music for an upcoming church service. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -116767,7 +116903,7 @@
         {
           "id": "evolve-merge-multitool-church-service-planner__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge todoist and gmail into this same spotify app so I can connect service tasks and email announcements to playlist edits. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge gmail into this same spotify and todoist app so I can connect service tasks and email announcements to playlist edits. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -116964,7 +117100,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused splitwise app where I can set up a climbing group and split outing costs. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused splitwise and simple_note app where I can set up a climbing group and split outing costs. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -117038,7 +117174,7 @@
         {
           "id": "evolve-merge-multitool-climbing-gym-crew__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge simple_note and venmo into this same splitwise app so I can request contributions and append updates to climbing notes. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge venmo into this same splitwise and simple_note app so I can request contributions and append updates to climbing notes. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -117241,7 +117377,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused gmail app where I can review incoming college application correspondence. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused gmail and simple_note app where I can review incoming college application correspondence. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -117307,7 +117443,7 @@
         {
           "id": "evolve-merge-multitool-college-application-coach__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge phone and simple_note into this same gmail app so I can link application notes, text reminders and outgoing email. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge phone into this same gmail and simple_note app so I can link application notes, text reminders and outgoing email. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -117505,7 +117641,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused todoist app where I can organize a neighborhood mural project into tasks. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused todoist and splitwise app where I can organize a neighborhood mural project into tasks. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -117583,7 +117719,7 @@
         {
           "id": "evolve-merge-multitool-community-mural-project__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge simple_note and splitwise into this same todoist app so I can keep mural notes and record shared material expenses. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge simple_note into this same todoist and splitwise app so I can keep mural notes and record shared material expenses. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -118057,7 +118193,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused file_system app where I can save dance recital media details in a file. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused file_system and spotify app where I can save dance recital media details in a file. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -118131,7 +118267,7 @@
         {
           "id": "evolve-merge-multitool-dance-recital-media__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge todoist and spotify into this same file_system app so I can create production tasks and playlists for recital segments. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge todoist into this same file_system and spotify app so I can create production tasks and playlists for recital segments. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -118376,7 +118512,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused todoist app where I can schedule dog walking jobs as tasks in a project. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused todoist and simple_note app where I can schedule dog walking jobs as tasks in a project. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -118446,7 +118582,7 @@
         {
           "id": "evolve-merge-multitool-dog-walking-empire__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge venmo and simple_note into this same todoist app so I can link completed walks with diary entries and payment requests. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge venmo into this same todoist and simple_note app so I can link completed walks with diary entries and payment requests. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -118669,7 +118805,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused file_system app where I can organize estate sale inventory into folders and files. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused file_system and todoist app where I can organize estate sale inventory into folders and files. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -118747,7 +118883,7 @@
         {
           "id": "evolve-merge-multitool-estate-sale-prep__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge phone and todoist into this same file_system app so I can update inventory, assign prep tasks and text helpers. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge phone into this same file_system and todoist app so I can update inventory, assign prep tasks and text helpers. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -120008,7 +120144,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused gmail app where I can send project correspondence to my retainer clients. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused gmail, venmo, and todoist app where I can send project correspondence to my retainer clients. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -120086,7 +120222,7 @@
         {
           "id": "evolve-merge-multitool-freelance-retainer-desk__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge venmo and todoist into this same gmail app so I can set up client tasks and request payments alongside each email. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Evolve this same gmail, venmo, and todoist app so I can set up client tasks and request payments alongside each email. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -121314,7 +121450,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused gmail app where I can review inbox threads about my insurance claim. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused gmail and file_system app where I can review inbox threads about my insurance claim. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -121380,7 +121516,7 @@
         {
           "id": "evolve-merge-multitool-insurance-claim-binder__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge file_system and phone into this same gmail app so I can save claim documents, add contacts and send text updates. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge phone into this same gmail and file_system app so I can save claim documents, add contacts and send text updates. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -121579,7 +121715,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused todoist app where I can organize a children's piano recital into practice tasks. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused spotify and todoist app where I can organize a children's piano recital into practice tasks. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -121665,7 +121801,7 @@
         {
           "id": "evolve-merge-multitool-kids-piano-recital__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge phone and spotify into this same todoist app so I can link performance music and parent texts to practice progress. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge phone into this same spotify and todoist app so I can link performance music and parent texts to practice progress. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -121860,7 +121996,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused gmail app where I can review tenant and contractor emails for apartment turnover. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused gmail and file_system app where I can review tenant and contractor emails for apartment turnover. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -121926,7 +122062,7 @@
         {
           "id": "evolve-merge-multitool-landlord-unit-makeready__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge file_system and amazon into this same gmail app so I can file repair records and stage maintenance supplies. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge amazon into this same gmail and file_system app so I can file repair records and stage maintenance supplies. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -122118,7 +122254,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused splitwise app where I can organize shared meal deliveries and split food costs. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused simple_note, phone, and splitwise app where I can organize shared meal deliveries and split food costs. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -122204,7 +122340,7 @@
         {
           "id": "evolve-merge-multitool-meal-train-organizer__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge simple_note and phone into this same splitwise app so I can coordinate volunteer texts, meal notes and additional expenses. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Evolve this same simple_note, phone, and splitwise app so I can coordinate volunteer texts, meal notes and additional expenses. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -122387,7 +122523,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused file_system app where I can sort old mixtape recordings into archive folders. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused file_system and todoist app where I can sort old mixtape recordings into archive folders. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -122461,7 +122597,7 @@
         {
           "id": "evolve-merge-multitool-mixtape-legacy-project__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge spotify and todoist into this same file_system app so I can link transfer tasks and streaming playlists to the files. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge spotify into this same file_system and todoist app so I can link transfer tasks and streaming playlists to the files. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -122657,7 +122793,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused amazon app where I can review past purchases for my model railway layout. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused amazon and simple_note app where I can review past purchases for my model railway layout. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -122723,7 +122859,7 @@
         {
           "id": "evolve-merge-multitool-model-train-layout__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge gmail and simple_note into this same amazon app so I can connect build notes and email updates to parts shopping. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge gmail into this same amazon and simple_note app so I can connect build notes and email updates to parts shopping. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -124502,7 +124638,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused amazon app where I can find and order sneakers for my resale inventory. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused amazon and simple_note app where I can find and order sneakers for my resale inventory. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -124576,7 +124712,7 @@
         {
           "id": "evolve-merge-multitool-sneaker-resale-loop__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge venmo and simple_note into this same amazon app so I can maintain sales notes and request buyer payments. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge venmo into this same amazon and simple_note app so I can maintain sales notes and request buyer payments. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -124792,7 +124928,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused todoist app where I can schedule snow clearing stops as a project checklist. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused todoist and phone app where I can schedule snow clearing stops as a project checklist. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -124862,7 +124998,7 @@
         {
           "id": "evolve-merge-multitool-snow-plow-service__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge phone and venmo into this same todoist app so I can complete jobs, text customers and request payment. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge venmo into this same todoist and phone app so I can complete jobs, text customers and request payment. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -125076,7 +125212,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused file_system app where I can read my storm preparation checklist from its current file. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused amazon and file_system app where I can read my storm preparation checklist from its current file. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -125146,7 +125282,7 @@
         {
           "id": "evolve-merge-multitool-storm-prep-kit__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge phone and amazon into this same file_system app so I can stage missing items, organize files and text family members. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge phone into this same amazon and file_system app so I can stage missing items, organize files and text family members. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -126147,7 +126283,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused gmail app where I can reply to prospective car buyers in existing email threads. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused gmail and phone app where I can reply to prospective car buyers in existing email threads. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -126213,7 +126349,7 @@
         {
           "id": "evolve-merge-multitool-used-car-sale-closer__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge phone into this same gmail app so I can coordinate text updates and replies with the same buyers. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge venmo into this same gmail and phone app so I can coordinate text updates and replies with the same buyers. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -126222,6 +126358,7 @@
             {
               "type": "service_integrated",
               "value": [
+                "venmo",
                 "gmail",
                 "phone"
               ]
@@ -126282,7 +126419,7 @@
         {
           "id": "evolve-merge-multitool-used-car-sale-closer__evolve_2",
           "kind": "evolve",
-          "userMessage": "Merge venmo into this workspace so I can request payment and confirm the sale by text and email. Keep every service connected, reconcile the results and retain my earlier records and controls.",
+          "userMessage": "Extend the merged workspace so I can request payment and confirm the sale by text and email. Keep every service connected, reconcile the results and retain my earlier records and controls.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -126698,7 +126835,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused amazon app where I can find the order details for a warranty claim. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused amazon and gmail app where I can find the order details for a warranty claim. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -126756,7 +126893,7 @@
         {
           "id": "evolve-merge-multitool-warranty-claim-runner__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge gmail into this same amazon app so I can match receipts to correspondence and send a claim email. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge phone into this same amazon and gmail app so I can match receipts to correspondence and send a claim email. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -126766,7 +126903,8 @@
               "type": "service_integrated",
               "value": [
                 "amazon",
-                "gmail"
+                "gmail",
+                "phone"
               ]
             },
             {
@@ -126817,7 +126955,7 @@
         {
           "id": "evolve-merge-multitool-warranty-claim-runner__evolve_2",
           "kind": "evolve",
-          "userMessage": "Merge phone into this workspace so I can set a reminder alarm to check on the claim. Keep every service connected, reconcile the results and retain my earlier records and controls.",
+          "userMessage": "Extend the merged workspace so I can set a reminder alarm to check on the claim. Keep every service connected, reconcile the results and retain my earlier records and controls.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -127454,7 +127592,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused todoist app where I can plan rental turnover chores by property in a project. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused splitwise and todoist app where I can plan rental turnover chores by property in a project. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -127528,7 +127666,7 @@
         {
           "id": "evolve-merge-multitool-airbnb-turnover-kit__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge amazon and splitwise into this same todoist app so I can stage supplies and split turnover expenses. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge amazon into this same splitwise and todoist app so I can stage supplies and split turnover expenses. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -127990,7 +128128,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused simple_note app where I can log street performances and set details in a journal. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused simple_note and spotify app where I can log street performances and set details in a journal. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -128064,7 +128202,7 @@
         {
           "id": "evolve-merge-multitool-busking-season-tracker__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge venmo and spotify into this same simple_note app so I can link music selections with receipts and performer payments. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge venmo into this same simple_note and spotify app so I can link music selections with receipts and performer payments. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -129019,7 +129157,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused todoist app where I can organize chess training sessions into a weekly checklist. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused simple_note and todoist app where I can organize chess training sessions into a weekly checklist. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -129093,7 +129231,7 @@
         {
           "id": "evolve-merge-multitool-marathon-training-camp__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge simple_note into this same todoist app so I can log practice results as I complete training tasks. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge phone into this same simple_note and todoist app so I can log practice results as I complete training tasks. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -129103,7 +129241,8 @@
               "type": "service_integrated",
               "value": [
                 "simple_note",
-                "todoist"
+                "todoist",
+                "phone"
               ]
             },
             {
@@ -129162,7 +129301,7 @@
         {
           "id": "evolve-merge-multitool-marathon-training-camp__evolve_2",
           "kind": "evolve",
-          "userMessage": "Merge phone into this workspace so I can text the coach a summary and update completed sessions. Keep every service connected, reconcile the results and retain my earlier records and controls.",
+          "userMessage": "Extend the merged workspace so I can text the coach a summary and update completed sessions. Keep every service connected, reconcile the results and retain my earlier records and controls.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -129287,7 +129426,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused simple_note app where I can keep individual client session logs for my practice. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused spotify and simple_note app where I can keep individual client session logs for my practice. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -129365,7 +129504,7 @@
         {
           "id": "evolve-merge-multitool-massage-therapist-desk__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge gmail and spotify into this same simple_note app so I can coordinate treatment playlists, email replies and session notes. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge gmail into this same spotify and simple_note app so I can coordinate treatment playlists, email replies and session notes. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -129557,7 +129696,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused simple_note app where I can look up existing show notes for a podcast episode. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused todoist and simple_note app where I can look up existing show notes for a podcast episode. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -129623,7 +129762,7 @@
         {
           "id": "evolve-merge-multitool-podcast-episode-pipeline__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge todoist and spotify into this same simple_note app so I can link episode tasks and music selections to new show notes. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge spotify into this same todoist and simple_note app so I can link episode tasks and music selections to new show notes. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -130375,7 +130514,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused simple_note app where I can keep glass specifications for each commissioned piece. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused venmo, simple_note, and file_system app where I can keep glass specifications for each commissioned piece. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -130453,7 +130592,7 @@
         {
           "id": "evolve-merge-multitool-stained-glass-commissions__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge venmo and file_system into this same simple_note app so I can version pattern files and adjust deposit requests with quotes. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Evolve this same venmo, simple_note, and file_system app so I can version pattern files and adjust deposit requests with quotes. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -130912,7 +131051,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused spotify app where I can build genre playlists for my DJ collective. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused spotify and todoist app where I can build genre playlists for my DJ collective. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -130990,7 +131129,7 @@
         {
           "id": "evolve-merge-multitool-vinyl-dj-collective__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge venmo and todoist into this same spotify app so I can connect gig preparation tasks with record fund requests. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge venmo into this same spotify and todoist app so I can connect gig preparation tasks with record fund requests. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -131173,7 +131312,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused splitwise app where I can divide wedding band expenses by each vendor's share. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused splitwise and spotify app where I can divide wedding band expenses by each vendor's share. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -131263,7 +131402,7 @@
         {
           "id": "evolve-merge-multitool-wedding-band-rehearsals__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge spotify and todoist into this same splitwise app so I can coordinate reception music and booking paperwork tasks. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge todoist into this same splitwise and spotify app so I can coordinate reception music and booking paperwork tasks. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -131978,7 +132117,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused file_system app where I can file negative scans in separate folders by film roll. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused file_system and simple_note app where I can file negative scans in separate folders by film roll. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -132052,7 +132191,7 @@
         {
           "id": "evolve-merge-multitool-darkroom-coop__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge simple_note and splitwise into this same file_system app so I can keep chemistry notes and split darkroom rent. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge splitwise into this same file_system and simple_note app so I can keep chemistry notes and split darkroom rent. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -132265,7 +132404,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused file_system app where I can organize my fellowship application documents in folders. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused todoist and file_system app where I can organize my fellowship application documents in folders. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -132339,7 +132478,7 @@
         {
           "id": "evolve-merge-multitool-fellowship-application-hq__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge gmail and todoist into this same file_system app so I can draft replies and track questions on recommender tasks. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge gmail into this same todoist and file_system app so I can draft replies and track questions on recommender tasks. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
@@ -132554,7 +132693,7 @@
       },
       "intentions": [
         {
-          "intention": "I need a focused gmail app where I can review incoming invoice emails for a mystery dinner. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
+          "intention": "I need a focused gmail and splitwise app where I can review incoming invoice emails for a mystery dinner. Give me a request field and a submit button. Use my live account and keep the results visible when I return.",
           "horizonTurns": 7
         }
       ],
@@ -132628,7 +132767,7 @@
         {
           "id": "evolve-merge-multitool-murder-mystery-troupe__evolve_1",
           "kind": "evolve",
-          "userMessage": "Merge simple_note and splitwise into this same gmail app so I can split prop expenses, save script notes and reply to cast mail. Keep all records and controls here and show the linked results together.",
+          "userMessage": "Merge simple_note into this same gmail and splitwise app so I can split prop expenses, save script notes and reply to cast mail. Keep all records and controls here and show the linked results together.",
           "assertions": [
             {
               "type": "app_evolved",
