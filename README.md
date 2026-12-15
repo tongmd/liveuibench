@@ -21,7 +21,9 @@ For an existing checkout, run `git submodule update --init --recursive` first. T
 
 ## Dataset
 
-The release includes 500 cases (328 development and 172 public test), with the original 230 initial-world fixtures. The original 319 cases are retained unchanged; 181 authored development variants add concrete note, file, task and alarm workflows. New cases have no dedicated initial-world fixture and must run in an isolated authenticated account. These additions are authored data, not measured model results or a new held-out set. Ordered interactions cover opening an application, submitting information, revising a request, and reopening saved state.
+The release contains **800 cases** (461 dev and 339 public test). The first 500 cases and all 230 fixtures are unchanged. The [300 new cases](benchmarks/evolution-300-provenance.json) reuse verified workflows from the original 319 seeds. They cover 180 single-app requirement changes and 120 cross-app merges. They inherit the source splits and share scenarios with the original cases.
+
+Each new case has two `evolve` turns. The runner sends each new requirement to `/agent/patch-app`, checks the original app ID, patch version, executable controls and service permissions, then continues using the updated app. A final reopen checks saved state.
 
 - [Cases](benchmarks/liveuibench.json)
 - [Fixtures](benchmarks/fixtures/)
@@ -30,7 +32,7 @@ The release includes 500 cases (328 development and 172 public test), with the o
 
 The published benchmark data and fixture hashes are preserved.
 
-The [expanded dataset](benchmarks/liveuibench-expanded.json) extends all 500 cases and their 517 application groups with 1,034 source-bound Agent Memory and personalized-interface continuations. Original intentions, episodes, assertions, splits, and fixtures are retained. Each continuation runs after the original business workflow in the same owner, world, and application, with new conversations for learning, correction, forgetting, interface adaptation, and preservation checks. Validate with `npm run bench:expanded -- --validate`. See the [evaluation guide](benchmarks/README.md#source-bound-expansion). The earlier 28 standalone probes remain available as development fixtures; they are not the main expansion. No model scores are reported.
+The [expanded dataset](benchmarks/liveuibench-expanded.json) extends all 800 cases and their 817 application groups with 1,634 source-bound Agent Memory and personalized-interface continuations. Original intentions, episodes, assertions, splits, and fixtures are retained. Each continuation runs after the original business workflow in the same owner, world, and application, with new conversations for learning, correction, forgetting, interface adaptation, and preservation checks. Validate with `npm run bench:expanded -- --validate`. See the [evaluation guide](benchmarks/README.md#source-bound-expansion). The earlier 28 standalone probes remain available as development fixtures; they are not the main expansion. No model scores are reported.
 
 
 ## Run Evaluation
@@ -60,7 +62,7 @@ npm run bench:liveui -- \
 
 Legacy behavior-only evaluation still uses the API-payload transport and does not assess GUI operation.
 
-Each case owns its runtime process, SQLite database, application registry, AppWorld instance, and evidence directory. Use a fresh output directory for each run. See the [evaluation guide](benchmarks/README.md) for metrics, complete runs, serial evaluation, and diagnostic harnesses.
+Each case owns its runtime process, SQLite database, application registry, AppWorld instance, and evidence directory. Use `--split all --offset 500 --limit 300` to select the evolution cases. Start with a fresh output directory. Add `--resume` to the same parallel command to reuse completed cases and retry incomplete or transient API failures. See the [evaluation guide](benchmarks/README.md) for metrics, complete runs, serial evaluation, and diagnostic harnesses.
 
 ## Development
 

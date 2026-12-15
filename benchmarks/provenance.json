@@ -9,8 +9,8 @@
   "excludedSplits": [
     "sealed_test"
   ],
-  "caseCount": 500,
-  "datasetSha256": "26fc400c176c7eb02ff43c0f5d0b60cc091b1f3f34f499dd7aae624d82f00c16",
+  "caseCount": 800,
+  "datasetSha256": "4e93d896a31e1b2db99141eb9ca00a1874fe3e7b8329d527289abb0a3e5d2790",
   "omittedMetadata": [
     "auditNote",
     "worldEvidence"
@@ -946,5 +946,15 @@
     "authorship": "Authored template variants with concrete creation, revision and reopen tasks; not human-collected or model-evaluated.",
     "provenanceFile": "authored-500-provenance.json",
     "modelResults": null
+  },
+  "evolutionExpansion": {
+    "base500DatasetSha256": "26fc400c176c7eb02ff43c0f5d0b60cc091b1f3f34f499dd7aae624d82f00c16",
+    "expanded800DatasetSha256": "4e93d896a31e1b2db99141eb9ca00a1874fe3e7b8329d527289abb0a3e5d2790",
+    "addedCaseCount": 300,
+    "breakdown": {
+      "singleAppEvolution": 180,
+      "crossAppMerge": 120
+    },
+    "provenanceFile": "evolution-300-provenance.json"
   }
 }

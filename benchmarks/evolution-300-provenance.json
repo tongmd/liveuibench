@@ -1,0 +1,2114 @@
+{
+  "schemaVersion": "liveuibench.evolution-expansion.v1",
+  "base500DatasetSha256": "26fc400c176c7eb02ff43c0f5d0b60cc091b1f3f34f499dd7aae624d82f00c16",
+  "expanded800DatasetSha256": "4e93d896a31e1b2db99141eb9ca00a1874fe3e7b8329d527289abb0a3e5d2790",
+  "addedCaseCount": 300,
+  "breakdown": {
+    "singleAppEvolution": 180,
+    "crossAppMerge": 120
+  },
+  "sourceCaseMapping": {
+    "evolve-app-spotify-weekly-commute-playlist": {
+      "sourceCaseId": "spotify-weekly-commute-playlist",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-spotify-adaptive-workout-set": {
+      "sourceCaseId": "spotify-adaptive-workout-set",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-spotify-genre-explorer-week": {
+      "sourceCaseId": "spotify-genre-explorer-week",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-spotify-liked-songs-triage": {
+      "sourceCaseId": "spotify-liked-songs-triage",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "spotify-liked-songs-triage"
+    },
+    "evolve-app-spotify-dinner-party-queue": {
+      "sourceCaseId": "spotify-dinner-party-queue",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-spotify-bedtime-winddown": {
+      "sourceCaseId": "spotify-bedtime-winddown",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-spotify-focus-session-tracker": {
+      "sourceCaseId": "spotify-focus-session-tracker",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-spotify-artist-deep-dive": {
+      "sourceCaseId": "spotify-artist-deep-dive",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-spotify-mood-music-journal": {
+      "sourceCaseId": "spotify-mood-music-journal",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-spotify-roadtrip-builder": {
+      "sourceCaseId": "spotify-roadtrip-builder",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-spotify-language-immersion": {
+      "sourceCaseId": "spotify-language-immersion",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-amazon-wishlist-price-watch": {
+      "sourceCaseId": "amazon-wishlist-price-watch",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-amazon-home-restock-pad": {
+      "sourceCaseId": "amazon-home-restock-pad",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-amazon-gift-planner-recipients": {
+      "sourceCaseId": "amazon-gift-planner-recipients",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-amazon-returns-refund-tracker": {
+      "sourceCaseId": "amazon-returns-refund-tracker",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-amazon-review-backlog": {
+      "sourceCaseId": "amazon-review-backlog",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-amazon-prime-value-ledger": {
+      "sourceCaseId": "amazon-prime-value-ledger",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-amazon-monthly-cart-budget": {
+      "sourceCaseId": "amazon-monthly-cart-budget",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-amazon-trusted-seller-shortlist": {
+      "sourceCaseId": "amazon-trusted-seller-shortlist",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-amazon-preorder-question-followup": {
+      "sourceCaseId": "amazon-preorder-question-followup",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-amazon-occasion-giftwrap-queue": {
+      "sourceCaseId": "amazon-occasion-giftwrap-queue",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-amazon-family-size-variation-tracker": {
+      "sourceCaseId": "amazon-family-size-variation-tracker",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-amazon-home-gym-goal-tracker": {
+      "sourceCaseId": "amazon-home-gym-goal-tracker",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-amazon-kids-seasonal-sizeup": {
+      "sourceCaseId": "amazon-kids-seasonal-sizeup",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-gmail-invoice-chaser-tracker": {
+      "sourceCaseId": "gmail-invoice-chaser-tracker",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "gmail-invoice-chaser-tracker"
+    },
+    "evolve-app-gmail-newsletter-triage-inbox": {
+      "sourceCaseId": "gmail-newsletter-triage-inbox",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "gmail-newsletter-triage-inbox"
+    },
+    "evolve-app-gmail-job-application-pipeline": {
+      "sourceCaseId": "gmail-job-application-pipeline",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "gmail-job-application-pipeline"
+    },
+    "evolve-app-gmail-vip-star-digest": {
+      "sourceCaseId": "gmail-vip-star-digest",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "gmail-vip-star-digest"
+    },
+    "evolve-app-gmail-receipt-collector-attachments": {
+      "sourceCaseId": "gmail-receipt-collector-attachments",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "gmail-receipt-collector-attachments"
+    },
+    "evolve-app-gmail-unsubscribe-cleanup-board": {
+      "sourceCaseId": "gmail-unsubscribe-cleanup-board",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "gmail-unsubscribe-cleanup-board"
+    },
+    "evolve-app-gmail-project-thread-workspace": {
+      "sourceCaseId": "gmail-project-thread-workspace",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "gmail-project-thread-workspace"
+    },
+    "evolve-app-gmail-waiting-on-reply-tracker": {
+      "sourceCaseId": "gmail-waiting-on-reply-tracker",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "gmail-waiting-on-reply-tracker"
+    },
+    "evolve-app-gmail-family-forwarding-hub": {
+      "sourceCaseId": "gmail-family-forwarding-hub",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "gmail-family-forwarding-hub"
+    },
+    "evolve-app-gmail-event-rsvp-collector": {
+      "sourceCaseId": "gmail-event-rsvp-collector",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "gmail-event-rsvp-collector"
+    },
+    "evolve-app-gmail-spam-review-safelist": {
+      "sourceCaseId": "gmail-spam-review-safelist",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "gmail-spam-review-safelist"
+    },
+    "evolve-app-gmail-daily-briefing-board": {
+      "sourceCaseId": "gmail-daily-briefing-board",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "gmail-daily-briefing-board"
+    },
+    "evolve-app-gmail-recruiter-outreach-batch": {
+      "sourceCaseId": "gmail-recruiter-outreach-batch",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "gmail-recruiter-outreach-batch"
+    },
+    "evolve-app-gmail-support-ticket-inbox": {
+      "sourceCaseId": "gmail-support-ticket-inbox",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "gmail-support-ticket-inbox"
+    },
+    "evolve-app-phone-family-birthday-tracker": {
+      "sourceCaseId": "phone-family-birthday-tracker",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "phone-family-birthday-tracker"
+    },
+    "evolve-app-phone-morning-routine-alarms": {
+      "sourceCaseId": "phone-morning-routine-alarms",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-phone-work-contacts-onboarding": {
+      "sourceCaseId": "phone-work-contacts-onboarding",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-phone-long-distance-checkin-log": {
+      "sourceCaseId": "phone-long-distance-checkin-log",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "phone-long-distance-checkin-log"
+    },
+    "evolve-app-phone-medication-alarm-schedule": {
+      "sourceCaseId": "phone-medication-alarm-schedule",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-phone-voice-note-diary": {
+      "sourceCaseId": "phone-voice-note-diary",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-phone-group-invite-blast": {
+      "sourceCaseId": "phone-group-invite-blast",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "phone-group-invite-blast"
+    },
+    "evolve-app-phone-daily-standup-nudge": {
+      "sourceCaseId": "phone-daily-standup-nudge",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "phone-daily-standup-nudge"
+    },
+    "evolve-app-phone-conversation-recap": {
+      "sourceCaseId": "phone-conversation-recap",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "phone-conversation-recap"
+    },
+    "evolve-app-phone-newborn-feed-alarms": {
+      "sourceCaseId": "phone-newborn-feed-alarms",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-phone-vip-contact-shortcuts": {
+      "sourceCaseId": "phone-vip-contact-shortcuts",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "phone-vip-contact-shortcuts"
+    },
+    "evolve-app-phone-voice-checkin-eldercare": {
+      "sourceCaseId": "phone-voice-checkin-eldercare",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "phone-voice-checkin-eldercare"
+    },
+    "evolve-app-phone-move-address-updater": {
+      "sourceCaseId": "phone-move-address-updater",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "phone-move-address-updater"
+    },
+    "evolve-app-phone-anniversary-countdown": {
+      "sourceCaseId": "phone-anniversary-countdown",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-venmo-roommate-utility-splitter": {
+      "sourceCaseId": "venmo-roommate-utility-splitter",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "venmo-roommate-utility-splitter"
+    },
+    "evolve-app-venmo-weekly-allowance-tracker": {
+      "sourceCaseId": "venmo-weekly-allowance-tracker",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "venmo-weekly-allowance-tracker"
+    },
+    "evolve-app-venmo-trip-expense-pool": {
+      "sourceCaseId": "venmo-trip-expense-pool",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "venmo-trip-expense-pool"
+    },
+    "evolve-app-venmo-freelance-invoice-desk": {
+      "sourceCaseId": "venmo-freelance-invoice-desk",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "venmo-freelance-invoice-desk"
+    },
+    "evolve-app-venmo-savings-goal-jar": {
+      "sourceCaseId": "venmo-savings-goal-jar",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "venmo-savings-goal-jar"
+    },
+    "evolve-app-venmo-recurring-rent-collector": {
+      "sourceCaseId": "venmo-recurring-rent-collector",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "venmo-recurring-rent-collector"
+    },
+    "evolve-app-venmo-lunch-club-ledger": {
+      "sourceCaseId": "venmo-lunch-club-ledger",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "venmo-lunch-club-ledger"
+    },
+    "evolve-app-venmo-gift-pool-organizer": {
+      "sourceCaseId": "venmo-gift-pool-organizer",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "venmo-gift-pool-organizer"
+    },
+    "evolve-app-venmo-spending-category-diary": {
+      "sourceCaseId": "venmo-spending-category-diary",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "venmo-spending-category-diary"
+    },
+    "evolve-app-venmo-borrow-repay-tracker": {
+      "sourceCaseId": "venmo-borrow-repay-tracker",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "venmo-borrow-repay-tracker"
+    },
+    "evolve-app-venmo-received-requests-triage": {
+      "sourceCaseId": "venmo-received-requests-triage",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "venmo-received-requests-triage"
+    },
+    "evolve-app-venmo-team-dues-collector": {
+      "sourceCaseId": "venmo-team-dues-collector",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "venmo-team-dues-collector"
+    },
+    "evolve-app-splitwise-roommate-grocery-tab": {
+      "sourceCaseId": "splitwise-roommate-grocery-tab",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "splitwise-roommate-grocery-tab"
+    },
+    "evolve-app-splitwise-italy-trip-ledger": {
+      "sourceCaseId": "splitwise-italy-trip-ledger",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "splitwise-italy-trip-ledger"
+    },
+    "evolve-app-splitwise-house-utilities-monthly": {
+      "sourceCaseId": "splitwise-house-utilities-monthly",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "splitwise-house-utilities-monthly"
+    },
+    "evolve-app-splitwise-ski-cabin-weekend": {
+      "sourceCaseId": "splitwise-ski-cabin-weekend",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "splitwise-ski-cabin-weekend"
+    },
+    "evolve-app-splitwise-babysitting-coop": {
+      "sourceCaseId": "splitwise-babysitting-coop",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "splitwise-babysitting-coop"
+    },
+    "evolve-app-splitwise-bachelor-party-budget": {
+      "sourceCaseId": "splitwise-bachelor-party-budget",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "splitwise-bachelor-party-budget"
+    },
+    "evolve-app-splitwise-fantasy-league-pot": {
+      "sourceCaseId": "splitwise-fantasy-league-pot",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "splitwise-fantasy-league-pot"
+    },
+    "evolve-app-splitwise-road-trip-fuel-tolls": {
+      "sourceCaseId": "splitwise-road-trip-fuel-tolls",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "splitwise-road-trip-fuel-tolls"
+    },
+    "evolve-app-splitwise-thanksgiving-potluck": {
+      "sourceCaseId": "splitwise-thanksgiving-potluck",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "splitwise-thanksgiving-potluck"
+    },
+    "evolve-app-splitwise-shared-streaming-bills": {
+      "sourceCaseId": "splitwise-shared-streaming-bills",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "splitwise-shared-streaming-bills"
+    },
+    "evolve-app-splitwise-camping-gear-food": {
+      "sourceCaseId": "splitwise-camping-gear-food",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "splitwise-camping-gear-food"
+    },
+    "evolve-app-todoist-marathon-training-block": {
+      "sourceCaseId": "todoist-marathon-training-block",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-todoist-thesis-chapter-tracker": {
+      "sourceCaseId": "todoist-thesis-chapter-tracker",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-todoist-newborn-night-shifts": {
+      "sourceCaseId": "todoist-newborn-night-shifts",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "todoist-newborn-night-shifts"
+    },
+    "evolve-app-todoist-sourdough-starter-diary": {
+      "sourceCaseId": "todoist-sourdough-starter-diary",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-todoist-apartment-move-out": {
+      "sourceCaseId": "todoist-apartment-move-out",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-todoist-content-calendar-solo": {
+      "sourceCaseId": "todoist-content-calendar-solo",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "todoist-content-calendar-solo"
+    },
+    "evolve-app-todoist-medication-titration": {
+      "sourceCaseId": "todoist-medication-titration",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-todoist-garden-bed-rotation": {
+      "sourceCaseId": "todoist-garden-bed-rotation",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-todoist-book-club-host": {
+      "sourceCaseId": "todoist-book-club-host",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "todoist-book-club-host"
+    },
+    "evolve-app-todoist-job-hunt-pipeline": {
+      "sourceCaseId": "todoist-job-hunt-pipeline",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-todoist-home-reno-punchlist": {
+      "sourceCaseId": "todoist-home-reno-punchlist",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "todoist-home-reno-punchlist"
+    },
+    "evolve-app-todoist-language-streak": {
+      "sourceCaseId": "todoist-language-streak",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-simple_note-pantry-restock": {
+      "sourceCaseId": "simple_note-pantry-restock",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "simple_note-pantry-restock"
+    },
+    "evolve-app-simple_note-reading-log": {
+      "sourceCaseId": "simple_note-reading-log",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "simple_note-reading-log"
+    },
+    "evolve-app-simple_note-lift-prs": {
+      "sourceCaseId": "simple_note-lift-prs",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "simple_note-lift-prs"
+    },
+    "evolve-app-simple_note-gift-ideas": {
+      "sourceCaseId": "simple_note-gift-ideas",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "simple_note-gift-ideas"
+    },
+    "evolve-app-simple_note-gratitude-journal": {
+      "sourceCaseId": "simple_note-gratitude-journal",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "simple_note-gratitude-journal"
+    },
+    "evolve-app-simple_note-meeting-actions": {
+      "sourceCaseId": "simple_note-meeting-actions",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "simple_note-meeting-actions"
+    },
+    "evolve-app-simple_note-coffee-tasting": {
+      "sourceCaseId": "simple_note-coffee-tasting",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "simple_note-coffee-tasting"
+    },
+    "evolve-app-simple_note-plant-care": {
+      "sourceCaseId": "simple_note-plant-care",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "simple_note-plant-care"
+    },
+    "evolve-app-amazon_venmo-category-cap-dashboard": {
+      "sourceCaseId": "amazon_venmo-category-cap-dashboard",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-amazon_venmo-trip-shared-cost-planner": {
+      "sourceCaseId": "amazon_venmo-trip-shared-cost-planner",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "amazon_venmo-trip-shared-cost-planner"
+    },
+    "evolve-app-amazon_venmo-price-drop-buy-signal": {
+      "sourceCaseId": "amazon_venmo-price-drop-buy-signal",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-amazon_venmo-allowance-kid-orders": {
+      "sourceCaseId": "amazon_venmo-allowance-kid-orders",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "amazon_venmo-allowance-kid-orders"
+    },
+    "evolve-app-file_system-weekly-work-journal": {
+      "sourceCaseId": "file_system-weekly-work-journal",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-file_system-recipe-box-tags": {
+      "sourceCaseId": "file_system-recipe-box-tags",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-file_system-photo-trip-archiver": {
+      "sourceCaseId": "file_system-photo-trip-archiver",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "file_system-photo-trip-archiver"
+    },
+    "evolve-app-file_system-document-backup-mirror": {
+      "sourceCaseId": "file_system-document-backup-mirror",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "file_system-document-backup-mirror"
+    },
+    "evolve-app-file_system-project-scaffold-starter": {
+      "sourceCaseId": "file_system-project-scaffold-starter",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-file_system-download-sorter": {
+      "sourceCaseId": "file_system-download-sorter",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "file_system-download-sorter"
+    },
+    "evolve-app-file_system-reading-notes-book": {
+      "sourceCaseId": "file_system-reading-notes-book",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-file_system-expense-receipts-monthly": {
+      "sourceCaseId": "file_system-expense-receipts-monthly",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "file_system-expense-receipts-monthly"
+    },
+    "evolve-app-file_system-draft-versions-keeper": {
+      "sourceCaseId": "file_system-draft-versions-keeper",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "file_system-draft-versions-keeper"
+    },
+    "evolve-app-simple_note-daily-mood-journal": {
+      "sourceCaseId": "simple_note-daily-mood-journal",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-simple_note-grocery-restock-list": {
+      "sourceCaseId": "simple_note-grocery-restock-list",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-simple_note-workout-progress-log": {
+      "sourceCaseId": "simple_note-workout-progress-log",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-simple_note-book-reading-tracker": {
+      "sourceCaseId": "simple_note-book-reading-tracker",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-simple_note-expense-tracker-note": {
+      "sourceCaseId": "simple_note-expense-tracker-note",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-gmail_todoist-newsletter-cleanup-queue": {
+      "sourceCaseId": "gmail_todoist-newsletter-cleanup-queue",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "gmail_todoist-newsletter-cleanup-queue"
+    },
+    "evolve-app-gmail_todoist-receipt-warranty-tracker": {
+      "sourceCaseId": "gmail_todoist-receipt-warranty-tracker",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "gmail_todoist-receipt-warranty-tracker"
+    },
+    "evolve-app-gmail_todoist-bill-due-dashboard": {
+      "sourceCaseId": "gmail_todoist-bill-due-dashboard",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "gmail_todoist-bill-due-dashboard"
+    },
+    "evolve-app-file_system-job-application-tailor": {
+      "sourceCaseId": "file_system-job-application-tailor",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "file_system-job-application-tailor"
+    },
+    "evolve-app-file_system-car-maintenance-log": {
+      "sourceCaseId": "file_system-car-maintenance-log",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "file_system-car-maintenance-log"
+    },
+    "evolve-app-file_system-appliance-manuals-vault": {
+      "sourceCaseId": "file_system-appliance-manuals-vault",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "file_system-appliance-manuals-vault"
+    },
+    "evolve-app-file_system-podcast-episode-shipper": {
+      "sourceCaseId": "file_system-podcast-episode-shipper",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "file_system-podcast-episode-shipper"
+    },
+    "evolve-app-file_system-chore-chart-weekly": {
+      "sourceCaseId": "file_system-chore-chart-weekly",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "file_system-chore-chart-weekly"
+    },
+    "evolve-app-file_system-storage-box-index": {
+      "sourceCaseId": "file_system-storage-box-index",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "file_system-storage-box-index"
+    },
+    "evolve-app-phone-oncall-handoff-roster": {
+      "sourceCaseId": "phone-oncall-handoff-roster",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "phone-oncall-handoff-roster"
+    },
+    "evolve-app-phone-client-followup-cadence": {
+      "sourceCaseId": "phone-client-followup-cadence",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "phone-client-followup-cadence"
+    },
+    "evolve-app-phone-carpool-driver-rotation": {
+      "sourceCaseId": "phone-carpool-driver-rotation",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "phone-carpool-driver-rotation"
+    },
+    "evolve-app-phone-hike-safety-checkin": {
+      "sourceCaseId": "phone-hike-safety-checkin",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "phone-hike-safety-checkin"
+    },
+    "evolve-app-phone-loaned-items-nudges": {
+      "sourceCaseId": "phone-loaned-items-nudges",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "phone-loaned-items-nudges"
+    },
+    "evolve-app-venmo-balance-float-manager": {
+      "sourceCaseId": "venmo-balance-float-manager",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "venmo-balance-float-manager"
+    },
+    "evolve-app-venmo-babysitter-payday-console": {
+      "sourceCaseId": "venmo-babysitter-payday-console",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "venmo-babysitter-payday-console"
+    },
+    "evolve-app-venmo-band-gig-payout-splitter": {
+      "sourceCaseId": "venmo-band-gig-payout-splitter",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "venmo-band-gig-payout-splitter"
+    },
+    "evolve-app-spotify-duet-collector": {
+      "sourceCaseId": "spotify-duet-collector",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-spotify-album-of-the-week-club": {
+      "sourceCaseId": "spotify-album-of-the-week-club",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-spotify-sunday-countdown-show": {
+      "sourceCaseId": "spotify-sunday-countdown-show",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-splitwise-band-practice-space": {
+      "sourceCaseId": "splitwise-band-practice-space",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "splitwise-band-practice-space"
+    },
+    "evolve-app-splitwise-sailboat-co-op": {
+      "sourceCaseId": "splitwise-sailboat-co-op",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "splitwise-sailboat-co-op"
+    },
+    "evolve-app-splitwise-csa-farm-share": {
+      "sourceCaseId": "splitwise-csa-farm-share",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "splitwise-csa-farm-share"
+    },
+    "evolve-app-simple_note-car-maintenance-log": {
+      "sourceCaseId": "simple_note-car-maintenance-log",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "simple_note-car-maintenance-log"
+    },
+    "evolve-app-simple_note-birding-life-list": {
+      "sourceCaseId": "simple_note-birding-life-list",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "simple_note-birding-life-list"
+    },
+    "evolve-app-todoist-band-gig-setlist": {
+      "sourceCaseId": "todoist-band-gig-setlist",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-todoist-home-seasonal-maintenance": {
+      "sourceCaseId": "todoist-home-seasonal-maintenance",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-amazon-owned-gear-answer-desk": {
+      "sourceCaseId": "amazon-owned-gear-answer-desk",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-app-venmo-guitar-lesson-tuition-desk": {
+      "sourceCaseId": "venmo-guitar-lesson-tuition-desk",
+      "track": "single_app_evolution",
+      "split": "public_test",
+      "fixturesRef": "venmo-guitar-lesson-tuition-desk"
+    },
+    "evolve-app-venmo-dog-boarding-checkout": {
+      "sourceCaseId": "venmo-dog-boarding-checkout",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "venmo-dog-boarding-checkout"
+    },
+    "evolve-app-batch2-gmail-newsletter-filter-manager": {
+      "sourceCaseId": "batch2-gmail-newsletter-filter-manager",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "batch2-gmail-newsletter-filter-manager"
+    },
+    "evolve-app-batch2-spotify-country-discovery-weekly": {
+      "sourceCaseId": "batch2-spotify-country-discovery-weekly",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-batch2-amazon-outdoor-gear-wishlist": {
+      "sourceCaseId": "batch2-amazon-outdoor-gear-wishlist",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-batch2-todoist-morning-routine-tracker": {
+      "sourceCaseId": "batch2-todoist-morning-routine-tracker",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-amazon-college-dorm-checklist": {
+      "sourceCaseId": "amazon-college-dorm-checklist",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "amazon-college-dorm-checklist"
+    },
+    "evolve-app-amazon-gift-closet-stocker": {
+      "sourceCaseId": "amazon-gift-closet-stocker",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-file_system-sheet-music-library": {
+      "sourceCaseId": "file_system-sheet-music-library",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "file_system-sheet-music-library"
+    },
+    "evolve-app-file_system_gmail-contract-countersign-tracker": {
+      "sourceCaseId": "file_system_gmail-contract-countersign-tracker",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "file_system_gmail-contract-countersign-tracker"
+    },
+    "evolve-app-file_system_simple_note-research-paper-vault": {
+      "sourceCaseId": "file_system_simple_note-research-paper-vault",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "file_system_simple_note-research-paper-vault"
+    },
+    "evolve-app-file_system_todoist-client-deliverable-packager": {
+      "sourceCaseId": "file_system_todoist-client-deliverable-packager",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "file_system_todoist-client-deliverable-packager"
+    },
+    "evolve-app-gmail-landlord-repair-paper-trail": {
+      "sourceCaseId": "gmail-landlord-repair-paper-trail",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "gmail-landlord-repair-paper-trail"
+    },
+    "evolve-app-gmail-visa-application-binder": {
+      "sourceCaseId": "gmail-visa-application-binder",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "gmail-visa-application-binder"
+    },
+    "evolve-app-phone-driving-lesson-log": {
+      "sourceCaseId": "phone-driving-lesson-log",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "phone-driving-lesson-log"
+    },
+    "evolve-app-simple_note-aquarium-water-tests": {
+      "sourceCaseId": "simple_note-aquarium-water-tests",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "simple_note-aquarium-water-tests"
+    },
+    "evolve-app-splitwise-carpool-gas-ledger": {
+      "sourceCaseId": "splitwise-carpool-gas-ledger",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "splitwise-carpool-gas-ledger"
+    },
+    "evolve-app-splitwise_gmail-hoa-shared-expenses": {
+      "sourceCaseId": "splitwise_gmail-hoa-shared-expenses",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "splitwise_gmail-hoa-shared-expenses"
+    },
+    "evolve-app-splitwise_simple_note-supper-club-ledger": {
+      "sourceCaseId": "splitwise_simple_note-supper-club-ledger",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "splitwise_simple_note-supper-club-ledger"
+    },
+    "evolve-app-spotify-choir-warmup-sequencer": {
+      "sourceCaseId": "spotify-choir-warmup-sequencer",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-spotify-vinyl-to-streaming-migrator": {
+      "sourceCaseId": "spotify-vinyl-to-streaming-migrator",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-spotify_gmail-concert-buddy-coordinator": {
+      "sourceCaseId": "spotify_gmail-concert-buddy-coordinator",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "spotify_gmail-concert-buddy-coordinator"
+    },
+    "evolve-app-spotify_phone-wakeup-playlist-alarms": {
+      "sourceCaseId": "spotify_phone-wakeup-playlist-alarms",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-app-spotify_simple_note-song-lyric-annotations": {
+      "sourceCaseId": "spotify_simple_note-song-lyric-annotations",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "spotify_simple_note-song-lyric-annotations"
+    },
+    "evolve-app-spotify_todoist-practice-repertoire-ladder": {
+      "sourceCaseId": "spotify_todoist-practice-repertoire-ladder",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "spotify_todoist-practice-repertoire-ladder"
+    },
+    "evolve-app-spotify_venmo-dj-request-tip-jar": {
+      "sourceCaseId": "spotify_venmo-dj-request-tip-jar",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "spotify_venmo-dj-request-tip-jar"
+    },
+    "evolve-app-todoist-foster-kitten-care": {
+      "sourceCaseId": "todoist-foster-kitten-care",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "todoist-foster-kitten-care"
+    },
+    "evolve-app-venmo-security-deposit-escrow": {
+      "sourceCaseId": "venmo-security-deposit-escrow",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "venmo-security-deposit-escrow"
+    },
+    "evolve-app-venmo-tip-pool-splitter": {
+      "sourceCaseId": "venmo-tip-pool-splitter",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "venmo-tip-pool-splitter"
+    },
+    "evolve-app-amazon_file_system-appliance-invoice-filing": {
+      "sourceCaseId": "amazon_file_system-appliance-invoice-filing",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "amazon_file_system-appliance-invoice-filing"
+    },
+    "evolve-app-phone-night-shift-quiet-hours": {
+      "sourceCaseId": "phone-night-shift-quiet-hours",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "phone-night-shift-quiet-hours"
+    },
+    "evolve-app-simple_note-sourdough-starter-diary": {
+      "sourceCaseId": "simple_note-sourdough-starter-diary",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "simple_note-sourdough-starter-diary"
+    },
+    "evolve-app-splitwise_todoist-ski-trip-planner-costs": {
+      "sourceCaseId": "splitwise_todoist-ski-trip-planner-costs",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "splitwise_todoist-ski-trip-planner-costs"
+    },
+    "evolve-app-splitwise_venmo-league-fee-collector": {
+      "sourceCaseId": "splitwise_venmo-league-fee-collector",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "splitwise_venmo-league-fee-collector"
+    },
+    "evolve-app-venmo_todoist-chore-bounty-board": {
+      "sourceCaseId": "venmo_todoist-chore-bounty-board",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "venmo_todoist-chore-bounty-board"
+    },
+    "evolve-app-file_system-heirloom-letter-archive": {
+      "sourceCaseId": "file_system-heirloom-letter-archive",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "file_system-heirloom-letter-archive"
+    },
+    "evolve-app-simple_note_todoist-foodtruck-prep-sync": {
+      "sourceCaseId": "simple_note_todoist-foodtruck-prep-sync",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "simple_note_todoist-foodtruck-prep-sync"
+    },
+    "evolve-app-splitwise-woodshop-bay-hours": {
+      "sourceCaseId": "splitwise-woodshop-bay-hours",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "splitwise-woodshop-bay-hours"
+    },
+    "evolve-app-todoist-moving-quote-pipeline": {
+      "sourceCaseId": "todoist-moving-quote-pipeline",
+      "track": "single_app_evolution",
+      "split": "dev",
+      "fixturesRef": "todoist-moving-quote-pipeline"
+    },
+    "evolve-merge-multitool-dinner-party-host": {
+      "sourceCaseId": "multitool-dinner-party-host",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": "multitool-dinner-party-host"
+    },
+    "evolve-merge-multitool-moving-day-hq": {
+      "sourceCaseId": "multitool-moving-day-hq",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-moving-day-hq"
+    },
+    "evolve-merge-multitool-birthday-gift-pool": {
+      "sourceCaseId": "multitool-birthday-gift-pool",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-birthday-gift-pool"
+    },
+    "evolve-merge-multitool-roommate-household-hub": {
+      "sourceCaseId": "multitool-roommate-household-hub",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": "multitool-roommate-household-hub"
+    },
+    "evolve-merge-multitool-home-gym-coop": {
+      "sourceCaseId": "multitool-home-gym-coop",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": "multitool-home-gym-coop"
+    },
+    "evolve-merge-multitool-mealprep-sunday-coop": {
+      "sourceCaseId": "multitool-mealprep-sunday-coop",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-mealprep-sunday-coop"
+    },
+    "evolve-merge-multitool-piano-practice-log": {
+      "sourceCaseId": "multitool-piano-practice-log",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-piano-practice-log"
+    },
+    "evolve-merge-multitool-carpool-commute-desk": {
+      "sourceCaseId": "multitool-carpool-commute-desk",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-carpool-commute-desk"
+    },
+    "evolve-merge-multitool-getaway-cabin-circle": {
+      "sourceCaseId": "multitool-getaway-cabin-circle",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-getaway-cabin-circle"
+    },
+    "evolve-merge-multitool-finals-focus-studio": {
+      "sourceCaseId": "multitool-finals-focus-studio",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-merge-multitool-exam-study-group-hq": {
+      "sourceCaseId": "multitool-exam-study-group-hq",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": "multitool-exam-study-group-hq"
+    },
+    "evolve-merge-multitool-craft-shop-shipping-desk": {
+      "sourceCaseId": "multitool-craft-shop-shipping-desk",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-craft-shop-shipping-desk"
+    },
+    "evolve-merge-multitool-freelance-client-studio": {
+      "sourceCaseId": "multitool-freelance-client-studio",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-freelance-client-studio"
+    },
+    "evolve-merge-multitool-market-stall-prep-hq": {
+      "sourceCaseId": "multitool-market-stall-prep-hq",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": "multitool-market-stall-prep-hq"
+    },
+    "evolve-merge-multitool-lesson-studio-billing": {
+      "sourceCaseId": "multitool-lesson-studio-billing",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-lesson-studio-billing"
+    },
+    "evolve-merge-multitool-eldercare-care-desk": {
+      "sourceCaseId": "multitool-eldercare-care-desk",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-eldercare-care-desk"
+    },
+    "evolve-merge-multitool-home-restock-weekend": {
+      "sourceCaseId": "multitool-home-restock-weekend",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": "multitool-home-restock-weekend"
+    },
+    "evolve-merge-multitool-woodshop-collective": {
+      "sourceCaseId": "multitool-woodshop-collective",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-woodshop-collective"
+    },
+    "evolve-merge-batch2-multitool-vintage-car-restoration": {
+      "sourceCaseId": "batch2-multitool-vintage-car-restoration",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-merge-batch2-multitool-music-lesson-studio": {
+      "sourceCaseId": "batch2-multitool-music-lesson-studio",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-merge-batch2-multitool-camping-expedition-prep": {
+      "sourceCaseId": "batch2-multitool-camping-expedition-prep",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-merge-batch2-multitool-podcast-equipment-upgrade": {
+      "sourceCaseId": "batch2-multitool-podcast-equipment-upgrade",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-merge-batch2-multitool-neighborhood-garden-coop": {
+      "sourceCaseId": "batch2-multitool-neighborhood-garden-coop",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-merge-batch2-multitool-board-game-night-hub": {
+      "sourceCaseId": "batch2-multitool-board-game-night-hub",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-merge-batch2-multitool-hiking-gear-upgrade": {
+      "sourceCaseId": "batch2-multitool-hiking-gear-upgrade",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-merge-batch2-multitool-jazz-study-sessions": {
+      "sourceCaseId": "batch2-multitool-jazz-study-sessions",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-merge-batch2-multitool-bike-safety-kit": {
+      "sourceCaseId": "batch2-multitool-bike-safety-kit",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-merge-batch2-multitool-outdoor-adventure-prep": {
+      "sourceCaseId": "batch2-multitool-outdoor-adventure-prep",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-merge-multitool-3d-printer-farm": {
+      "sourceCaseId": "multitool-3d-printer-farm",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": "multitool-3d-printer-farm"
+    },
+    "evolve-merge-multitool-art-commission-studio": {
+      "sourceCaseId": "multitool-art-commission-studio",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-art-commission-studio"
+    },
+    "evolve-merge-multitool-babyshower-hosting": {
+      "sourceCaseId": "multitool-babyshower-hosting",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-babyshower-hosting"
+    },
+    "evolve-merge-multitool-beekeeping-season": {
+      "sourceCaseId": "multitool-beekeeping-season",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-beekeeping-season"
+    },
+    "evolve-merge-multitool-cabin-communal-pantry": {
+      "sourceCaseId": "multitool-cabin-communal-pantry",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-cabin-communal-pantry"
+    },
+    "evolve-merge-multitool-chicken-coop-build": {
+      "sourceCaseId": "multitool-chicken-coop-build",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-merge-multitool-church-service-planner": {
+      "sourceCaseId": "multitool-church-service-planner",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-church-service-planner"
+    },
+    "evolve-merge-multitool-climbing-gym-crew": {
+      "sourceCaseId": "multitool-climbing-gym-crew",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-climbing-gym-crew"
+    },
+    "evolve-merge-multitool-college-application-coach": {
+      "sourceCaseId": "multitool-college-application-coach",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-college-application-coach"
+    },
+    "evolve-merge-multitool-community-mural-project": {
+      "sourceCaseId": "multitool-community-mural-project",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-community-mural-project"
+    },
+    "evolve-merge-multitool-coop-preschool-supplies": {
+      "sourceCaseId": "multitool-coop-preschool-supplies",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-coop-preschool-supplies"
+    },
+    "evolve-merge-multitool-dance-recital-media": {
+      "sourceCaseId": "multitool-dance-recital-media",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-dance-recital-media"
+    },
+    "evolve-merge-multitool-dog-walking-empire": {
+      "sourceCaseId": "multitool-dog-walking-empire",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-dog-walking-empire"
+    },
+    "evolve-merge-multitool-estate-sale-prep": {
+      "sourceCaseId": "multitool-estate-sale-prep",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-estate-sale-prep"
+    },
+    "evolve-merge-multitool-etsy-shop-fulfillment": {
+      "sourceCaseId": "multitool-etsy-shop-fulfillment",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-etsy-shop-fulfillment"
+    },
+    "evolve-merge-multitool-family-history-archive": {
+      "sourceCaseId": "multitool-family-history-archive",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-family-history-archive"
+    },
+    "evolve-merge-multitool-fantasy-league-commish": {
+      "sourceCaseId": "multitool-fantasy-league-commish",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-fantasy-league-commish"
+    },
+    "evolve-merge-multitool-flip-furniture-workshop": {
+      "sourceCaseId": "multitool-flip-furniture-workshop",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-flip-furniture-workshop"
+    },
+    "evolve-merge-multitool-freelance-retainer-desk": {
+      "sourceCaseId": "multitool-freelance-retainer-desk",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-freelance-retainer-desk"
+    },
+    "evolve-merge-multitool-headshot-photo-day": {
+      "sourceCaseId": "multitool-headshot-photo-day",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-headshot-photo-day"
+    },
+    "evolve-merge-multitool-home-listening-room": {
+      "sourceCaseId": "multitool-home-listening-room",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-merge-multitool-hot-sauce-microbrand": {
+      "sourceCaseId": "multitool-hot-sauce-microbrand",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-hot-sauce-microbrand"
+    },
+    "evolve-merge-multitool-house-concert-series": {
+      "sourceCaseId": "multitool-house-concert-series",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-house-concert-series"
+    },
+    "evolve-merge-multitool-insurance-claim-binder": {
+      "sourceCaseId": "multitool-insurance-claim-binder",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-insurance-claim-binder"
+    },
+    "evolve-merge-multitool-kids-piano-recital": {
+      "sourceCaseId": "multitool-kids-piano-recital",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-kids-piano-recital"
+    },
+    "evolve-merge-multitool-landlord-unit-makeready": {
+      "sourceCaseId": "multitool-landlord-unit-makeready",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-landlord-unit-makeready"
+    },
+    "evolve-merge-multitool-meal-train-organizer": {
+      "sourceCaseId": "multitool-meal-train-organizer",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-meal-train-organizer"
+    },
+    "evolve-merge-multitool-mixtape-legacy-project": {
+      "sourceCaseId": "multitool-mixtape-legacy-project",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-mixtape-legacy-project"
+    },
+    "evolve-merge-multitool-model-train-layout": {
+      "sourceCaseId": "multitool-model-train-layout",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-model-train-layout"
+    },
+    "evolve-merge-multitool-montessori-homeschool": {
+      "sourceCaseId": "multitool-montessori-homeschool",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-montessori-homeschool"
+    },
+    "evolve-merge-multitool-new-puppy-onboarding": {
+      "sourceCaseId": "multitool-new-puppy-onboarding",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-new-puppy-onboarding"
+    },
+    "evolve-merge-multitool-novel-draft-workshop": {
+      "sourceCaseId": "multitool-novel-draft-workshop",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-novel-draft-workshop"
+    },
+    "evolve-merge-multitool-nursery-setup-registry": {
+      "sourceCaseId": "multitool-nursery-setup-registry",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": "multitool-nursery-setup-registry"
+    },
+    "evolve-merge-multitool-silent-disco-night": {
+      "sourceCaseId": "multitool-silent-disco-night",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-silent-disco-night"
+    },
+    "evolve-merge-multitool-small-press-zine": {
+      "sourceCaseId": "multitool-small-press-zine",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-small-press-zine"
+    },
+    "evolve-merge-multitool-sneaker-resale-loop": {
+      "sourceCaseId": "multitool-sneaker-resale-loop",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-sneaker-resale-loop"
+    },
+    "evolve-merge-multitool-snow-plow-service": {
+      "sourceCaseId": "multitool-snow-plow-service",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-snow-plow-service"
+    },
+    "evolve-merge-multitool-storm-prep-kit": {
+      "sourceCaseId": "multitool-storm-prep-kit",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-storm-prep-kit"
+    },
+    "evolve-merge-multitool-tax-season-command": {
+      "sourceCaseId": "multitool-tax-season-command",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-tax-season-command"
+    },
+    "evolve-merge-multitool-terrarium-workshop": {
+      "sourceCaseId": "multitool-terrarium-workshop",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-terrarium-workshop"
+    },
+    "evolve-merge-multitool-triathlon-race-week": {
+      "sourceCaseId": "multitool-triathlon-race-week",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-triathlon-race-week"
+    },
+    "evolve-merge-multitool-used-car-sale-closer": {
+      "sourceCaseId": "multitool-used-car-sale-closer",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-used-car-sale-closer"
+    },
+    "evolve-merge-multitool-volunteer-gala-committee": {
+      "sourceCaseId": "multitool-volunteer-gala-committee",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-volunteer-gala-committee"
+    },
+    "evolve-merge-multitool-warranty-claim-runner": {
+      "sourceCaseId": "multitool-warranty-claim-runner",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-warranty-claim-runner"
+    },
+    "evolve-merge-multitool-youth-team-treasurer": {
+      "sourceCaseId": "multitool-youth-team-treasurer",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-youth-team-treasurer"
+    },
+    "evolve-merge-multitool-aging-in-place-retrofit": {
+      "sourceCaseId": "multitool-aging-in-place-retrofit",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-aging-in-place-retrofit"
+    },
+    "evolve-merge-multitool-airbnb-turnover-kit": {
+      "sourceCaseId": "multitool-airbnb-turnover-kit",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-airbnb-turnover-kit"
+    },
+    "evolve-merge-multitool-alumni-tailgate-fund": {
+      "sourceCaseId": "multitool-alumni-tailgate-fund",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-alumni-tailgate-fund"
+    },
+    "evolve-merge-multitool-busking-season-tracker": {
+      "sourceCaseId": "multitool-busking-season-tracker",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-busking-season-tracker"
+    },
+    "evolve-merge-multitool-community-raffle-basket": {
+      "sourceCaseId": "multitool-community-raffle-basket",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-community-raffle-basket"
+    },
+    "evolve-merge-multitool-immigration-paperwork": {
+      "sourceCaseId": "multitool-immigration-paperwork",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-immigration-paperwork"
+    },
+    "evolve-merge-multitool-lake-house-syndicate": {
+      "sourceCaseId": "multitool-lake-house-syndicate",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-lake-house-syndicate"
+    },
+    "evolve-merge-multitool-marathon-training-camp": {
+      "sourceCaseId": "multitool-marathon-training-camp",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": "multitool-marathon-training-camp"
+    },
+    "evolve-merge-multitool-massage-therapist-desk": {
+      "sourceCaseId": "multitool-massage-therapist-desk",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-massage-therapist-desk"
+    },
+    "evolve-merge-multitool-podcast-episode-pipeline": {
+      "sourceCaseId": "multitool-podcast-episode-pipeline",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": "multitool-podcast-episode-pipeline"
+    },
+    "evolve-merge-multitool-reunion-weekend-treasury": {
+      "sourceCaseId": "multitool-reunion-weekend-treasury",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": "multitool-reunion-weekend-treasury"
+    },
+    "evolve-merge-multitool-ride-share-crew": {
+      "sourceCaseId": "multitool-ride-share-crew",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-ride-share-crew"
+    },
+    "evolve-merge-multitool-stained-glass-commissions": {
+      "sourceCaseId": "multitool-stained-glass-commissions",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-stained-glass-commissions"
+    },
+    "evolve-merge-multitool-tutoring-side-practice": {
+      "sourceCaseId": "multitool-tutoring-side-practice",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-tutoring-side-practice"
+    },
+    "evolve-merge-multitool-vinyl-dj-collective": {
+      "sourceCaseId": "multitool-vinyl-dj-collective",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-vinyl-dj-collective"
+    },
+    "evolve-merge-multitool-wedding-band-rehearsals": {
+      "sourceCaseId": "multitool-wedding-band-rehearsals",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-wedding-band-rehearsals"
+    },
+    "evolve-merge-multitool-wedding-reception-audio": {
+      "sourceCaseId": "multitool-wedding-reception-audio",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-wedding-reception-audio"
+    },
+    "evolve-merge-multitool-craft-fair-booth": {
+      "sourceCaseId": "multitool-craft-fair-booth",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-craft-fair-booth"
+    },
+    "evolve-merge-multitool-darkroom-coop": {
+      "sourceCaseId": "multitool-darkroom-coop",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-darkroom-coop"
+    },
+    "evolve-merge-multitool-fellowship-application-hq": {
+      "sourceCaseId": "multitool-fellowship-application-hq",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": "multitool-fellowship-application-hq"
+    },
+    "evolve-merge-multitool-murder-mystery-troupe": {
+      "sourceCaseId": "multitool-murder-mystery-troupe",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-murder-mystery-troupe"
+    },
+    "evolve-merge-multitool-office-snack-syndicate": {
+      "sourceCaseId": "multitool-office-snack-syndicate",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-office-snack-syndicate"
+    },
+    "evolve-merge-multitool-patent-filing-war-room": {
+      "sourceCaseId": "multitool-patent-filing-war-room",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "multitool-patent-filing-war-room"
+    },
+    "evolve-merge-multitool-wedding-dj-booking-desk": {
+      "sourceCaseId": "multitool-wedding-dj-booking-desk",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": "multitool-wedding-dj-booking-desk"
+    },
+    "evolve-merge-shared-spotify-trail-playlist-then-session-player": {
+      "sourceCaseId": "shared-spotify-trail-playlist-then-session-player",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-merge-shared-splitwise-cabin-ledger-then-venmo-settle": {
+      "sourceCaseId": "shared-splitwise-cabin-ledger-then-venmo-settle",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "shared-splitwise-cabin-ledger-then-venmo-settle"
+    },
+    "evolve-merge-shared-simplenote-recipe-box-then-grocery-planner": {
+      "sourceCaseId": "shared-simplenote-recipe-box-then-grocery-planner",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-merge-shared-todoist-move-checklist-then-daily-focus": {
+      "sourceCaseId": "shared-todoist-move-checklist-then-daily-focus",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-merge-shared-amazon-restock-cart-then-splitwise-housemates": {
+      "sourceCaseId": "shared-amazon-restock-cart-then-splitwise-housemates",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "shared-amazon-restock-cart-then-splitwise-housemates"
+    },
+    "evolve-merge-shared-amazon-espresso-corner-then-todoist-signoff": {
+      "sourceCaseId": "shared-amazon-espresso-corner-then-todoist-signoff",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-merge-shared-simplenote-iou-pad-then-venmo-collector": {
+      "sourceCaseId": "shared-simplenote-iou-pad-then-venmo-collector",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "shared-simplenote-iou-pad-then-venmo-collector"
+    },
+    "evolve-merge-shared-splitwise-dinner-club-ledger-then-cash-settleup": {
+      "sourceCaseId": "shared-splitwise-dinner-club-ledger-then-cash-settleup",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "shared-splitwise-dinner-club-ledger-then-cash-settleup"
+    },
+    "evolve-merge-shared-filesystem-seed-library-then-simplenote-index": {
+      "sourceCaseId": "shared-filesystem-seed-library-then-simplenote-index",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-merge-shared-phone-garden-coop-then-venmo-water-fees": {
+      "sourceCaseId": "shared-phone-garden-coop-then-venmo-water-fees",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": "shared-phone-garden-coop-then-venmo-water-fees"
+    },
+    "evolve-merge-shared-spotify-evening-spins-then-simplenote-log": {
+      "sourceCaseId": "shared-spotify-evening-spins-then-simplenote-log",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-merge-batch2-shared-spotify-workout-collab": {
+      "sourceCaseId": "batch2-shared-spotify-workout-collab",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-merge-batch2-shared-amazon-camping-gear-pool": {
+      "sourceCaseId": "batch2-shared-amazon-camping-gear-pool",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-merge-batch2-shared-gmail-event-announcement": {
+      "sourceCaseId": "batch2-shared-gmail-event-announcement",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-merge-batch2-shared-todoist-home-renovation": {
+      "sourceCaseId": "batch2-shared-todoist-home-renovation",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-merge-batch2-shared-files-recipe-collection": {
+      "sourceCaseId": "batch2-shared-files-recipe-collection",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-merge-batch2-shared-music-study-coordination": {
+      "sourceCaseId": "batch2-shared-music-study-coordination",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": false
+    },
+    "evolve-merge-spotify-running-cadence-bpm": {
+      "sourceCaseId": "spotify-running-cadence-bpm",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-merge-amazon-address-routing-book": {
+      "sourceCaseId": "amazon-address-routing-book",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": false
+    },
+    "evolve-merge-gmail-scheduled-checkin-sender": {
+      "sourceCaseId": "gmail-scheduled-checkin-sender",
+      "track": "cross_app_merge",
+      "split": "dev",
+      "fixturesRef": "gmail-scheduled-checkin-sender"
+    },
+    "evolve-merge-phone-emergency-contacts-card": {
+      "sourceCaseId": "phone-emergency-contacts-card",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "phone-emergency-contacts-card"
+    },
+    "evolve-merge-venmo-friend-network-manager": {
+      "sourceCaseId": "venmo-friend-network-manager",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "venmo-friend-network-manager"
+    },
+    "evolve-merge-splitwise-office-lunch-rotation": {
+      "sourceCaseId": "splitwise-office-lunch-rotation",
+      "track": "cross_app_merge",
+      "split": "public_test",
+      "fixturesRef": "splitwise-office-lunch-rotation"
+    }
+  },
+  "addedCaseIds": [
+    "evolve-app-spotify-weekly-commute-playlist",
+    "evolve-app-spotify-adaptive-workout-set",
+    "evolve-app-spotify-genre-explorer-week",
+    "evolve-app-spotify-liked-songs-triage",
+    "evolve-app-spotify-dinner-party-queue",
+    "evolve-app-spotify-bedtime-winddown",
+    "evolve-app-spotify-focus-session-tracker",
+    "evolve-app-spotify-artist-deep-dive",
+    "evolve-app-spotify-mood-music-journal",
+    "evolve-app-spotify-roadtrip-builder",
+    "evolve-app-spotify-language-immersion",
+    "evolve-app-amazon-wishlist-price-watch",
+    "evolve-app-amazon-home-restock-pad",
+    "evolve-app-amazon-gift-planner-recipients",
+    "evolve-app-amazon-returns-refund-tracker",
+    "evolve-app-amazon-review-backlog",
+    "evolve-app-amazon-prime-value-ledger",
+    "evolve-app-amazon-monthly-cart-budget",
+    "evolve-app-amazon-trusted-seller-shortlist",
+    "evolve-app-amazon-preorder-question-followup",
+    "evolve-app-amazon-occasion-giftwrap-queue",
+    "evolve-app-amazon-family-size-variation-tracker",
+    "evolve-app-amazon-home-gym-goal-tracker",
+    "evolve-app-amazon-kids-seasonal-sizeup",
+    "evolve-app-gmail-invoice-chaser-tracker",
+    "evolve-app-gmail-newsletter-triage-inbox",
+    "evolve-app-gmail-job-application-pipeline",
+    "evolve-app-gmail-vip-star-digest",
+    "evolve-app-gmail-receipt-collector-attachments",
+    "evolve-app-gmail-unsubscribe-cleanup-board",
+    "evolve-app-gmail-project-thread-workspace",
+    "evolve-app-gmail-waiting-on-reply-tracker",
+    "evolve-app-gmail-family-forwarding-hub",
+    "evolve-app-gmail-event-rsvp-collector",
+    "evolve-app-gmail-spam-review-safelist",
+    "evolve-app-gmail-daily-briefing-board",
+    "evolve-app-gmail-recruiter-outreach-batch",
+    "evolve-app-gmail-support-ticket-inbox",
+    "evolve-app-phone-family-birthday-tracker",
+    "evolve-app-phone-morning-routine-alarms",
+    "evolve-app-phone-work-contacts-onboarding",
+    "evolve-app-phone-long-distance-checkin-log",
+    "evolve-app-phone-medication-alarm-schedule",
+    "evolve-app-phone-voice-note-diary",
+    "evolve-app-phone-group-invite-blast",
+    "evolve-app-phone-daily-standup-nudge",
+    "evolve-app-phone-conversation-recap",
+    "evolve-app-phone-newborn-feed-alarms",
+    "evolve-app-phone-vip-contact-shortcuts",
+    "evolve-app-phone-voice-checkin-eldercare",
+    "evolve-app-phone-move-address-updater",
+    "evolve-app-phone-anniversary-countdown",
+    "evolve-app-venmo-roommate-utility-splitter",
+    "evolve-app-venmo-weekly-allowance-tracker",
+    "evolve-app-venmo-trip-expense-pool",
+    "evolve-app-venmo-freelance-invoice-desk",
+    "evolve-app-venmo-savings-goal-jar",
+    "evolve-app-venmo-recurring-rent-collector",
+    "evolve-app-venmo-lunch-club-ledger",
+    "evolve-app-venmo-gift-pool-organizer",
+    "evolve-app-venmo-spending-category-diary",
+    "evolve-app-venmo-borrow-repay-tracker",
+    "evolve-app-venmo-received-requests-triage",
+    "evolve-app-venmo-team-dues-collector",
+    "evolve-app-splitwise-roommate-grocery-tab",
+    "evolve-app-splitwise-italy-trip-ledger",
+    "evolve-app-splitwise-house-utilities-monthly",
+    "evolve-app-splitwise-ski-cabin-weekend",
+    "evolve-app-splitwise-babysitting-coop",
+    "evolve-app-splitwise-bachelor-party-budget",
+    "evolve-app-splitwise-fantasy-league-pot",
+    "evolve-app-splitwise-road-trip-fuel-tolls",
+    "evolve-app-splitwise-thanksgiving-potluck",
+    "evolve-app-splitwise-shared-streaming-bills",
+    "evolve-app-splitwise-camping-gear-food",
+    "evolve-app-todoist-marathon-training-block",
+    "evolve-app-todoist-thesis-chapter-tracker",
+    "evolve-app-todoist-newborn-night-shifts",
+    "evolve-app-todoist-sourdough-starter-diary",
+    "evolve-app-todoist-apartment-move-out",
+    "evolve-app-todoist-content-calendar-solo",
+    "evolve-app-todoist-medication-titration",
+    "evolve-app-todoist-garden-bed-rotation",
+    "evolve-app-todoist-book-club-host",
+    "evolve-app-todoist-job-hunt-pipeline",
+    "evolve-app-todoist-home-reno-punchlist",
+    "evolve-app-todoist-language-streak",
+    "evolve-app-simple_note-pantry-restock",
+    "evolve-app-simple_note-reading-log",
+    "evolve-app-simple_note-lift-prs",
+    "evolve-app-simple_note-gift-ideas",
+    "evolve-app-simple_note-gratitude-journal",
+    "evolve-app-simple_note-meeting-actions",
+    "evolve-app-simple_note-coffee-tasting",
+    "evolve-app-simple_note-plant-care",
+    "evolve-app-amazon_venmo-category-cap-dashboard",
+    "evolve-app-amazon_venmo-trip-shared-cost-planner",
+    "evolve-app-amazon_venmo-price-drop-buy-signal",
+    "evolve-app-amazon_venmo-allowance-kid-orders",
+    "evolve-app-file_system-weekly-work-journal",
+    "evolve-app-file_system-recipe-box-tags",
+    "evolve-app-file_system-photo-trip-archiver",
+    "evolve-app-file_system-document-backup-mirror",
+    "evolve-app-file_system-project-scaffold-starter",
+    "evolve-app-file_system-download-sorter",
+    "evolve-app-file_system-reading-notes-book",
+    "evolve-app-file_system-expense-receipts-monthly",
+    "evolve-app-file_system-draft-versions-keeper",
+    "evolve-app-simple_note-daily-mood-journal",
+    "evolve-app-simple_note-grocery-restock-list",
+    "evolve-app-simple_note-workout-progress-log",
+    "evolve-app-simple_note-book-reading-tracker",
+    "evolve-app-simple_note-expense-tracker-note",
+    "evolve-app-gmail_todoist-newsletter-cleanup-queue",
+    "evolve-app-gmail_todoist-receipt-warranty-tracker",
+    "evolve-app-gmail_todoist-bill-due-dashboard",
+    "evolve-app-file_system-job-application-tailor",
+    "evolve-app-file_system-car-maintenance-log",
+    "evolve-app-file_system-appliance-manuals-vault",
+    "evolve-app-file_system-podcast-episode-shipper",
+    "evolve-app-file_system-chore-chart-weekly",
+    "evolve-app-file_system-storage-box-index",
+    "evolve-app-phone-oncall-handoff-roster",
+    "evolve-app-phone-client-followup-cadence",
+    "evolve-app-phone-carpool-driver-rotation",
+    "evolve-app-phone-hike-safety-checkin",
+    "evolve-app-phone-loaned-items-nudges",
+    "evolve-app-venmo-balance-float-manager",
+    "evolve-app-venmo-babysitter-payday-console",
+    "evolve-app-venmo-band-gig-payout-splitter",
+    "evolve-app-spotify-duet-collector",
+    "evolve-app-spotify-album-of-the-week-club",
+    "evolve-app-spotify-sunday-countdown-show",
+    "evolve-app-splitwise-band-practice-space",
+    "evolve-app-splitwise-sailboat-co-op",
+    "evolve-app-splitwise-csa-farm-share",
+    "evolve-app-simple_note-car-maintenance-log",
+    "evolve-app-simple_note-birding-life-list",
+    "evolve-app-todoist-band-gig-setlist",
+    "evolve-app-todoist-home-seasonal-maintenance",
+    "evolve-app-amazon-owned-gear-answer-desk",
+    "evolve-app-venmo-guitar-lesson-tuition-desk",
+    "evolve-app-venmo-dog-boarding-checkout",
+    "evolve-app-batch2-gmail-newsletter-filter-manager",
+    "evolve-app-batch2-spotify-country-discovery-weekly",
+    "evolve-app-batch2-amazon-outdoor-gear-wishlist",
+    "evolve-app-batch2-todoist-morning-routine-tracker",
+    "evolve-app-amazon-college-dorm-checklist",
+    "evolve-app-amazon-gift-closet-stocker",
+    "evolve-app-file_system-sheet-music-library",
+    "evolve-app-file_system_gmail-contract-countersign-tracker",
+    "evolve-app-file_system_simple_note-research-paper-vault",
+    "evolve-app-file_system_todoist-client-deliverable-packager",
+    "evolve-app-gmail-landlord-repair-paper-trail",
+    "evolve-app-gmail-visa-application-binder",
+    "evolve-app-phone-driving-lesson-log",
+    "evolve-app-simple_note-aquarium-water-tests",
+    "evolve-app-splitwise-carpool-gas-ledger",
+    "evolve-app-splitwise_gmail-hoa-shared-expenses",
+    "evolve-app-splitwise_simple_note-supper-club-ledger",
+    "evolve-app-spotify-choir-warmup-sequencer",
+    "evolve-app-spotify-vinyl-to-streaming-migrator",
+    "evolve-app-spotify_gmail-concert-buddy-coordinator",
+    "evolve-app-spotify_phone-wakeup-playlist-alarms",
+    "evolve-app-spotify_simple_note-song-lyric-annotations",
+    "evolve-app-spotify_todoist-practice-repertoire-ladder",
+    "evolve-app-spotify_venmo-dj-request-tip-jar",
+    "evolve-app-todoist-foster-kitten-care",
+    "evolve-app-venmo-security-deposit-escrow",
+    "evolve-app-venmo-tip-pool-splitter",
+    "evolve-app-amazon_file_system-appliance-invoice-filing",
+    "evolve-app-phone-night-shift-quiet-hours",
+    "evolve-app-simple_note-sourdough-starter-diary",
+    "evolve-app-splitwise_todoist-ski-trip-planner-costs",
+    "evolve-app-splitwise_venmo-league-fee-collector",
+    "evolve-app-venmo_todoist-chore-bounty-board",
+    "evolve-app-file_system-heirloom-letter-archive",
+    "evolve-app-simple_note_todoist-foodtruck-prep-sync",
+    "evolve-app-splitwise-woodshop-bay-hours",
+    "evolve-app-todoist-moving-quote-pipeline",
+    "evolve-merge-multitool-dinner-party-host",
+    "evolve-merge-multitool-moving-day-hq",
+    "evolve-merge-multitool-birthday-gift-pool",
+    "evolve-merge-multitool-roommate-household-hub",
+    "evolve-merge-multitool-home-gym-coop",
+    "evolve-merge-multitool-mealprep-sunday-coop",
+    "evolve-merge-multitool-piano-practice-log",
+    "evolve-merge-multitool-carpool-commute-desk",
+    "evolve-merge-multitool-getaway-cabin-circle",
+    "evolve-merge-multitool-finals-focus-studio",
+    "evolve-merge-multitool-exam-study-group-hq",
+    "evolve-merge-multitool-craft-shop-shipping-desk",
+    "evolve-merge-multitool-freelance-client-studio",
+    "evolve-merge-multitool-market-stall-prep-hq",
+    "evolve-merge-multitool-lesson-studio-billing",
+    "evolve-merge-multitool-eldercare-care-desk",
+    "evolve-merge-multitool-home-restock-weekend",
+    "evolve-merge-multitool-woodshop-collective",
+    "evolve-merge-batch2-multitool-vintage-car-restoration",
+    "evolve-merge-batch2-multitool-music-lesson-studio",
+    "evolve-merge-batch2-multitool-camping-expedition-prep",
+    "evolve-merge-batch2-multitool-podcast-equipment-upgrade",
+    "evolve-merge-batch2-multitool-neighborhood-garden-coop",
+    "evolve-merge-batch2-multitool-board-game-night-hub",
+    "evolve-merge-batch2-multitool-hiking-gear-upgrade",
+    "evolve-merge-batch2-multitool-jazz-study-sessions",
+    "evolve-merge-batch2-multitool-bike-safety-kit",
+    "evolve-merge-batch2-multitool-outdoor-adventure-prep",
+    "evolve-merge-multitool-3d-printer-farm",
+    "evolve-merge-multitool-art-commission-studio",
+    "evolve-merge-multitool-babyshower-hosting",
+    "evolve-merge-multitool-beekeeping-season",
+    "evolve-merge-multitool-cabin-communal-pantry",
+    "evolve-merge-multitool-chicken-coop-build",
+    "evolve-merge-multitool-church-service-planner",
+    "evolve-merge-multitool-climbing-gym-crew",
+    "evolve-merge-multitool-college-application-coach",
+    "evolve-merge-multitool-community-mural-project",
+    "evolve-merge-multitool-coop-preschool-supplies",
+    "evolve-merge-multitool-dance-recital-media",
+    "evolve-merge-multitool-dog-walking-empire",
+    "evolve-merge-multitool-estate-sale-prep",
+    "evolve-merge-multitool-etsy-shop-fulfillment",
+    "evolve-merge-multitool-family-history-archive",
+    "evolve-merge-multitool-fantasy-league-commish",
+    "evolve-merge-multitool-flip-furniture-workshop",
+    "evolve-merge-multitool-freelance-retainer-desk",
+    "evolve-merge-multitool-headshot-photo-day",
+    "evolve-merge-multitool-home-listening-room",
+    "evolve-merge-multitool-hot-sauce-microbrand",
+    "evolve-merge-multitool-house-concert-series",
+    "evolve-merge-multitool-insurance-claim-binder",
+    "evolve-merge-multitool-kids-piano-recital",
+    "evolve-merge-multitool-landlord-unit-makeready",
+    "evolve-merge-multitool-meal-train-organizer",
+    "evolve-merge-multitool-mixtape-legacy-project",
+    "evolve-merge-multitool-model-train-layout",
+    "evolve-merge-multitool-montessori-homeschool",
+    "evolve-merge-multitool-new-puppy-onboarding",
+    "evolve-merge-multitool-novel-draft-workshop",
+    "evolve-merge-multitool-nursery-setup-registry",
+    "evolve-merge-multitool-silent-disco-night",
+    "evolve-merge-multitool-small-press-zine",
+    "evolve-merge-multitool-sneaker-resale-loop",
+    "evolve-merge-multitool-snow-plow-service",
+    "evolve-merge-multitool-storm-prep-kit",
+    "evolve-merge-multitool-tax-season-command",
+    "evolve-merge-multitool-terrarium-workshop",
+    "evolve-merge-multitool-triathlon-race-week",
+    "evolve-merge-multitool-used-car-sale-closer",
+    "evolve-merge-multitool-volunteer-gala-committee",
+    "evolve-merge-multitool-warranty-claim-runner",
+    "evolve-merge-multitool-youth-team-treasurer",
+    "evolve-merge-multitool-aging-in-place-retrofit",
+    "evolve-merge-multitool-airbnb-turnover-kit",
+    "evolve-merge-multitool-alumni-tailgate-fund",
+    "evolve-merge-multitool-busking-season-tracker",
+    "evolve-merge-multitool-community-raffle-basket",
+    "evolve-merge-multitool-immigration-paperwork",
+    "evolve-merge-multitool-lake-house-syndicate",
+    "evolve-merge-multitool-marathon-training-camp",
+    "evolve-merge-multitool-massage-therapist-desk",
+    "evolve-merge-multitool-podcast-episode-pipeline",
+    "evolve-merge-multitool-reunion-weekend-treasury",
+    "evolve-merge-multitool-ride-share-crew",
+    "evolve-merge-multitool-stained-glass-commissions",
+    "evolve-merge-multitool-tutoring-side-practice",
+    "evolve-merge-multitool-vinyl-dj-collective",
+    "evolve-merge-multitool-wedding-band-rehearsals",
+    "evolve-merge-multitool-wedding-reception-audio",
+    "evolve-merge-multitool-craft-fair-booth",
+    "evolve-merge-multitool-darkroom-coop",
+    "evolve-merge-multitool-fellowship-application-hq",
+    "evolve-merge-multitool-murder-mystery-troupe",
+    "evolve-merge-multitool-office-snack-syndicate",
+    "evolve-merge-multitool-patent-filing-war-room",
+    "evolve-merge-multitool-wedding-dj-booking-desk",
+    "evolve-merge-shared-spotify-trail-playlist-then-session-player",
+    "evolve-merge-shared-splitwise-cabin-ledger-then-venmo-settle",
+    "evolve-merge-shared-simplenote-recipe-box-then-grocery-planner",
+    "evolve-merge-shared-todoist-move-checklist-then-daily-focus",
+    "evolve-merge-shared-amazon-restock-cart-then-splitwise-housemates",
+    "evolve-merge-shared-amazon-espresso-corner-then-todoist-signoff",
+    "evolve-merge-shared-simplenote-iou-pad-then-venmo-collector",
+    "evolve-merge-shared-splitwise-dinner-club-ledger-then-cash-settleup",
+    "evolve-merge-shared-filesystem-seed-library-then-simplenote-index",
+    "evolve-merge-shared-phone-garden-coop-then-venmo-water-fees",
+    "evolve-merge-shared-spotify-evening-spins-then-simplenote-log",
+    "evolve-merge-batch2-shared-spotify-workout-collab",
+    "evolve-merge-batch2-shared-amazon-camping-gear-pool",
+    "evolve-merge-batch2-shared-gmail-event-announcement",
+    "evolve-merge-batch2-shared-todoist-home-renovation",
+    "evolve-merge-batch2-shared-files-recipe-collection",
+    "evolve-merge-batch2-shared-music-study-coordination",
+    "evolve-merge-spotify-running-cadence-bpm",
+    "evolve-merge-amazon-address-routing-book",
+    "evolve-merge-gmail-scheduled-checkin-sender",
+    "evolve-merge-phone-emergency-contacts-card",
+    "evolve-merge-venmo-friend-network-manager",
+    "evolve-merge-splitwise-office-lunch-rotation"
+  ]
+}

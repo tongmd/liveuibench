@@ -53,6 +53,7 @@ export async function applyNativeGuiStep(page:any,step:NativeGuiStep){
    if(action.kind==='click'){if(!e.hasAttribute('data-a2ui-action-id'))throw Error('Native GUI click lacks actual action binding');return;}
    if(e.hasAttribute('data-a2ui-action-id'))throw Error('Native GUI field target is an action');
    if(action.kind==='select'){
+    if(typeof action.value!=='string')throw Error('Native GUI select requires a string value');
     if(e.matches('.a2ui-choices[role=radiogroup]')){const options=[...e.querySelectorAll('button.a2ui-choice')].filter((b:any)=>{const r=b.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(b).visibility!=='hidden'&&b.innerText.trim()===action.value&&!b.disabled;});if(options.length!==1)throw Error('Native GUI choice value is unavailable or ambiguous');options[0].click();return;}
     if(!(e instanceof HTMLSelectElement)||![...e.options].some(o=>o.value===action.value&&!o.disabled&&!(o.parentElement instanceof HTMLOptGroupElement&&o.parentElement.disabled)))throw Error('Native GUI select value is unavailable');
     e.value=action.value;

@@ -16,12 +16,12 @@ import {withDshWorkflowLlm} from './dsh-model-transport.js';
 import {reuseArtifact,readReplayConfiguration} from './artifact-replay.js';
 import {lockResources} from './resource-lock.js';
 const ROOT=fileURLToPath(new URL('../../',import.meta.url));
-export type Options={harness:'native'|'dsh';model:string;cases:string;split:'dev'|'public_test'|'all';limit:number;out:string;evaluator:'behavior'|'gui'|'both';mode:'live'|'mock';apiBase:string;only?:string;prepareHook?:string;worldMode:'isolated'|'prepared'|'unmanaged';chrome?:string;agentEvaluator:boolean;revisionPrompt?:string;timeoutMs:number;nativeInteraction?:'legacy'|'visible-gui-v1';guiMaxSteps?:number;guiMaxClicks?:number;guiEpisodeMs?:number;fixtureContacts:boolean;artifactReplay?:string;isolationEvidence?:{runId:string;runtimePort:number;worldPort:number;storage:string}};
+export type Options={harness:'native'|'dsh';model:string;cases:string;split:'dev'|'public_test'|'all';limit:number;offset:number;out:string;evaluator:'behavior'|'gui'|'both';mode:'live'|'mock';apiBase:string;only?:string;prepareHook?:string;worldMode:'isolated'|'prepared'|'unmanaged';chrome?:string;agentEvaluator:boolean;revisionPrompt?:string;timeoutMs:number;nativeInteraction?:'legacy'|'visible-gui-v1';guiMaxSteps?:number;guiMaxClicks?:number;guiEpisodeMs?:number;fixtureContacts:boolean;artifactReplay?:string;isolationEvidence?:{runId:string;runtimePort:number;worldPort:number;storage:string}};
 export function parseArgs(argv:string[]):Options {
- const booleans=new Set(['--mock','--agent-evaluator','--skip-agent-evaluator','--fixture-contacts']);const allowed=new Set(['--harness','--model','--cases','--split','--limit','--out','--evaluator','--api-base','--only','--prepare-hook','--world-mode','--chrome','--revision-prompt','--timeout-ms','--artifact-replay','--native-interaction','--gui-max-steps','--gui-max-clicks','--gui-episode-ms',...booleans]);
+ const booleans=new Set(['--mock','--agent-evaluator','--skip-agent-evaluator','--fixture-contacts']);const allowed=new Set(['--harness','--model','--cases','--split','--limit','--offset','--out','--evaluator','--api-base','--only','--prepare-hook','--world-mode','--chrome','--revision-prompt','--timeout-ms','--artifact-replay','--native-interaction','--gui-max-steps','--gui-max-clicks','--gui-episode-ms',...booleans]);
  const args:Record<string,string>={};for(let i=0;i<argv.length;i++){const k=argv[i];if(!allowed.has(k))throw new Error(`Unknown argument ${k}`);if(k in args)throw new Error(`Duplicate argument ${k}`);if(booleans.has(k)){args[k]='true';continue;}const v=argv[++i];if(!v||v.startsWith('--'))throw new Error(`Missing value for ${k}`);args[k]=v;}
  const mode=args['--mock']?'mock':'live';
- const options:Options={harness:(args['--harness']||'native') as any,model:args['--model']||(mode==='mock'?'offline-fixture':''),cases:path.resolve(args['--cases']||path.join(ROOT,mode==='mock'?'benchmarks/smoke.json':'benchmarks/liveuibench.json')),split:(args['--split']||'dev') as any,limit:Number(args['--limit']||1),out:path.resolve(args['--out']||path.join(ROOT,'artifacts/liveuibench',new Date().toISOString().replace(/[:.]/g,'-')+'-'+randomUUID().slice(0,8))),evaluator:(args['--evaluator']||'both') as any,mode,apiBase:args['--api-base']||'http://127.0.0.1:8787',only:args['--only'],prepareHook:args['--prepare-hook']?path.resolve(args['--prepare-hook']):undefined,worldMode:(args['--world-mode']||'isolated') as any,chrome:args['--chrome'],agentEvaluator:!!args['--agent-evaluator'] || (mode==='live' && (args['--evaluator']||'both')!=='gui' && !args['--skip-agent-evaluator']),revisionPrompt:args['--revision-prompt'],fixtureContacts:args['--fixture-contacts']==='true',artifactReplay:args['--artifact-replay']?path.resolve(args['--artifact-replay']):undefined,timeoutMs:Number(args['--timeout-ms']||900000),nativeInteraction:(args['--native-interaction']||'legacy') as any,guiMaxSteps:Number(args['--gui-max-steps']||20),guiMaxClicks:Number(args['--gui-max-clicks']||8),guiEpisodeMs:Number(args['--gui-episode-ms']||args['--timeout-ms']||900000)};
+ const options:Options={harness:(args['--harness']||'native') as any,model:args['--model']||(mode==='mock'?'offline-fixture':''),cases:path.resolve(args['--cases']||path.join(ROOT,mode==='mock'?'benchmarks/smoke.json':'benchmarks/liveuibench.json')),split:(args['--split']||'dev') as any,limit:Number(args['--limit']||1),offset:Number(args['--offset']||0),out:path.resolve(args['--out']||path.join(ROOT,'artifacts/liveuibench',new Date().toISOString().replace(/[:.]/g,'-')+'-'+randomUUID().slice(0,8))),evaluator:(args['--evaluator']||'both') as any,mode,apiBase:args['--api-base']||'http://127.0.0.1:8787',only:args['--only'],prepareHook:args['--prepare-hook']?path.resolve(args['--prepare-hook']):undefined,worldMode:(args['--world-mode']||'isolated') as any,chrome:args['--chrome'],agentEvaluator:!!args['--agent-evaluator'] || (mode==='live' && (args['--evaluator']||'both')!=='gui' && !args['--skip-agent-evaluator']),revisionPrompt:args['--revision-prompt'],fixtureContacts:args['--fixture-contacts']==='true',artifactReplay:args['--artifact-replay']?path.resolve(args['--artifact-replay']):undefined,timeoutMs:Number(args['--timeout-ms']||900000),nativeInteraction:(args['--native-interaction']||'legacy') as any,guiMaxSteps:Number(args['--gui-max-steps']||20),guiMaxClicks:Number(args['--gui-max-clicks']||8),guiEpisodeMs:Number(args['--gui-episode-ms']||args['--timeout-ms']||900000)};
  if(!['legacy','visible-gui-v1'].includes(options.nativeInteraction!))throw Error('native-interaction must be legacy or visible-gui-v1');
  if(!Number.isSafeInteger(options.guiMaxSteps)||options.guiMaxSteps!<1||options.guiMaxSteps!>40)throw Error('gui-max-steps must be 1..40');
  if(!Number.isSafeInteger(options.guiMaxClicks)||options.guiMaxClicks!<1||options.guiMaxClicks!>40)throw Error('gui-max-clicks must be 1..40');
@@ -33,6 +33,7 @@ export function parseArgs(argv:string[]):Options {
  if(!['dev','public_test','all'].includes(options.split))throw new Error('split must be dev, public_test, or all (sealed_test is excluded)');
  if(!['behavior','gui','both'].includes(options.evaluator))throw new Error('evaluator must be behavior, gui, or both');
  if(!['isolated','prepared','unmanaged'].includes(options.worldMode))throw new Error('world-mode must be isolated, prepared, or unmanaged');
+ if(!Number.isSafeInteger(options.offset)||options.offset<0)throw new Error('offset must be a nonnegative safe integer');
  if(!Number.isSafeInteger(options.limit)||options.limit<1)throw new Error('limit must be a positive integer');
  if(!Number.isSafeInteger(options.timeoutMs)||options.timeoutMs<100||options.timeoutMs>3600000)throw new Error('timeout-ms must be 100..3600000');
  if(mode==='live'&&options.worldMode==='isolated'&&!options.prepareHook)throw new Error('Isolated live runs require --prepare-hook; a pre-seeded single case may use --world-mode prepared');
@@ -41,17 +42,29 @@ export function parseArgs(argv:string[]):Options {
  if(options.artifactReplay&&(options.mode!=='live'||options.harness!=='dsh'||options.limit!==1||options.revisionPrompt))throw Error('Artifact replay requires live DSH, limit1, and no model product-revision generation');
  return options;
 }
-export function selectCases(raw:any,options:Pick<Options,'split'|'limit'|'only'>):BenchCase[]{
+export function selectCases(raw:any,options:Pick<Options,'split'|'limit'|'only'> & Partial<Pick<Options,'offset'>>):BenchCase[]{
  const rows=Array.isArray(raw)?raw:raw?.cases;if(!Array.isArray(rows))throw new Error('cases must be an array or {cases:[]}');
  const selected:BenchCase[]=[];const ids=new Set<string>();
  for(const c of rows){if(!['dev','public_test'].includes(c.split))continue;if(options.split!=='all'&&c.split!==options.split)continue;if(options.only&&c.id!==options.only)continue;
   if(typeof c.id!=='string'||!/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,159}$/.test(c.id))throw new Error('Unsafe/missing case ID');if(ids.has(c.id))throw new Error(`Duplicate case ID ${c.id}`);ids.add(c.id);
   if(!Array.isArray(c.intentions)||!c.intentions.every((x:any)=>typeof x?.intention==='string'&&x.intention.trim()))throw new Error(`Invalid intentions for ${c.id}`);
   const groups=Array.isArray(c.episodeGroups)&&c.episodeGroups.length?c.episodeGroups:[{intentionIndex:0,episodes:c.episodes||[]}];
-  for(const g of groups){if(!Number.isInteger(g.intentionIndex)||g.intentionIndex<0||g.intentionIndex>=c.intentions.length)throw new Error(`Invalid intentionIndex for ${c.id}`);if(!Array.isArray(g.episodes)||!g.episodes.every((e:any)=>typeof e?.id==='string'&&['open','submit','revise','followup','reopen'].includes(e.kind)&&Array.isArray(e.assertions)))throw new Error(`Invalid episodes for ${c.id}`);}
+  for(const g of groups){if(!Number.isInteger(g.intentionIndex)||g.intentionIndex<0||g.intentionIndex>=c.intentions.length)throw new Error(`Invalid intentionIndex for ${c.id}`);if(!Array.isArray(g.episodes)||!g.episodes.every((e:any)=>typeof e?.id==='string'&&['open','submit','revise','followup','evolve','reopen'].includes(e.kind)&&Array.isArray(e.assertions)))throw new Error(`Invalid episodes for ${c.id}`);}
   selected.push(c);
  }
- if(!selected.length)throw new Error('No eligible dev/public_test cases selected');return selected.slice(0,options.limit);
+ const offset=options.offset??0;
+ const sliced=selected.slice(offset,offset+options.limit);
+ if(!sliced.length)throw new Error('No eligible dev/public_test cases selected after offset');
+ return sliced;
+}
+export function resolveFixturePath(rootDir:string,item:BenchCase):{fixturePath:string;hasExplicitRef:boolean}{
+ const ref=item.fixturesRef;
+ if(typeof ref==='string'&&!/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,159}$/.test(ref))throw Error('Unsafe fixture reference for '+item.id);
+ return {fixturePath:path.join(rootDir,'benchmarks/fixtures',(typeof ref==='string'?ref:item.id)+'.json'),hasExplicitRef:Boolean(ref)};
+}
+// Keep generated summaries outside the repository's Markdown documentation set.
+export function summaryPath(out:string){
+ return path.join(out,path.relative(ROOT,out).startsWith('..'+path.sep)?'report.md':'report.txt');
 }
 export function redact(value:any):any{if(Array.isArray(value))return value.map(redact);if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,/^(api_?key|authorization|password|token|access_token|refresh_token|secret)$/i.test(k)?'[REDACTED]':redact(v)]));return value;}
 async function json(file:string,value:any){await fs.writeFile(file,JSON.stringify(redact(value),null,2)+'\n');}
@@ -90,7 +103,7 @@ async function runCase(item:BenchCase,o:Options,out:string):Promise<any>{
  const started=Date.now();const groups=item.episodeGroups?.length?item.episodeGroups:[{intentionIndex:0,episodes:item.episodes||[]}];
  const reason=item.quarantined?'quarantined':item.episodesPending?'episodesPending':!groups.some(g=>g.episodes.length)?'no episodes':undefined;
  if(reason){const skipped={id:item.id,split:item.split,status:'skipped',reason,groups:[]};await fs.mkdir(out);await json(path.join(out,'report.json'),skipped);return skipped;}
- await fs.mkdir(out);const fixture=path.join(ROOT,'benchmarks/fixtures',item.id+'.json');let fixtureData:any={};try{fixtureData=JSON.parse(await fs.readFile(fixture,'utf8'));}catch(e:any){if(e.code!=='ENOENT')throw e;if(item.fixturesRef)throw new Error(`Required fixture missing: ${item.id}`);}
+ await fs.mkdir(out);const {fixturePath:fixture,hasExplicitRef}=resolveFixturePath(ROOT,item);let fixtureData:any={};try{fixtureData=JSON.parse(await fs.readFile(fixture,'utf8'));}catch(e:any){if(e.code!=='ENOENT')throw e;if(hasExplicitRef)throw new Error(`Required fixture missing: ${item.id}`);}
  const groupResults:any[]=[];const diagnostics:Array<()=>Promise<void>>=[];
  try{
   if(o.prepareHook)await prepare(o.prepareHook,item,fixture,out);
@@ -109,7 +122,7 @@ async function runCase(item:BenchCase,o:Options,out:string):Promise<any>{
     const generated=o.artifactReplay?await reuseArtifact(transport,o.artifactReplay,item.id,gi,group.intentionIndex,intention.intention):await transport.request('/agent/run',generationInput);await json(path.join(groupDir,'generation.json'),generated);
     if(generated.type!==(o.artifactReplay?'artifact_reused':'app_created')||!generated.appPackage?.manifest?.appId)throw new Error('Generation did not return an app_created package');
     if(o.mode==='live'&&(generated.execution?.harness!==o.harness||generated.execution?.model!==o.model))throw new Error(`Requested runtime was not confirmed: expected ${o.harness}/${o.model}, received ${JSON.stringify(generated.execution||null)}`);
-    let pkg=generated.appPackage;const appId=pkg.manifest.appId;record.appId=appId;record.execution=generated.execution||null;
+    let pkg=generated.appPackage;const appId=pkg.manifest.appId;const initialAppId=appId;record.appId=appId;record.execution=generated.execution||null;
     const delivery=o.mode==='mock'?'mock':actualDelivery(generated,Boolean(o.artifactReplay));record.actualDelivery=delivery;
     if(delivery==='native')record.interactionScope=o.evaluator==='behavior'?'native-direct-api-behavior-only; GUI not assessed':'actual-native-renderer-input-and-click';
     if(delivery==='html'&&o.nativeInteraction==='visible-gui-v1')throw Error('Native visible GUI protocol requires a Native package; HTML fallback is unsupported');
@@ -117,9 +130,23 @@ async function runCase(item:BenchCase,o:Options,out:string):Promise<any>{
     if(delivery==='native'&&(o.evaluator!=='behavior'||o.nativeInteraction==='visible-gui-v1')){nativeBrowser=new NativeAppBrowser(transport,appId,groupDir,pkg,o.harness,o.model,o.chrome,undefined,o.timeoutMs);await nativeBrowser.open();}
     if(delivery==='html'){browser=new CompleteAppBrowser(transport,appId,groupDir,o.chrome);await browser.open();}
     for(let ei=0;ei<group.episodes.length;ei++){
-     const ep=group.episodes[ei];let response:any;let ctx:any={pkg,caseMessages:[intention.intention,...group.episodes.slice(0,ei+1).map(e=>e.userMessage||'')]};let error:string|undefined;let gui:any;
+     const ep=group.episodes[ei];let response:any;const ctx:any={pkg,initialAppId,caseMessages:[intention.intention,...group.episodes.slice(0,ei+1).map(e=>e.userMessage||'')]};let error:string|undefined;let gui:any;
      try{
       if(ep.kind==='open'){if(browser)gui=await browser.snapshot('open');else if(nativeBrowser)gui=o.nativeInteraction==='visible-gui-v1'?await nativeBrowser.snapshotInteraction('open'):await nativeBrowser.snapshot('open');}
+      else if(ep.kind==='evolve'){
+       response=await transport.request('/agent/patch-app',{appId,prompt:ep.userMessage||'',harness:o.harness,llm:{model:o.model}});
+       if(response?.type!=='app_patched'||response?.appPackage?.manifest?.appId!==appId)throw Error('Application evolution did not return an app_patched package for the same appId');
+       pkg=response.appPackage;
+       Object.assign(ctx,{pkg,patchResult:response,reopenState:response.runtimeState,reopenData:response.appData});
+       if(nativeBrowser){
+        await nativeBrowser.close();
+        nativeBrowser=new NativeAppBrowser(transport,appId,groupDir,pkg,o.harness,o.model,o.chrome,undefined,o.timeoutMs);
+        await nativeBrowser.open();
+        gui=o.nativeInteraction==='visible-gui-v1'?await nativeBrowser.snapshotInteraction('evolve'):await nativeBrowser.snapshot('evolve');
+       }else if(browser){
+        await browser.close();await browser.open();gui=await browser.snapshot('evolve');
+       }
+      }
       else if(ep.kind==='reopen'){
        if(nativeBrowser){await nativeBrowser.close();await nativeBrowser.open();gui=o.nativeInteraction==='visible-gui-v1'?await nativeBrowser.snapshotInteraction('reopen'):await nativeBrowser.snapshot('reopen');response=await transport.request('/agent/query-state',{});const app=(response.apps||[]).find((a:any)=>a.appId===appId);if(!app)throw Error('Native app missing after reopen');ctx.reopenState=app.runtimeState;ctx.reopenData=app.appData;pkg=app.appPackage||pkg;ctx.pkg=pkg;}
        else if(browser){await browser.close();await browser.open();gui=await browser.snapshot('reopen');response=await transport.request('/agent/complete/apps/'+encodeURIComponent(appId));ctx.reopenState=response.store;ctx.reopenData=response.store;}
@@ -175,9 +202,9 @@ async function runLockedBenchmark(o:Options){
  async function checkpoint(){report.metrics=metrics(report.results);await json(path.join(o.out,'report.partial.json'),report);}
  await checkpoint();for(const item of cases){process.stdout.write(`[${o.mode}] ${item.id}\n`);try{report.results.push(await runCase(item,o,path.join(o.out,item.id)));}catch(e:any){const groups=item.episodeGroups?.length?item.episodeGroups:[{intentionIndex:0,episodes:item.episodes||[]}];const failure={id:item.id,status:'failed',error:e.message,groups:groups.map(g=>({...g,episodes:failedEpisodes(g.episodes,e.message)}))};report.results.push(failure);await fs.mkdir(path.join(o.out,item.id),{recursive:true});await json(path.join(o.out,item.id,'report.json'),failure);}await checkpoint();}
  report.status=report.results.every((r:any)=>r.status==='passed')?'passed':'failed';report.finishedAt=new Date().toISOString();await json(path.join(o.out,'report.json'),report);
- const m=report.metrics;await fs.writeFile(path.join(o.out,'report.md'),`# LiveUIBench — ${o.mode}\n\nHarness: ${o.harness}; model: ${o.model}. Comparable benchmark run: ${report.comparable}.\n\n${m.passedCases}/${m.selectedCases} selected cases passed; ${m.failedCases} failed; ${m.skippedCases} skipped.\n\nStrict full-workflow rate: ${m.fullWorkflowRate}. Assertions: ${m.passedAssertions}/${m.assertions}.\n\n${report.limitations.join('\n')}\n`);return report;
+ const m=report.metrics;await fs.writeFile(summaryPath(o.out),`# LiveUIBench — ${o.mode}\n\nHarness: ${o.harness}; model: ${o.model}. Comparable benchmark run: ${report.comparable}.\n\n${m.passedCases}/${m.selectedCases} selected cases passed; ${m.failedCases} failed; ${m.skippedCases} skipped.\n\nStrict full-workflow rate: ${m.fullWorkflowRate}. Assertions: ${m.passedAssertions}/${m.assertions}.\n\n${report.limitations.join('\n')}\n`);return report;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
- if(process.argv.includes('--help')){console.log('LiveUIBench: --harness native|dsh --model MODEL --cases FILE --split dev|public_test|all --limit N --out NEW_DIR --evaluator behavior|gui|both\nLive isolation: --prepare-hook EXECUTABLE or --world-mode prepared (one case) / unmanaged (diagnostic).\nArtifact replay diagnostic: --artifact-replay MANAGEMENT_CONFIG (SHA-locked prior apps; no fresh generation).\nOptional Native GUI protocol: --native-interaction visible-gui-v1 --gui-max-steps N --gui-max-clicks N --gui-episode-ms N (one total episode deadline; live, fresh Native packages, no online evaluator)\nOptional: --only ID --api-base URL --chrome PATH --skip-agent-evaluator --revision-prompt TEXT --timeout-ms N --fixture-contacts (assisted diagnostic only)\nBehavior/both modes include the independent online evaluator after scripted scoring; --skip-agent-evaluator disables extra model/action calls.\nOffline contract test: --mock (dedicated smoke fixture, never a real benchmark result).');}
+ if(process.argv.includes('--help')){console.log('LiveUIBench: --harness native|dsh --model MODEL --cases FILE --split dev|public_test|all --offset N --limit N --out NEW_DIR --evaluator behavior|gui|both\nLive isolation: --prepare-hook EXECUTABLE or --world-mode prepared (one case) / unmanaged (diagnostic).\nArtifact replay diagnostic: --artifact-replay MANAGEMENT_CONFIG (SHA-locked prior apps; no fresh generation).\nOptional Native GUI protocol: --native-interaction visible-gui-v1 --gui-max-steps N --gui-max-clicks N --gui-episode-ms N (one total episode deadline; live, fresh Native packages, no online evaluator)\nOptional: --only ID --api-base URL --chrome PATH --skip-agent-evaluator --revision-prompt TEXT --timeout-ms N --fixture-contacts (assisted diagnostic only)\nBehavior/both modes include the independent online evaluator after scripted scoring; --skip-agent-evaluator disables extra model/action calls.\nOffline contract test: --mock (dedicated smoke fixture, never a real benchmark result).');}
  else{try{const report=await runBenchmark(parseArgs(process.argv.slice(2)));console.log(JSON.stringify({status:report.status,mode:report.mode,metrics:report.metrics,out:report.configuration.out}));if(report.status!=='passed')process.exitCode=1;}catch(e:any){console.error(e.message);process.exitCode=2;}}
 }

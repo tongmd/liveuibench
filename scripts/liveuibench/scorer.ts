@@ -166,9 +166,32 @@ export function sanitizedReopenState(reopenState: unknown, messages: string[] = 
   return stripEchoDeep(JSON.parse(JSON.stringify(reopenState)), messages);
 }
 
-export function checkAssertion(a: Assertion, ctx: { pkg?: any; actionResult?: any; reopenState?: any; reopenData?: any; caseMessages?: string[] }): { passed: boolean; message?: string } {
+export function checkAssertion(a: Assertion, ctx: { pkg?: any; patchResult?: any; initialAppId?: string; actionResult?: any; reopenState?: any; reopenData?: any; caseMessages?: string[] }): { passed: boolean; message?: string } {
   try {
     switch (a.type) {
+      case 'app_evolved': {
+        if (ctx.patchResult?.type !== 'app_patched') return { passed: false, message: 'expected an app_patched response' };
+        const manifest = ctx.pkg?.manifest;
+        if (!manifest?.appId || (ctx.initialAppId && manifest.appId !== ctx.initialAppId))
+          return { passed: false, message: 'evolved package missing or changed the original appId' };
+        if (!pkgHasEditableInput(ctx.pkg) || !pkgHasActionBoundInteraction(ctx.pkg) || !pkgHasWorkflowRoute(ctx.pkg))
+          return { passed: false, message: 'evolved package requires editable input, action binding and executable workflow route' };
+        if (typeof a.value === 'number') {
+          const version = String(manifest.version || '');
+          const patchNum = Number(/^\d+\.\d+\.(\d+)$/.exec(version)?.[1]);
+          if (!Number.isInteger(patchNum) || !(patchNum >= a.value))
+            return { passed: false, message: `expected patch number >= ${a.value}, received version ${version || '(missing)'}` };
+        }
+        return { passed: true };
+      }
+      case 'service_integrated': {
+        const wanted = (Array.isArray(a.value) ? a.value : [a.value]).map(v => String(v).toLowerCase().trim()).filter(Boolean);
+        const permissions = Object.values(ctx.pkg?.actions?.actions || {}).flatMap((action: any) =>
+          Array.isArray(action?.permissions) ? action.permissions.filter((p: unknown) => typeof p === 'string').map((p: string) => p.toLowerCase()) : []);
+        const missing = wanted.filter(svc => !permissions.some(p => p.startsWith(`tool.appworld.${svc}.`)));
+        const ok = missing.length === 0;
+        return { passed: ok, message: ok ? undefined : `evolved package missing integrated service permission(s): ${missing.join(', ')}` };
+      }
       case 'input_available': {
         const ok = pkgHasEditableInput(ctx.pkg);
         return { passed: ok, message: ok ? undefined : 'no editable input in package UI' };
