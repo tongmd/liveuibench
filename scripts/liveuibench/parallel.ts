@@ -44,7 +44,7 @@ export function isTransientApiFailure(caseReport:any):boolean{
  }
  // The pinned runtime wraps some deterministic model failures in HTTP 500/502.
  // Do not let the outer status turn a completed capability failure into a retry.
- const modelWrapper=/HTTP 50[02]:\s*(?=(?:UI|Preview|Icon) Designer Agent failed to produce a valid|Router Agent (?:returned invalid intent|chose .* with unknown targetAppId)|agent agents\.[\w.-]+ rejected:|orchestrator model did not return JSON|patch failed validation|grounded action did not pass verification|this turn has no verified API evidence)/i;
+ const modelWrapper=/HTTP 50[02]:\s*(?=(?:UI|Preview|Icon) Designer Agent failed to produce a valid|Router Agent (?:returned invalid intent|chose .* with unknown targetAppId)|agent agents\.[\w.-]+ rejected:|native result review rejected:|orchestrator model did not return JSON|(?:patch|emitted package) failed validation|grounded action did not pass verification|this turn has no verified API evidence)/i;
  const errors=messages.filter(Boolean).map(m=>String(m).replace(modelWrapper,'')).join('\n');
  return /(?:\bHTTP (?:408|429|500|502|503|504)\b|\btransient (?:429|5\d\d)\b|\bfailed (?:429|5\d\d):|ETIMEDOUT|ECONNRESET|ECONNREFUSED|EAI_AGAIN|ENOTFOUND|fetch failed|socket hang up|timed out after \d+ms|HTTP request deadline exceeded|Job [^\s]+ timed out|rate[ _-]?limit)/i.test(errors);
 }

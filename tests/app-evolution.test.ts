@@ -211,7 +211,7 @@ test('only transport and provider failures are retryable, including nested evide
     assert.ok(!isTransientApiFailure({groups:[{episodes:[{assertions:[{passed:true,message:error}]}]}]}));
   }
   assert.equal(isTransientApiFailure(null),false);
-  for (const error of ['/agent/action: HTTP 500: agent agents.action rejected: ambiguous request','/agent/action: HTTP 502: grounded action did not pass verification: missing entity','/agent/run: HTTP 502: Preview Designer Agent failed to produce a valid preview after 3 attempt(s)','HTTP 500: orchestrator model did not return JSON','orchestrator model did not return JSON','patch failed validation','Generation did not return an app_created package','visible result missing grounded entity','appworld api create_note not called','HTTP 400','HTTP 422']) {
+  for (const error of ['/agent/action: HTTP 500: native result review rejected: empty playlist','/agent/action: HTTP 500: agent agents.action rejected: ambiguous request','/agent/action: HTTP 502: grounded action did not pass verification: missing entity','/agent/run: HTTP 502: Preview Designer Agent failed to produce a valid preview after 3 attempt(s)','HTTP 500: orchestrator model did not return JSON','orchestrator model did not return JSON','patch failed validation','Generation did not return an app_created package','visible result missing grounded entity','appworld api create_note not called','HTTP 400','HTTP 422']) {
     assert.equal(isTransientApiFailure({status:'failed',groups:[{episodes:[{error}]}]}),false,error);
   }
 });
