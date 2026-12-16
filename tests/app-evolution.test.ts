@@ -227,7 +227,7 @@ test('only transport and provider failures are retryable, including nested evide
   }
 });
 
-test('parallel resume retains completed reports and retries transient and interrupted workers in isolation',async()=>{
+test('parallel resume retains completed reports and retries transient and interrupted workers in isolation',async t=>{
   const out=path.join(tmp,'parallel'), cases=path.join(tmp,'selection.json');
   for(const dir of ['api_docs','base_dbs'])await fs.mkdir(path.join(tmp,'data',dir),{recursive:true});
   // Quarantine fresh runs so real worker startup exercises selection but cannot call a provider.
@@ -245,7 +245,18 @@ test('parallel resume retains completed reports and retries transient and interr
   const config=parseParallelArgs(args);
   assert.equal(config.resume,false);
   await assert.rejects(runParallel(config),/EEXIST/);
+  const previous=process.env.LIVEUIBENCH_PRESERVE_CASE_FILES;
+  t.after(()=>{
+    if(previous===undefined)delete process.env.LIVEUIBENCH_PRESERVE_CASE_FILES;
+    else process.env.LIVEUIBENCH_PRESERVE_CASE_FILES=previous;
+  });
+  process.env.LIVEUIBENCH_PRESERVE_CASE_FILES='1';
   const report=await runParallel(parseParallelArgs([...args,'--resume']));
+  const evidence=path.join(out,'retry-evidence');
+  const attempts=await fs.readdir(evidence);
+  assert.equal(attempts.length,2);
+  assert.equal(await fs.readFile(path.join(evidence,attempts.find(f=>f.startsWith('crash-'))!,'report.json'),'utf8'),'{');
+  assert.deepEqual(await read(path.join(evidence,attempts.find(f=>f.startsWith('outage-'))!,'report.json')),saved[2]);
   assert.equal(report.resumedCompletedCases,2);
   assert.equal(report.retriedApiFailureCases,2);
   assert.equal(report.failedApiAttempts,2);

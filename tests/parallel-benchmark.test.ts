@@ -61,6 +61,21 @@ test('wire boundary excludes fixture contacts, targets and future turns; evaluat
   assert.equal(calls.at(-1)!.route,'/evaluator/run');assert.match(JSON.stringify(calls.at(-1)),/EVALUATOR_ONLY_TARGET_CANARY/);
  }finally{await new Promise<void>(r=>server.close(()=>r()));}
 });
+test('managed behavior prunes snapshot pairs without touching sibling storage',async()=>{
+ const storage=path.join(tmp,'worker'),snapshots=path.join(storage,'snapshots');
+ for(const name of ['before','after'])await fs.mkdir(path.join(snapshots,name),{recursive:true});
+ await fs.writeFile(path.join(storage,'runtime.db'),'keep');
+ const hook=path.join(tmp,'receipt-hook');
+ await fs.writeFile(hook,`#!/bin/sh
+echo '{"prepared":true,"caseId":"offline-notebook-contract","apiBase":"http://127.0.0.1:19002","fixtureSha256":null,"fixtureSeeded":false,"pid":1}' > "$LIVEUIBENCH_PREPARATION_RECEIPT"
+`,{mode:0o755});
+ const o=parseArgs(['--mock','--evaluator','behavior','--out',path.join(tmp,'prune')]);
+ o.prepareHook=hook;
+ o.isolationEvidence={runId:'prune',runtimePort:19001,worldPort:19002,storage};
+ assert.equal((await runBenchmark(o)).status,'passed');
+ assert.deepEqual(await fs.readdir(snapshots),[]);
+ assert.equal(await fs.readFile(path.join(storage,'runtime.db'),'utf8'),'keep');
+});
 test('a successful no-op prepare hook cannot pass managed isolation verification',async()=>{
  const hook=path.join(tmp,'noop-hook');await fs.writeFile(hook,'#!/bin/sh\nexit 0\n',{mode:0o755});
  const o=parseArgs(['--mock','--out',path.join(tmp,'no-receipt')]);Object.assign(o,{mode:'live',worldMode:'isolated',prepareHook:hook,isolationEvidence:{runId:'missing-receipt',runtimePort:19001,worldPort:19002,storage:tmp}});

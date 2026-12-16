@@ -66,7 +66,7 @@ export function isTransientApiFailure(caseReport:any):boolean{
 }
 
 // Workers write a one-case benchmark envelope. Also accept a bare case report.
-async function resumeCase(out:string,id:string,childOut:string){
+async function resumeCase(out:string,id:string,childOut:string,preserve:boolean){
  let raw:string|undefined, saved:any;
  try{
   const stat=await fs.lstat(childOut);
@@ -82,8 +82,8 @@ async function resumeCase(out:string,id:string,childOut:string){
   // the parent finishes compacting it. Recover it without another API call.
   if(saved.configuration?.evaluator==='behavior'&&saved.configuration.nativeInteraction==='legacy'
    &&existing.groups.some((g:any)=>g.episodes.some((ep:any)=>!ep.episodeFile))){
-   await compactCase(childOut,saved);
-   await removeIntermediates(childOut,id);
+   await compactCase(childOut,saved,!preserve);
+   if(!preserve)await removeIntermediates(childOut,id);
   }
   return {result:existing,comparable:saved.comparable,worker:saved.configuration?.isolationEvidence};
  }
@@ -92,14 +92,19 @@ async function resumeCase(out:string,id:string,childOut:string){
   await fs.mkdir(archive,{recursive:true});
   await fs.writeFile(path.join(archive,`${id}-${Date.now()}.json`),raw,{flag:'wx'});
  }
- await fs.rm(childOut,{recursive:true,force:true});
+ if(preserve){
+  // Keep interrupted attempts and their evidence separate from finished cases.
+  const attempts=path.join(out,'retry-evidence');
+  await fs.mkdir(attempts,{recursive:true});
+  await fs.rename(childOut,path.join(attempts,id+'-'+randomUUID()));
+ }else await fs.rm(childOut,{recursive:true,force:true});
  return {retried:true};
 }
-async function compactCase(dir:string,envelope:any){
+async function compactCase(dir:string,envelope:any,persist=true){
  const result=envelope.results[0],caseDir=path.join(dir,result.id);
  for(const [gi,group] of result.groups.entries()){
   const groupDir=path.join(caseDir,'group-'+(gi+1));
-  await fs.mkdir(groupDir,{recursive:true});
+  if(persist)await fs.mkdir(groupDir,{recursive:true});
   const generation=path.join(groupDir,'generation.json');
   let version;
   try{
@@ -107,7 +112,7 @@ async function compactCase(dir:string,envelope:any){
    if(raw.appPackage){
     const generationSummary=compactEvidence(raw,group.appId);
     version=generationSummary.appVersion;
-    await writeJson(generation,{type:raw.type,...generationSummary});
+    if(persist)await writeJson(generation,{type:raw.type,...generationSummary});
    }else version=raw.appVersion;
   }catch(e:any){if(e.code!=='ENOENT')throw e;}
   for(const [ei,episode] of group.episodes.entries()){
@@ -120,12 +125,14 @@ async function compactCase(dir:string,envelope:any){
    if(score.error)for(const a of score.assertions)if(a.message===score.error)delete a.message;
    const compact={...score,...summary,appVersion:version,episodeFile:path.join('cases',result.id,result.id,'group-'+(gi+1),file)};
    group.episodes[ei]=compact;
-   await writeJson(path.join(groupDir,file),compact);
+   if(persist)await writeJson(path.join(groupDir,file),compact);
   }
-  await writeJson(path.join(groupDir,'report.json'),group);
+  if(persist)await writeJson(path.join(groupDir,'report.json'),group);
  }
- await writeJson(path.join(caseDir,'report.json'),result);
- await writeJson(path.join(dir,'report.json'),envelope);
+ if(persist){
+  await writeJson(path.join(caseDir,'report.json'),result);
+  await writeJson(path.join(dir,'report.json'),envelope);
+ }
 }
 async function removeIntermediates(dir:string,id:string){
  const files=[path.join(dir,'report.partial.json')];
@@ -191,6 +198,7 @@ async function treeIdentity(directory:string){
 }
 export async function runParallel(config:ReturnType<typeof parseParallelArgs>){
  const {options:o,workers,portMin,portMax,appworldBin,appworldRoot,resume}=config;
+ const preserve=process.env.LIVEUIBENCH_PRESERVE_CASE_FILES==='1';
  await fs.access(appworldBin);await fs.access(path.join(root,'liveuiagent/dist-server/server/index.js'));
  const source=await fs.readFile(o.cases,'utf8');const cases=selectCases(JSON.parse(source),o);
  for(const dir of ['base_dbs','api_docs'])await fs.access(path.join(appworldRoot,'data',dir));
@@ -223,7 +231,7 @@ export async function runParallel(config:ReturnType<typeof parseParallelArgs>){
    if(interrupted)return;
    const childOut=path.join(o.out,'cases',item.id);
    if(resume){
-    const prior=await resumeCase(o.out,item.id,childOut);
+    const prior=await resumeCase(o.out,item.id,childOut,preserve);
     if(prior?.result){
      report.resumedCompletedCases++;
      if(prior.comparable===false)report.comparable=false;
@@ -269,7 +277,7 @@ export async function runParallel(config:ReturnType<typeof parseParallelArgs>){
     for(const port of allocated)ports.delete(port);
     const ephemeral=['world','snapshots','apps','evaluations','runtime.db','runtime.db-wal','runtime.db-shm'];
     await Promise.all(ephemeral.map(name=>fs.rm(path.join(storage,name),{recursive:true,force:true})));
-    await removeIntermediates(childOut,item.id);
+    if(!preserve)await removeIntermediates(childOut,item.id);
    }
    return completed(result,index);
   });

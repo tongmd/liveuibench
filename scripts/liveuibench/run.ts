@@ -185,6 +185,12 @@ async function runCase(item:BenchCase,o:Options,out:string):Promise<any>{
       const missingDshEvidence=browser&&!checked.passed&&['route_enters_orchestrator','appworld_api_called','appworld_db_changed','route_exists'].includes(a.type)&&!ctx.actionResult?.trace?.length&&!Object.keys(ctx.actionResult?.toolResults||{}).length&&!ctx.actionResult?.toolDbChanges?.length;
       return {...a,...checked,...(missingDshEvidence?{unsupported:true}:{})};
      });const result={id:ep.id,kind:ep.kind,error,passed:!error&&assertions.length>0&&assertions.every(a=>a.passed),assertions,response:compactManaged(o)?compactEvidence(response??{},appId):response,gui};episodes.push(result);await json(path.join(groupDir,`episode-${ei+1}.json`),result);
+     if(compactManaged(o)&&o.isolationEvidence?.storage){
+      // The bridge has already diffed this episode's snapshots in memory.
+      const snapshots=path.join(o.isolationEvidence.storage,'snapshots');
+      await fs.rm(snapshots,{recursive:true,force:true});
+      await fs.mkdir(snapshots,{recursive:true});
+     }
     }
     if(o.evaluator!=='behavior'||o.nativeInteraction==='visible-gui-v1'){
      try{record.gui=nativeBrowser?(o.nativeInteraction==='visible-gui-v1'?await nativeBrowser.snapshotInteraction('gui-final'):await nativeBrowser.snapshot('gui-final')):browser?await browser.snapshot('gui-final'):evaluateRenderedGui({appPackage:pkg,appId});}catch(e:any){record.gui={passed:false,error:e.message};}await json(path.join(groupDir,'gui.json'),record.gui);
