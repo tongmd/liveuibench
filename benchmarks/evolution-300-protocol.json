@@ -1,0 +1,113 @@
+{
+  "datasetSha256": "b74af833c92bf1cffb2facddd71f337ae5bcef8f7cd31f85fa20371bfddec9e6",
+  "resultSha256": "9a91d13bca9d0c8070695925732484c875aa8537e8540ef1c68c668b87c2a9b7",
+  "protocol": {
+    "harness": "native",
+    "interaction": "legacy",
+    "mode": "live",
+    "evaluator": "behavior",
+    "agentEvaluator": false,
+    "fixtureContacts": false,
+    "worldMode": "isolated",
+    "endpointInLaunchers": "api.chatanywhere.tech",
+    "stageAttribution": "SHA-256 of retained per-case report matched to stage2b/original.json, then stage2c/baseline.json. Later attempts use stage2c. Timeout is taken from each envelope.",
+    "providerTimeout": "The launchers for stage2b and stage2c set 120000 ms. The earlier worker timeout changed during execution and was not logged per case.",
+    "serviceScope": "Prompt services come from the initial generation request. Observed services come from episode calledApis. Calls outside the task service list are flagged, not discarded.",
+    "validity": "A valid outcome includes a scored model failure. Transient API failures, incomplete or invalid evidence do not count. Aggregate inputs describe the last sweep only."
+  },
+  "byModel": {
+    "gpt-6-luna": {
+      "byTimeoutMs": {
+        "420000": 134,
+        "540000": 33,
+        "900000": 133
+      },
+      "byStage": {
+        "stage2": 134,
+        "stage2b": 22,
+        "stage2c": 144
+      },
+      "archives": {
+        "failedApiAttempts": 25,
+        "retriedApiFailureCases": 21,
+        "retryEvidence": 18,
+        "failedPreparations": 1
+      },
+      "outsideDeclared": 1,
+      "lastSweep": {
+        "baseDbs": "541a6210f2e413b9dd85c8a80d08503187ce0a90080a1ebea32867cf63f4ed97",
+        "apiDocs": "5c1f30e1789588a280c6c6e5f642a5f3d8bc96c2596bbe50efc30c99e2cf14f6",
+        "runtimeBuild": "4f0ebc3566c12344e98757481a6a0c0fe8c627899a561a299946f9523e9d2596",
+        "runnerSource": "0eab68d15fba5b93468505b20f658de019a303855e919968b7364290a96ac412"
+      },
+      "interruptedSweep": {
+        "baseDbs": "541a6210f2e413b9dd85c8a80d08503187ce0a90080a1ebea32867cf63f4ed97",
+        "apiDocs": "5c1f30e1789588a280c6c6e5f642a5f3d8bc96c2596bbe50efc30c99e2cf14f6",
+        "runtimeBuild": "4f0ebc3566c12344e98757481a6a0c0fe8c627899a561a299946f9523e9d2596",
+        "runnerSource": "d000aa3d8a0b371955678126ad9f2d19523807ba94213e375c02faa088b5e7d7"
+      }
+    },
+    "claude-haiku-5-5": {
+      "byTimeoutMs": {
+        "420000": 107,
+        "540000": 22,
+        "900000": 171
+      },
+      "byStage": {
+        "stage2b": 15,
+        "stage2c": 178,
+        "stage2": 107
+      },
+      "archives": {
+        "failedApiAttempts": 87,
+        "retriedApiFailureCases": 65,
+        "retryEvidence": 38,
+        "failedPreparations": 0
+      },
+      "outsideDeclared": 2,
+      "lastSweep": {
+        "baseDbs": "541a6210f2e413b9dd85c8a80d08503187ce0a90080a1ebea32867cf63f4ed97",
+        "apiDocs": "5c1f30e1789588a280c6c6e5f642a5f3d8bc96c2596bbe50efc30c99e2cf14f6",
+        "runtimeBuild": "4f0ebc3566c12344e98757481a6a0c0fe8c627899a561a299946f9523e9d2596",
+        "runnerSource": "0eab68d15fba5b93468505b20f658de019a303855e919968b7364290a96ac412"
+      },
+      "interruptedSweep": {
+        "baseDbs": "541a6210f2e413b9dd85c8a80d08503187ce0a90080a1ebea32867cf63f4ed97",
+        "apiDocs": "5c1f30e1789588a280c6c6e5f642a5f3d8bc96c2596bbe50efc30c99e2cf14f6",
+        "runtimeBuild": "4f0ebc3566c12344e98757481a6a0c0fe8c627899a561a299946f9523e9d2596",
+        "runnerSource": "27ee3a26ec68e9bb4ac8368c0189a50dce1e10da1bc43889e2c5c7ab4a5ad918"
+      }
+    },
+    "gemini-4-hydrogen": {
+      "byTimeoutMs": {
+        "420000": 29,
+        "540000": 21,
+        "900000": 250
+      },
+      "byStage": {
+        "stage2c": 255,
+        "stage2b": 16,
+        "stage2": 29
+      },
+      "archives": {
+        "failedApiAttempts": 95,
+        "retriedApiFailureCases": 73,
+        "retryEvidence": 24,
+        "failedPreparations": 0
+      },
+      "outsideDeclared": 12,
+      "lastSweep": {
+        "baseDbs": "541a6210f2e413b9dd85c8a80d08503187ce0a90080a1ebea32867cf63f4ed97",
+        "apiDocs": "5c1f30e1789588a280c6c6e5f642a5f3d8bc96c2596bbe50efc30c99e2cf14f6",
+        "runtimeBuild": "4f0ebc3566c12344e98757481a6a0c0fe8c627899a561a299946f9523e9d2596",
+        "runnerSource": "0eab68d15fba5b93468505b20f658de019a303855e919968b7364290a96ac412"
+      },
+      "interruptedSweep": {
+        "baseDbs": "541a6210f2e413b9dd85c8a80d08503187ce0a90080a1ebea32867cf63f4ed97",
+        "apiDocs": "5c1f30e1789588a280c6c6e5f642a5f3d8bc96c2596bbe50efc30c99e2cf14f6",
+        "runtimeBuild": "4f0ebc3566c12344e98757481a6a0c0fe8c627899a561a299946f9523e9d2596",
+        "runnerSource": "27ee3a26ec68e9bb4ac8368c0189a50dce1e10da1bc43889e2c5c7ab4a5ad918"
+      }
+    }
+  }
+}

@@ -1,0 +1,3526 @@
+{
+  "schemaVersion": "liveuibench.evolution-results.v1",
+  "datasetSha256": "b74af833c92bf1cffb2facddd71f337ae5bcef8f7cd31f85fa20371bfddec9e6",
+  "models": [
+    "gpt-6-luna",
+    "claude-haiku-5-5",
+    "gemini-4-hydrogen"
+  ],
+  "definitions": {
+    "rates": "Fractions with null for empty denominators. APR pools all assertion verdicts. FWR requires a complete passing workflow.",
+    "validEvolution": "Open and both full patch episodes passed for the same model.",
+    "actions": "Round 1 requires submit and revise. Round 2 requires final followup. Episode rates are unconditional.",
+    "funnel": "Cumulative same-model prefixes. Shared worlds include pre-patch revise at submit and merged_submit at revise. Union takes any model completing the whole prefix.",
+    "domains": "Corpus counts include every task using a domain and all its episodes and assertions. APIs count only that domain. Empirical single-app rows use the first listed service.",
+    "topology": "First listed service to each other listed service. Single-service workflow merges have no outgoing pair.",
+    "declarations": "Distinct service-qualified names as declared, including historical aliases. Short names resolved from seed services and corpus usage.",
+    "apiCoverage": "Unique observed calls in the nine domains. Passing episodes, matched passing API assertions and fully solved workflows are separate sets. Declared coverage uses the evolution API vocabulary.",
+    "nearMiss": "Best single run per task. Both app_evolved checks must pass for the same model. Other patch assertions may fail.",
+    "attempts": "Archived failed case attempts, including interrupted runs. These counts do not measure individual HTTP requests."
+  },
+  "headline": {
+    "gpt-6-luna": {
+      "overall": {
+        "count": 0,
+        "total": 300,
+        "rate": 0
+      },
+      "singleAppEvolution": {
+        "count": 0,
+        "total": 180,
+        "rate": 0
+      },
+      "crossAppMerge": {
+        "count": 0,
+        "total": 120,
+        "rate": 0
+      },
+      "multiTool": {
+        "count": 0,
+        "total": 97,
+        "rate": 0
+      },
+      "sharedWorld": {
+        "count": 0,
+        "total": 17,
+        "rate": 0
+      },
+      "companion": {
+        "count": 0,
+        "total": 6,
+        "rate": 0
+      },
+      "dev": {
+        "count": 0,
+        "total": 133,
+        "rate": 0
+      },
+      "publicTest": {
+        "count": 0,
+        "total": 167,
+        "rate": 0
+      },
+      "episodes": {
+        "open": {
+          "count": 162,
+          "total": 300,
+          "rate": 0.54
+        },
+        "submit": {
+          "count": 20,
+          "total": 300,
+          "rate": 0.06666666666666667
+        },
+        "evolve_1": {
+          "count": 81,
+          "total": 300,
+          "rate": 0.27
+        },
+        "revise": {
+          "count": 9,
+          "total": 300,
+          "rate": 0.03
+        },
+        "evolve_2": {
+          "count": 46,
+          "total": 300,
+          "rate": 0.15333333333333332
+        },
+        "followup": {
+          "count": 5,
+          "total": 300,
+          "rate": 0.016666666666666666
+        },
+        "reopen": {
+          "count": 35,
+          "total": 300,
+          "rate": 0.11666666666666667
+        }
+      },
+      "round1Actions": {
+        "count": 5,
+        "total": 300,
+        "rate": 0.016666666666666666
+      },
+      "reviseGivenSubmit": {
+        "count": 5,
+        "total": 20,
+        "rate": 0.25
+      },
+      "round1ActionsGivenOpenAndPatch": {
+        "count": 3,
+        "total": 81,
+        "rate": 0.037037037037037035
+      },
+      "round2Action": {
+        "count": 5,
+        "total": 300,
+        "rate": 0.016666666666666666
+      },
+      "followupGivenValidEvolution": {
+        "count": 1,
+        "total": 46,
+        "rate": 0.021739130434782608
+      },
+      "reopenPersistence": {
+        "count": 35,
+        "total": 300,
+        "rate": 0.11666666666666667
+      },
+      "apr": {
+        "count": 1667,
+        "total": 9357,
+        "rate": 0.17815539168536923
+      },
+      "validEvolution": {
+        "count": 46,
+        "total": 300,
+        "rate": 0.15333333333333332
+      },
+      "conditionalFwr": {
+        "count": 0,
+        "total": 46,
+        "rate": 0
+      },
+      "retriedApiFailureCases": 21,
+      "failedApiAttempts": 25
+    },
+    "claude-haiku-5-5": {
+      "overall": {
+        "count": 1,
+        "total": 300,
+        "rate": 0.0033333333333333335
+      },
+      "singleAppEvolution": {
+        "count": 1,
+        "total": 180,
+        "rate": 0.005555555555555556
+      },
+      "crossAppMerge": {
+        "count": 0,
+        "total": 120,
+        "rate": 0
+      },
+      "multiTool": {
+        "count": 0,
+        "total": 97,
+        "rate": 0
+      },
+      "sharedWorld": {
+        "count": 0,
+        "total": 17,
+        "rate": 0
+      },
+      "companion": {
+        "count": 0,
+        "total": 6,
+        "rate": 0
+      },
+      "dev": {
+        "count": 0,
+        "total": 133,
+        "rate": 0
+      },
+      "publicTest": {
+        "count": 1,
+        "total": 167,
+        "rate": 0.005988023952095809
+      },
+      "episodes": {
+        "open": {
+          "count": 170,
+          "total": 300,
+          "rate": 0.5666666666666667
+        },
+        "submit": {
+          "count": 51,
+          "total": 300,
+          "rate": 0.17
+        },
+        "evolve_1": {
+          "count": 123,
+          "total": 300,
+          "rate": 0.41
+        },
+        "revise": {
+          "count": 31,
+          "total": 300,
+          "rate": 0.10333333333333333
+        },
+        "evolve_2": {
+          "count": 91,
+          "total": 300,
+          "rate": 0.30333333333333334
+        },
+        "followup": {
+          "count": 21,
+          "total": 300,
+          "rate": 0.07
+        },
+        "reopen": {
+          "count": 78,
+          "total": 300,
+          "rate": 0.26
+        }
+      },
+      "round1Actions": {
+        "count": 9,
+        "total": 300,
+        "rate": 0.03
+      },
+      "reviseGivenSubmit": {
+        "count": 9,
+        "total": 51,
+        "rate": 0.17647058823529413
+      },
+      "round1ActionsGivenOpenAndPatch": {
+        "count": 6,
+        "total": 123,
+        "rate": 0.04878048780487805
+      },
+      "round2Action": {
+        "count": 21,
+        "total": 300,
+        "rate": 0.07
+      },
+      "followupGivenValidEvolution": {
+        "count": 16,
+        "total": 91,
+        "rate": 0.17582417582417584
+      },
+      "reopenPersistence": {
+        "count": 78,
+        "total": 300,
+        "rate": 0.26
+      },
+      "apr": {
+        "count": 2633,
+        "total": 9357,
+        "rate": 0.2813936090627338
+      },
+      "validEvolution": {
+        "count": 91,
+        "total": 300,
+        "rate": 0.30333333333333334
+      },
+      "conditionalFwr": {
+        "count": 1,
+        "total": 91,
+        "rate": 0.01098901098901099
+      },
+      "retriedApiFailureCases": 65,
+      "failedApiAttempts": 87
+    },
+    "gemini-4-hydrogen": {
+      "overall": {
+        "count": 38,
+        "total": 300,
+        "rate": 0.12666666666666668
+      },
+      "singleAppEvolution": {
+        "count": 38,
+        "total": 180,
+        "rate": 0.2111111111111111
+      },
+      "crossAppMerge": {
+        "count": 0,
+        "total": 120,
+        "rate": 0
+      },
+      "multiTool": {
+        "count": 0,
+        "total": 97,
+        "rate": 0
+      },
+      "sharedWorld": {
+        "count": 0,
+        "total": 17,
+        "rate": 0
+      },
+      "companion": {
+        "count": 0,
+        "total": 6,
+        "rate": 0
+      },
+      "dev": {
+        "count": 21,
+        "total": 133,
+        "rate": 0.15789473684210525
+      },
+      "publicTest": {
+        "count": 17,
+        "total": 167,
+        "rate": 0.10179640718562874
+      },
+      "episodes": {
+        "open": {
+          "count": 156,
+          "total": 300,
+          "rate": 0.52
+        },
+        "submit": {
+          "count": 61,
+          "total": 300,
+          "rate": 0.20333333333333334
+        },
+        "evolve_1": {
+          "count": 142,
+          "total": 300,
+          "rate": 0.47333333333333333
+        },
+        "revise": {
+          "count": 67,
+          "total": 300,
+          "rate": 0.22333333333333333
+        },
+        "evolve_2": {
+          "count": 138,
+          "total": 300,
+          "rate": 0.46
+        },
+        "followup": {
+          "count": 78,
+          "total": 300,
+          "rate": 0.26
+        },
+        "reopen": {
+          "count": 94,
+          "total": 300,
+          "rate": 0.31333333333333335
+        }
+      },
+      "round1Actions": {
+        "count": 46,
+        "total": 300,
+        "rate": 0.15333333333333332
+      },
+      "reviseGivenSubmit": {
+        "count": 46,
+        "total": 61,
+        "rate": 0.7540983606557377
+      },
+      "round1ActionsGivenOpenAndPatch": {
+        "count": 46,
+        "total": 142,
+        "rate": 0.323943661971831
+      },
+      "round2Action": {
+        "count": 78,
+        "total": 300,
+        "rate": 0.26
+      },
+      "followupGivenValidEvolution": {
+        "count": 78,
+        "total": 138,
+        "rate": 0.5652173913043478
+      },
+      "reopenPersistence": {
+        "count": 94,
+        "total": 300,
+        "rate": 0.31333333333333335
+      },
+      "apr": {
+        "count": 3089,
+        "total": 9357,
+        "rate": 0.33012717751416054
+      },
+      "validEvolution": {
+        "count": 138,
+        "total": 300,
+        "rate": 0.46
+      },
+      "conditionalFwr": {
+        "count": 38,
+        "total": 138,
+        "rate": 0.2753623188405797
+      },
+      "retriedApiFailureCases": 73,
+      "failedApiAttempts": 95
+    }
+  },
+  "paired": {
+    "seed": 20261215,
+    "resamples": 20000,
+    "method": "Task-paired FWR, left minus right, xorshift32 nearest-rank percentile intervals and exact two-sided McNemar tests.",
+    "comparisons": [
+      {
+        "left": "gpt-6-luna",
+        "right": "claude-haiku-5-5",
+        "fwrDifference": -0.0033333333333333335,
+        "ci95": [
+          -0.01,
+          0
+        ],
+        "mcnemar": {
+          "leftOnly": 0,
+          "rightOnly": 1,
+          "exactTwoSidedP": 1
+        },
+        "both": 0,
+        "neither": 299,
+        "jaccard": 0
+      },
+      {
+        "left": "gpt-6-luna",
+        "right": "gemini-4-hydrogen",
+        "fwrDifference": -0.12666666666666668,
+        "ci95": [
+          -0.16666666666666666,
+          -0.09
+        ],
+        "mcnemar": {
+          "leftOnly": 0,
+          "rightOnly": 38,
+          "exactTwoSidedP": 7.275957614183426e-12
+        },
+        "both": 0,
+        "neither": 262,
+        "jaccard": 0
+      },
+      {
+        "left": "claude-haiku-5-5",
+        "right": "gemini-4-hydrogen",
+        "fwrDifference": -0.12333333333333334,
+        "ci95": [
+          -0.16333333333333333,
+          -0.08666666666666667
+        ],
+        "mcnemar": {
+          "leftOnly": 1,
+          "rightOnly": 38,
+          "exactTwoSidedP": 1.4551915228366852e-10
+        },
+        "both": 0,
+        "neither": 261,
+        "jaccard": 0
+      }
+    ]
+  },
+  "corpus": {
+    "all": {
+      "tasks": 800,
+      "episodes": 4285,
+      "assertions": 18326,
+      "apiDeclarations": 5824,
+      "distinctApis": 205,
+      "byDomain": {
+        "amazon": {
+          "tasks": 134,
+          "episodes": 781,
+          "assertions": 3714,
+          "apiDeclarations": 560,
+          "distinctApis": 42
+        },
+        "file_system": {
+          "tasks": 143,
+          "episodes": 782,
+          "assertions": 3451,
+          "apiDeclarations": 628,
+          "distinctApis": 16
+        },
+        "gmail": {
+          "tasks": 143,
+          "episodes": 819,
+          "assertions": 3897,
+          "apiDeclarations": 463,
+          "distinctApis": 27
+        },
+        "phone": {
+          "tasks": 173,
+          "episodes": 889,
+          "assertions": 4019,
+          "apiDeclarations": 614,
+          "distinctApis": 18
+        },
+        "simple_note": {
+          "tasks": 157,
+          "episodes": 872,
+          "assertions": 4188,
+          "apiDeclarations": 617,
+          "distinctApis": 7
+        },
+        "splitwise": {
+          "tasks": 94,
+          "episodes": 554,
+          "assertions": 2790,
+          "apiDeclarations": 590,
+          "distinctApis": 18
+        },
+        "spotify": {
+          "tasks": 98,
+          "episodes": 584,
+          "assertions": 2698,
+          "apiDeclarations": 542,
+          "distinctApis": 30
+        },
+        "todoist": {
+          "tasks": 213,
+          "episodes": 1137,
+          "assertions": 5388,
+          "apiDeclarations": 1334,
+          "distinctApis": 22
+        },
+        "venmo": {
+          "tasks": 128,
+          "episodes": 741,
+          "assertions": 3616,
+          "apiDeclarations": 476,
+          "distinctApis": 25
+        }
+      }
+    },
+    "original": {
+      "tasks": 319,
+      "episodes": 1444,
+      "assertions": 6396,
+      "apiDeclarations": 2424,
+      "distinctApis": 205,
+      "byDomain": {
+        "amazon": {
+          "tasks": 70,
+          "episodes": 330,
+          "assertions": 1577,
+          "apiDeclarations": 292,
+          "distinctApis": 42
+        },
+        "file_system": {
+          "tasks": 57,
+          "episodes": 268,
+          "assertions": 1215,
+          "apiDeclarations": 244,
+          "distinctApis": 16
+        },
+        "gmail": {
+          "tasks": 76,
+          "episodes": 349,
+          "assertions": 1664,
+          "apiDeclarations": 245,
+          "distinctApis": 27
+        },
+        "phone": {
+          "tasks": 59,
+          "episodes": 270,
+          "assertions": 1368,
+          "apiDeclarations": 195,
+          "distinctApis": 18
+        },
+        "simple_note": {
+          "tasks": 62,
+          "episodes": 296,
+          "assertions": 1525,
+          "apiDeclarations": 251,
+          "distinctApis": 7
+        },
+        "splitwise": {
+          "tasks": 47,
+          "episodes": 222,
+          "assertions": 1145,
+          "apiDeclarations": 295,
+          "distinctApis": 18
+        },
+        "spotify": {
+          "tasks": 49,
+          "episodes": 237,
+          "assertions": 1092,
+          "apiDeclarations": 271,
+          "distinctApis": 30
+        },
+        "todoist": {
+          "tasks": 80,
+          "episodes": 381,
+          "assertions": 1927,
+          "apiDeclarations": 383,
+          "distinctApis": 22
+        },
+        "venmo": {
+          "tasks": 67,
+          "episodes": 311,
+          "assertions": 1531,
+          "apiDeclarations": 248,
+          "distinctApis": 25
+        }
+      }
+    },
+    "authored": {
+      "tasks": 181,
+      "episodes": 724,
+      "assertions": 2573,
+      "apiDeclarations": 1110,
+      "distinctApis": 30,
+      "byDomain": {
+        "amazon": {
+          "tasks": 0,
+          "episodes": 0,
+          "assertions": 0,
+          "apiDeclarations": 0,
+          "distinctApis": 0
+        },
+        "file_system": {
+          "tasks": 30,
+          "episodes": 120,
+          "assertions": 444,
+          "apiDeclarations": 146,
+          "distinctApis": 7
+        },
+        "gmail": {
+          "tasks": 0,
+          "episodes": 0,
+          "assertions": 0,
+          "apiDeclarations": 0,
+          "distinctApis": 0
+        },
+        "phone": {
+          "tasks": 60,
+          "episodes": 240,
+          "assertions": 790,
+          "apiDeclarations": 240,
+          "distinctApis": 8
+        },
+        "simple_note": {
+          "tasks": 31,
+          "episodes": 124,
+          "assertions": 439,
+          "apiDeclarations": 124,
+          "distinctApis": 5
+        },
+        "splitwise": {
+          "tasks": 0,
+          "episodes": 0,
+          "assertions": 0,
+          "apiDeclarations": 0,
+          "distinctApis": 0
+        },
+        "spotify": {
+          "tasks": 0,
+          "episodes": 0,
+          "assertions": 0,
+          "apiDeclarations": 0,
+          "distinctApis": 0
+        },
+        "todoist": {
+          "tasks": 60,
+          "episodes": 240,
+          "assertions": 900,
+          "apiDeclarations": 600,
+          "distinctApis": 10
+        },
+        "venmo": {
+          "tasks": 0,
+          "episodes": 0,
+          "assertions": 0,
+          "apiDeclarations": 0,
+          "distinctApis": 0
+        }
+      }
+    },
+    "evolution": {
+      "tasks": 300,
+      "episodes": 2117,
+      "assertions": 9357,
+      "apiDeclarations": 2290,
+      "distinctApis": 204,
+      "byDomain": {
+        "amazon": {
+          "tasks": 64,
+          "episodes": 451,
+          "assertions": 2137,
+          "apiDeclarations": 268,
+          "distinctApis": 41
+        },
+        "file_system": {
+          "tasks": 56,
+          "episodes": 394,
+          "assertions": 1792,
+          "apiDeclarations": 238,
+          "distinctApis": 16
+        },
+        "gmail": {
+          "tasks": 67,
+          "episodes": 470,
+          "assertions": 2233,
+          "apiDeclarations": 218,
+          "distinctApis": 27
+        },
+        "phone": {
+          "tasks": 54,
+          "episodes": 379,
+          "assertions": 1861,
+          "apiDeclarations": 179,
+          "distinctApis": 18
+        },
+        "simple_note": {
+          "tasks": 64,
+          "episodes": 452,
+          "assertions": 2224,
+          "apiDeclarations": 242,
+          "distinctApis": 7
+        },
+        "splitwise": {
+          "tasks": 47,
+          "episodes": 332,
+          "assertions": 1645,
+          "apiDeclarations": 295,
+          "distinctApis": 18
+        },
+        "spotify": {
+          "tasks": 49,
+          "episodes": 347,
+          "assertions": 1606,
+          "apiDeclarations": 271,
+          "distinctApis": 30
+        },
+        "todoist": {
+          "tasks": 73,
+          "episodes": 516,
+          "assertions": 2561,
+          "apiDeclarations": 351,
+          "distinctApis": 22
+        },
+        "venmo": {
+          "tasks": 61,
+          "episodes": 430,
+          "assertions": 2085,
+          "apiDeclarations": 228,
+          "distinctApis": 25
+        }
+      }
+    },
+    "singleAppEvolution": {
+      "tasks": 180,
+      "episodes": 1260,
+      "assertions": 4872,
+      "apiDeclarations": 1000,
+      "distinctApis": 180,
+      "byDomain": {
+        "amazon": {
+          "tasks": 22,
+          "episodes": 154,
+          "assertions": 603,
+          "apiDeclarations": 105,
+          "distinctApis": 35
+        },
+        "file_system": {
+          "tasks": 21,
+          "episodes": 147,
+          "assertions": 536,
+          "apiDeclarations": 94,
+          "distinctApis": 14
+        },
+        "gmail": {
+          "tasks": 23,
+          "episodes": 161,
+          "assertions": 635,
+          "apiDeclarations": 90,
+          "distinctApis": 25
+        },
+        "phone": {
+          "tasks": 22,
+          "episodes": 154,
+          "assertions": 578,
+          "apiDeclarations": 94,
+          "distinctApis": 18
+        },
+        "simple_note": {
+          "tasks": 21,
+          "episodes": 147,
+          "assertions": 569,
+          "apiDeclarations": 96,
+          "distinctApis": 7
+        },
+        "splitwise": {
+          "tasks": 20,
+          "episodes": 140,
+          "assertions": 547,
+          "apiDeclarations": 128,
+          "distinctApis": 16
+        },
+        "spotify": {
+          "tasks": 22,
+          "episodes": 154,
+          "assertions": 625,
+          "apiDeclarations": 132,
+          "distinctApis": 26
+        },
+        "todoist": {
+          "tasks": 25,
+          "episodes": 175,
+          "assertions": 749,
+          "apiDeclarations": 149,
+          "distinctApis": 19
+        },
+        "venmo": {
+          "tasks": 26,
+          "episodes": 182,
+          "assertions": 708,
+          "apiDeclarations": 112,
+          "distinctApis": 20
+        }
+      }
+    },
+    "crossAppMerge": {
+      "tasks": 120,
+      "episodes": 857,
+      "assertions": 4485,
+      "apiDeclarations": 1290,
+      "distinctApis": 115,
+      "byDomain": {
+        "amazon": {
+          "tasks": 42,
+          "episodes": 297,
+          "assertions": 1534,
+          "apiDeclarations": 163,
+          "distinctApis": 17
+        },
+        "file_system": {
+          "tasks": 35,
+          "episodes": 247,
+          "assertions": 1256,
+          "apiDeclarations": 144,
+          "distinctApis": 12
+        },
+        "gmail": {
+          "tasks": 44,
+          "episodes": 309,
+          "assertions": 1598,
+          "apiDeclarations": 128,
+          "distinctApis": 13
+        },
+        "phone": {
+          "tasks": 32,
+          "episodes": 225,
+          "assertions": 1283,
+          "apiDeclarations": 85,
+          "distinctApis": 8
+        },
+        "simple_note": {
+          "tasks": 43,
+          "episodes": 305,
+          "assertions": 1655,
+          "apiDeclarations": 146,
+          "distinctApis": 5
+        },
+        "splitwise": {
+          "tasks": 27,
+          "episodes": 192,
+          "assertions": 1098,
+          "apiDeclarations": 167,
+          "distinctApis": 15
+        },
+        "spotify": {
+          "tasks": 27,
+          "episodes": 193,
+          "assertions": 981,
+          "apiDeclarations": 139,
+          "distinctApis": 17
+        },
+        "todoist": {
+          "tasks": 48,
+          "episodes": 341,
+          "assertions": 1812,
+          "apiDeclarations": 202,
+          "distinctApis": 13
+        },
+        "venmo": {
+          "tasks": 35,
+          "episodes": 248,
+          "assertions": 1377,
+          "apiDeclarations": 116,
+          "distinctApis": 15
+        }
+      },
+      "serviceCounts": {
+        "1": 8,
+        "2": 15,
+        "3": 93,
+        "4": 4
+      },
+      "primaryToMerged": {
+        "amazon": {
+          "amazon": 0,
+          "file_system": 6,
+          "gmail": 7,
+          "phone": 5,
+          "simple_note": 7,
+          "splitwise": 4,
+          "spotify": 1,
+          "todoist": 7,
+          "venmo": 4
+        },
+        "file_system": {
+          "amazon": 2,
+          "file_system": 0,
+          "gmail": 4,
+          "phone": 1,
+          "simple_note": 3,
+          "splitwise": 1,
+          "spotify": 1,
+          "todoist": 2,
+          "venmo": 2
+        },
+        "gmail": {
+          "amazon": 3,
+          "file_system": 4,
+          "gmail": 0,
+          "phone": 1,
+          "simple_note": 3,
+          "splitwise": 3,
+          "spotify": 1,
+          "todoist": 4,
+          "venmo": 3
+        },
+        "phone": {
+          "amazon": 2,
+          "file_system": 2,
+          "gmail": 2,
+          "phone": 0,
+          "simple_note": 2,
+          "splitwise": 1,
+          "spotify": 1,
+          "todoist": 3,
+          "venmo": 3
+        },
+        "simple_note": {
+          "amazon": 3,
+          "file_system": 2,
+          "gmail": 4,
+          "phone": 4,
+          "simple_note": 0,
+          "splitwise": 3,
+          "spotify": 1,
+          "todoist": 3,
+          "venmo": 4
+        },
+        "splitwise": {
+          "amazon": 1,
+          "file_system": 1,
+          "gmail": 4,
+          "phone": 2,
+          "simple_note": 2,
+          "splitwise": 0,
+          "spotify": 1,
+          "todoist": 2,
+          "venmo": 3
+        },
+        "spotify": {
+          "amazon": 3,
+          "file_system": 2,
+          "gmail": 6,
+          "phone": 3,
+          "simple_note": 3,
+          "splitwise": 2,
+          "spotify": 0,
+          "todoist": 8,
+          "venmo": 4
+        },
+        "todoist": {
+          "amazon": 5,
+          "file_system": 7,
+          "gmail": 4,
+          "phone": 3,
+          "simple_note": 6,
+          "splitwise": 2,
+          "spotify": 2,
+          "todoist": 0,
+          "venmo": 5
+        },
+        "venmo": {
+          "amazon": 0,
+          "file_system": 2,
+          "gmail": 1,
+          "phone": 4,
+          "simple_note": 4,
+          "splitwise": 1,
+          "spotify": 0,
+          "todoist": 1,
+          "venmo": 0
+        }
+      },
+      "declaredApis": [
+        "amazon.add_address",
+        "amazon.add_gift_wrapping_to_product",
+        "amazon.add_product_to_cart",
+        "amazon.add_to_cart",
+        "amazon.delete_address",
+        "amazon.delete_product_from_cart",
+        "amazon.download_order_receipt",
+        "amazon.place_order",
+        "amazon.search_products",
+        "amazon.show_addresses",
+        "amazon.show_cart",
+        "amazon.show_order",
+        "amazon.show_orders",
+        "amazon.show_payment_cards",
+        "amazon.show_product",
+        "amazon.update_address",
+        "amazon.update_product_quantity_in_cart",
+        "file_system.compress_directory",
+        "file_system.copy_file",
+        "file_system.create_directory",
+        "file_system.create_file",
+        "file_system.file_exists",
+        "file_system.move_directory",
+        "file_system.move_file",
+        "file_system.read_file",
+        "file_system.show_directory",
+        "file_system.show_file",
+        "file_system.update_file",
+        "file_system.write_file",
+        "gmail.create_draft",
+        "gmail.draft_email",
+        "gmail.forward_email_thread",
+        "gmail.reply_to_email",
+        "gmail.send_email",
+        "gmail.send_email_from_draft",
+        "gmail.show_draft",
+        "gmail.show_drafts",
+        "gmail.show_email",
+        "gmail.show_inbox_threads",
+        "gmail.show_outbox_threads",
+        "gmail.show_thread",
+        "gmail.update_draft",
+        "phone.add_contact",
+        "phone.create_alarm",
+        "phone.search_contacts",
+        "phone.search_text_messages",
+        "phone.send_text_message",
+        "phone.show_alarms",
+        "phone.show_text_message_window",
+        "phone.update_contact",
+        "simple_note.add_content_to_note",
+        "simple_note.create_note",
+        "simple_note.search_notes",
+        "simple_note.show_note",
+        "simple_note.update_note",
+        "splitwise.add_member_to_group",
+        "splitwise.create_group",
+        "splitwise.record_expense",
+        "splitwise.record_payment",
+        "splitwise.search_users",
+        "splitwise.settle_up",
+        "splitwise.show_group",
+        "splitwise.show_group_balance",
+        "splitwise.show_group_expenses",
+        "splitwise.show_group_payments",
+        "splitwise.show_groups",
+        "splitwise.show_groups_balance",
+        "splitwise.show_no_group_expenses",
+        "splitwise.show_people_balance",
+        "splitwise.update_expense",
+        "spotify.add_song_to_playlist",
+        "spotify.add_to_queue",
+        "spotify.create_playlist",
+        "spotify.pause_music",
+        "spotify.play_music",
+        "spotify.play_playlist",
+        "spotify.remove_song_from_playlist",
+        "spotify.search_artists",
+        "spotify.search_songs",
+        "spotify.show_current_song",
+        "spotify.show_genres",
+        "spotify.show_playlist",
+        "spotify.show_playlist_library",
+        "spotify.show_playlists",
+        "spotify.show_song",
+        "spotify.show_song_queue",
+        "spotify.skip_track",
+        "todoist.add_task",
+        "todoist.complete_task",
+        "todoist.create_project",
+        "todoist.create_sub_task",
+        "todoist.create_task",
+        "todoist.delete_task",
+        "todoist.post_task_comment",
+        "todoist.show_project",
+        "todoist.show_projects",
+        "todoist.show_sub_tasks",
+        "todoist.show_task_comments",
+        "todoist.show_tasks",
+        "todoist.update_task",
+        "venmo.add_friend",
+        "venmo.approve_payment_request",
+        "venmo.create_payment_request",
+        "venmo.create_transaction",
+        "venmo.delete_payment_request",
+        "venmo.remind_payment_request",
+        "venmo.remove_friend",
+        "venmo.search_friends",
+        "venmo.search_users",
+        "venmo.show_profile",
+        "venmo.show_received_payment_requests",
+        "venmo.show_sent_payment_requests",
+        "venmo.show_transactions",
+        "venmo.show_venmo_balance",
+        "venmo.update_payment_request"
+      ]
+    }
+  },
+  "empirical": {
+    "all": {
+      "assigned": 300,
+      "union": {
+        "count": 39,
+        "total": 300,
+        "rate": 0.13
+      },
+      "solved": {
+        "gpt-6-luna": 0,
+        "claude-haiku-5-5": 1,
+        "gemini-4-hydrogen": 38
+      },
+      "bestSingle": {
+        "count": 38,
+        "models": [
+          "gemini-4-hydrogen"
+        ]
+      },
+      "meanBestApr": 0.5649699176970038
+    },
+    "byPrimaryDomain": {
+      "amazon": {
+        "assigned": 22,
+        "union": {
+          "count": 1,
+          "total": 22,
+          "rate": 0.045454545454545456
+        },
+        "solved": {
+          "gpt-6-luna": 0,
+          "claude-haiku-5-5": 0,
+          "gemini-4-hydrogen": 1
+        },
+        "bestSingle": {
+          "count": 1,
+          "models": [
+            "gemini-4-hydrogen"
+          ]
+        },
+        "meanBestApr": 0.5616325405960354
+      },
+      "file_system": {
+        "assigned": 20,
+        "union": {
+          "count": 12,
+          "total": 20,
+          "rate": 0.6
+        },
+        "solved": {
+          "gpt-6-luna": 0,
+          "claude-haiku-5-5": 0,
+          "gemini-4-hydrogen": 12
+        },
+        "bestSingle": {
+          "count": 12,
+          "models": [
+            "gemini-4-hydrogen"
+          ]
+        },
+        "meanBestApr": 0.8730102941705326
+      },
+      "gmail": {
+        "assigned": 20,
+        "union": {
+          "count": 6,
+          "total": 20,
+          "rate": 0.3
+        },
+        "solved": {
+          "gpt-6-luna": 0,
+          "claude-haiku-5-5": 0,
+          "gemini-4-hydrogen": 6
+        },
+        "bestSingle": {
+          "count": 6,
+          "models": [
+            "gemini-4-hydrogen"
+          ]
+        },
+        "meanBestApr": 0.7978770943631205
+      },
+      "phone": {
+        "assigned": 21,
+        "union": {
+          "count": 8,
+          "total": 21,
+          "rate": 0.38095238095238093
+        },
+        "solved": {
+          "gpt-6-luna": 0,
+          "claude-haiku-5-5": 1,
+          "gemini-4-hydrogen": 7
+        },
+        "bestSingle": {
+          "count": 7,
+          "models": [
+            "gemini-4-hydrogen"
+          ]
+        },
+        "meanBestApr": 0.8501948424735245
+      },
+      "simple_note": {
+        "assigned": 18,
+        "union": {
+          "count": 2,
+          "total": 18,
+          "rate": 0.1111111111111111
+        },
+        "solved": {
+          "gpt-6-luna": 0,
+          "claude-haiku-5-5": 0,
+          "gemini-4-hydrogen": 2
+        },
+        "bestSingle": {
+          "count": 2,
+          "models": [
+            "gemini-4-hydrogen"
+          ]
+        },
+        "meanBestApr": 0.7639671270530572
+      },
+      "splitwise": {
+        "assigned": 20,
+        "union": {
+          "count": 0,
+          "total": 20,
+          "rate": 0
+        },
+        "solved": {
+          "gpt-6-luna": 0,
+          "claude-haiku-5-5": 0,
+          "gemini-4-hydrogen": 0
+        },
+        "bestSingle": {
+          "count": 0,
+          "models": [
+            "gpt-6-luna",
+            "claude-haiku-5-5",
+            "gemini-4-hydrogen"
+          ]
+        },
+        "meanBestApr": 0.3915862139573517
+      },
+      "spotify": {
+        "assigned": 22,
+        "union": {
+          "count": 5,
+          "total": 22,
+          "rate": 0.22727272727272727
+        },
+        "solved": {
+          "gpt-6-luna": 0,
+          "claude-haiku-5-5": 0,
+          "gemini-4-hydrogen": 5
+        },
+        "bestSingle": {
+          "count": 5,
+          "models": [
+            "gemini-4-hydrogen"
+          ]
+        },
+        "meanBestApr": 0.8135860064338957
+      },
+      "todoist": {
+        "assigned": 17,
+        "union": {
+          "count": 5,
+          "total": 17,
+          "rate": 0.29411764705882354
+        },
+        "solved": {
+          "gpt-6-luna": 0,
+          "claude-haiku-5-5": 0,
+          "gemini-4-hydrogen": 5
+        },
+        "bestSingle": {
+          "count": 5,
+          "models": [
+            "gemini-4-hydrogen"
+          ]
+        },
+        "meanBestApr": 0.8004747983437637
+      },
+      "venmo": {
+        "assigned": 20,
+        "union": {
+          "count": 0,
+          "total": 20,
+          "rate": 0
+        },
+        "solved": {
+          "gpt-6-luna": 0,
+          "claude-haiku-5-5": 0,
+          "gemini-4-hydrogen": 0
+        },
+        "bestSingle": {
+          "count": 0,
+          "models": [
+            "gpt-6-luna",
+            "claude-haiku-5-5",
+            "gemini-4-hydrogen"
+          ]
+        },
+        "meanBestApr": 0.478393650969082
+      }
+    },
+    "byTrack": {
+      "singleAppEvolution": {
+        "assigned": 180,
+        "union": {
+          "count": 39,
+          "total": 180,
+          "rate": 0.21666666666666667
+        },
+        "solved": {
+          "gpt-6-luna": 0,
+          "claude-haiku-5-5": 1,
+          "gemini-4-hydrogen": 38
+        },
+        "bestSingle": {
+          "count": 38,
+          "models": [
+            "gemini-4-hydrogen"
+          ]
+        },
+        "meanBestApr": 0.7015873591922398
+      },
+      "crossAppMerge": {
+        "assigned": 120,
+        "union": {
+          "count": 0,
+          "total": 120,
+          "rate": 0
+        },
+        "solved": {
+          "gpt-6-luna": 0,
+          "claude-haiku-5-5": 0,
+          "gemini-4-hydrogen": 0
+        },
+        "bestSingle": {
+          "count": 0,
+          "models": [
+            "gpt-6-luna",
+            "claude-haiku-5-5",
+            "gemini-4-hydrogen"
+          ]
+        },
+        "meanBestApr": 0.3600437554541499
+      },
+      "multiTool": {
+        "assigned": 97,
+        "union": {
+          "count": 0,
+          "total": 97,
+          "rate": 0
+        },
+        "solved": {
+          "gpt-6-luna": 0,
+          "claude-haiku-5-5": 0,
+          "gemini-4-hydrogen": 0
+        },
+        "bestSingle": {
+          "count": 0,
+          "models": [
+            "gpt-6-luna",
+            "claude-haiku-5-5",
+            "gemini-4-hydrogen"
+          ]
+        },
+        "meanBestApr": 0.3312513057955466
+      },
+      "sharedWorld": {
+        "assigned": 17,
+        "union": {
+          "count": 0,
+          "total": 17,
+          "rate": 0
+        },
+        "solved": {
+          "gpt-6-luna": 0,
+          "claude-haiku-5-5": 0,
+          "gemini-4-hydrogen": 0
+        },
+        "bestSingle": {
+          "count": 0,
+          "models": [
+            "gpt-6-luna",
+            "claude-haiku-5-5",
+            "gemini-4-hydrogen"
+          ]
+        },
+        "meanBestApr": 0.5194454091720294
+      },
+      "companion": {
+        "assigned": 6,
+        "union": {
+          "count": 0,
+          "total": 6,
+          "rate": 0
+        },
+        "solved": {
+          "gpt-6-luna": 0,
+          "claude-haiku-5-5": 0,
+          "gemini-4-hydrogen": 0
+        },
+        "bestSingle": {
+          "count": 0,
+          "models": [
+            "gpt-6-luna",
+            "claude-haiku-5-5",
+            "gemini-4-hydrogen"
+          ]
+        },
+        "meanBestApr": 0.37388367273424744
+      },
+      "dev": {
+        "assigned": 133,
+        "union": {
+          "count": 21,
+          "total": 133,
+          "rate": 0.15789473684210525
+        },
+        "solved": {
+          "gpt-6-luna": 0,
+          "claude-haiku-5-5": 0,
+          "gemini-4-hydrogen": 21
+        },
+        "bestSingle": {
+          "count": 21,
+          "models": [
+            "gemini-4-hydrogen"
+          ]
+        },
+        "meanBestApr": 0.6395000882438415
+      },
+      "publicTest": {
+        "assigned": 167,
+        "union": {
+          "count": 18,
+          "total": 167,
+          "rate": 0.10778443113772455
+        },
+        "solved": {
+          "gpt-6-luna": 0,
+          "claude-haiku-5-5": 1,
+          "gemini-4-hydrogen": 17
+        },
+        "bestSingle": {
+          "count": 17,
+          "models": [
+            "gemini-4-hydrogen"
+          ]
+        },
+        "meanBestApr": 0.505613554327367
+      }
+    },
+    "saturation": [
+      {
+        "models": [
+          "gpt-6-luna"
+        ],
+        "count": 0,
+        "total": 300,
+        "rate": 0
+      },
+      {
+        "models": [
+          "claude-haiku-5-5"
+        ],
+        "count": 1,
+        "total": 300,
+        "rate": 0.0033333333333333335
+      },
+      {
+        "models": [
+          "gemini-4-hydrogen"
+        ],
+        "count": 38,
+        "total": 300,
+        "rate": 0.12666666666666668
+      },
+      {
+        "models": [
+          "gpt-6-luna",
+          "claude-haiku-5-5"
+        ],
+        "count": 1,
+        "total": 300,
+        "rate": 0.0033333333333333335
+      },
+      {
+        "models": [
+          "gpt-6-luna",
+          "gemini-4-hydrogen"
+        ],
+        "count": 38,
+        "total": 300,
+        "rate": 0.12666666666666668
+      },
+      {
+        "models": [
+          "claude-haiku-5-5",
+          "gemini-4-hydrogen"
+        ],
+        "count": 39,
+        "total": 300,
+        "rate": 0.13
+      },
+      {
+        "models": [
+          "gpt-6-luna",
+          "claude-haiku-5-5",
+          "gemini-4-hydrogen"
+        ],
+        "count": 39,
+        "total": 300,
+        "rate": 0.13
+      }
+    ],
+    "uniqueSolves": {
+      "gpt-6-luna": 0,
+      "claude-haiku-5-5": 1,
+      "gemini-4-hydrogen": 38
+    },
+    "solvedByModelCount": {
+      "0": 261,
+      "1": 39,
+      "2": 0,
+      "3": 0
+    },
+    "retention": {
+      "gpt-6-luna": {
+        "open": {
+          "count": 162,
+          "total": 300,
+          "rate": 0.54
+        },
+        "submit": {
+          "count": 16,
+          "total": 300,
+          "rate": 0.05333333333333334
+        },
+        "evolve_1": {
+          "count": 7,
+          "total": 300,
+          "rate": 0.023333333333333334
+        },
+        "revise": {
+          "count": 2,
+          "total": 300,
+          "rate": 0.006666666666666667
+        },
+        "evolve_2": {
+          "count": 1,
+          "total": 300,
+          "rate": 0.0033333333333333335
+        },
+        "followup": {
+          "count": 0,
+          "total": 300,
+          "rate": 0
+        },
+        "reopen": {
+          "count": 0,
+          "total": 300,
+          "rate": 0
+        },
+        "fullWorkflow": {
+          "count": 0,
+          "total": 300,
+          "rate": 0
+        }
+      },
+      "claude-haiku-5-5": {
+        "open": {
+          "count": 170,
+          "total": 300,
+          "rate": 0.5666666666666667
+        },
+        "submit": {
+          "count": 47,
+          "total": 300,
+          "rate": 0.15666666666666668
+        },
+        "evolve_1": {
+          "count": 38,
+          "total": 300,
+          "rate": 0.12666666666666668
+        },
+        "revise": {
+          "count": 2,
+          "total": 300,
+          "rate": 0.006666666666666667
+        },
+        "evolve_2": {
+          "count": 1,
+          "total": 300,
+          "rate": 0.0033333333333333335
+        },
+        "followup": {
+          "count": 1,
+          "total": 300,
+          "rate": 0.0033333333333333335
+        },
+        "reopen": {
+          "count": 1,
+          "total": 300,
+          "rate": 0.0033333333333333335
+        },
+        "fullWorkflow": {
+          "count": 1,
+          "total": 300,
+          "rate": 0.0033333333333333335
+        }
+      },
+      "gemini-4-hydrogen": {
+        "open": {
+          "count": 156,
+          "total": 300,
+          "rate": 0.52
+        },
+        "submit": {
+          "count": 61,
+          "total": 300,
+          "rate": 0.20333333333333334
+        },
+        "evolve_1": {
+          "count": 61,
+          "total": 300,
+          "rate": 0.20333333333333334
+        },
+        "revise": {
+          "count": 46,
+          "total": 300,
+          "rate": 0.15333333333333332
+        },
+        "evolve_2": {
+          "count": 46,
+          "total": 300,
+          "rate": 0.15333333333333332
+        },
+        "followup": {
+          "count": 40,
+          "total": 300,
+          "rate": 0.13333333333333333
+        },
+        "reopen": {
+          "count": 38,
+          "total": 300,
+          "rate": 0.12666666666666668
+        },
+        "fullWorkflow": {
+          "count": 38,
+          "total": 300,
+          "rate": 0.12666666666666668
+        }
+      },
+      "union": {
+        "open": {
+          "count": 272,
+          "total": 300,
+          "rate": 0.9066666666666666
+        },
+        "submit": {
+          "count": 96,
+          "total": 300,
+          "rate": 0.32
+        },
+        "evolve_1": {
+          "count": 86,
+          "total": 300,
+          "rate": 0.2866666666666667
+        },
+        "revise": {
+          "count": 48,
+          "total": 300,
+          "rate": 0.16
+        },
+        "evolve_2": {
+          "count": 47,
+          "total": 300,
+          "rate": 0.15666666666666668
+        },
+        "followup": {
+          "count": 41,
+          "total": 300,
+          "rate": 0.13666666666666666
+        },
+        "reopen": {
+          "count": 39,
+          "total": 300,
+          "rate": 0.13
+        },
+        "fullWorkflow": {
+          "count": 39,
+          "total": 300,
+          "rate": 0.13
+        }
+      }
+    },
+    "nearMiss": {
+      "universallyUnsolved": 261,
+      "opening": {
+        "count": 233,
+        "total": 261,
+        "rate": 0.89272030651341
+      },
+      "bothAppEvolved": {
+        "count": 165,
+        "total": 261,
+        "rate": 0.632183908045977
+      },
+      "validEvolution": {
+        "count": 165,
+        "total": 261,
+        "rate": 0.632183908045977
+      },
+      "meanBestApr": 0.49996542264023436,
+      "aprAtLeast80": {
+        "count": 50,
+        "total": 261,
+        "rate": 0.19157088122605365
+      },
+      "aprAtLeast90": {
+        "count": 22,
+        "total": 261,
+        "rate": 0.0842911877394636
+      },
+      "missingAtMostOne": {
+        "count": 12,
+        "total": 261,
+        "rate": 0.04597701149425287
+      },
+      "missingAtMostTwo": {
+        "count": 20,
+        "total": 261,
+        "rate": 0.07662835249042145
+      }
+    },
+    "apiCoverage": {
+      "gpt-6-luna": {
+        "exercised": {
+          "distinct": 87,
+          "declared": {
+            "count": 77,
+            "total": 204,
+            "rate": 0.37745098039215685
+          },
+          "byDomain": {
+            "amazon": 7,
+            "file_system": 9,
+            "gmail": 15,
+            "phone": 9,
+            "simple_note": 5,
+            "splitwise": 9,
+            "spotify": 17,
+            "todoist": 9,
+            "venmo": 7
+          },
+          "apis": [
+            "amazon.add_product_to_cart",
+            "amazon.delete_product_from_cart",
+            "amazon.search_products",
+            "amazon.show_cart",
+            "amazon.show_orders",
+            "amazon.show_product",
+            "amazon.show_wish_list",
+            "file_system.create_directory",
+            "file_system.create_file",
+            "file_system.directory_exists",
+            "file_system.file_exists",
+            "file_system.index",
+            "file_system.move_file",
+            "file_system.show_directory",
+            "file_system.show_file",
+            "file_system.update_file",
+            "gmail.create_draft",
+            "gmail.forward_email_from_thread",
+            "gmail.forward_email_thread",
+            "gmail.mark_thread_archived",
+            "gmail.mark_thread_not_spam",
+            "gmail.mark_thread_spam",
+            "gmail.search_users",
+            "gmail.show_archived_threads",
+            "gmail.show_draft",
+            "gmail.show_drafts",
+            "gmail.show_inbox_threads",
+            "gmail.show_outbox_threads",
+            "gmail.show_spam_threads",
+            "gmail.show_thread",
+            "gmail.update_draft",
+            "phone.add_contact",
+            "phone.search_contacts",
+            "phone.search_text_messages",
+            "phone.search_voice_messages",
+            "phone.send_text_message",
+            "phone.send_voice_message",
+            "phone.show_account",
+            "phone.show_text_message",
+            "phone.update_contact",
+            "simple_note.add_content_to_note",
+            "simple_note.create_note",
+            "simple_note.search_notes",
+            "simple_note.show_note",
+            "simple_note.update_note",
+            "splitwise.create_group",
+            "splitwise.search_users",
+            "splitwise.show_account",
+            "splitwise.show_group",
+            "splitwise.show_group_balance",
+            "splitwise.show_group_expenses",
+            "splitwise.show_group_payments",
+            "splitwise.show_groups",
+            "splitwise.show_no_group_expenses",
+            "spotify.add_song_to_playlist",
+            "spotify.create_playlist",
+            "spotify.remove_song_from_playlist",
+            "spotify.review_album",
+            "spotify.search_albums",
+            "spotify.search_artists",
+            "spotify.search_playlists",
+            "spotify.search_songs",
+            "spotify.show_album",
+            "spotify.show_album_library",
+            "spotify.show_album_privates",
+            "spotify.show_album_review",
+            "spotify.show_album_reviews",
+            "spotify.show_liked_songs",
+            "spotify.show_playlist",
+            "spotify.show_playlist_library",
+            "spotify.show_song_library",
+            "todoist.create_project",
+            "todoist.create_section",
+            "todoist.create_task",
+            "todoist.show_project",
+            "todoist.show_projects",
+            "todoist.show_sections",
+            "todoist.show_task",
+            "todoist.show_tasks",
+            "todoist.update_task",
+            "venmo.create_transaction",
+            "venmo.search_users",
+            "venmo.show_received_payment_requests",
+            "venmo.show_sent_payment_requests",
+            "venmo.show_transaction",
+            "venmo.show_transactions",
+            "venmo.show_venmo_balance"
+          ]
+        },
+        "passingEpisodes": {
+          "distinct": 53,
+          "declared": {
+            "count": 50,
+            "total": 204,
+            "rate": 0.24509803921568626
+          },
+          "byDomain": {
+            "amazon": 5,
+            "file_system": 8,
+            "gmail": 11,
+            "phone": 9,
+            "simple_note": 4,
+            "splitwise": 0,
+            "spotify": 7,
+            "todoist": 9,
+            "venmo": 0
+          },
+          "apis": [
+            "amazon.add_product_to_cart",
+            "amazon.search_products",
+            "amazon.show_cart",
+            "amazon.show_orders",
+            "amazon.show_product",
+            "file_system.create_directory",
+            "file_system.create_file",
+            "file_system.directory_exists",
+            "file_system.file_exists",
+            "file_system.move_file",
+            "file_system.show_directory",
+            "file_system.show_file",
+            "file_system.update_file",
+            "gmail.create_draft",
+            "gmail.mark_thread_archived",
+            "gmail.mark_thread_not_spam",
+            "gmail.mark_thread_spam",
+            "gmail.search_users",
+            "gmail.show_archived_threads",
+            "gmail.show_draft",
+            "gmail.show_drafts",
+            "gmail.show_inbox_threads",
+            "gmail.show_spam_threads",
+            "gmail.update_draft",
+            "phone.add_contact",
+            "phone.search_contacts",
+            "phone.search_text_messages",
+            "phone.search_voice_messages",
+            "phone.send_text_message",
+            "phone.send_voice_message",
+            "phone.show_account",
+            "phone.show_text_message",
+            "phone.update_contact",
+            "simple_note.create_note",
+            "simple_note.search_notes",
+            "simple_note.show_note",
+            "simple_note.update_note",
+            "spotify.add_song_to_playlist",
+            "spotify.create_playlist",
+            "spotify.remove_song_from_playlist",
+            "spotify.search_playlists",
+            "spotify.search_songs",
+            "spotify.show_playlist",
+            "spotify.show_playlist_library",
+            "todoist.create_project",
+            "todoist.create_section",
+            "todoist.create_task",
+            "todoist.show_project",
+            "todoist.show_projects",
+            "todoist.show_sections",
+            "todoist.show_task",
+            "todoist.show_tasks",
+            "todoist.update_task"
+          ]
+        },
+        "passingApiAssertions": {
+          "distinct": 31,
+          "declared": {
+            "count": 31,
+            "total": 204,
+            "rate": 0.15196078431372548
+          },
+          "byDomain": {
+            "amazon": 3,
+            "file_system": 3,
+            "gmail": 6,
+            "phone": 5,
+            "simple_note": 2,
+            "splitwise": 2,
+            "spotify": 5,
+            "todoist": 4,
+            "venmo": 1
+          },
+          "apis": [
+            "amazon.add_product_to_cart",
+            "amazon.delete_product_from_cart",
+            "amazon.search_products",
+            "file_system.create_directory",
+            "file_system.move_file",
+            "file_system.update_file",
+            "gmail.create_draft",
+            "gmail.forward_email_thread",
+            "gmail.mark_thread_archived",
+            "gmail.mark_thread_not_spam",
+            "gmail.mark_thread_spam",
+            "gmail.show_inbox_threads",
+            "phone.add_contact",
+            "phone.search_contacts",
+            "phone.send_text_message",
+            "phone.send_voice_message",
+            "phone.update_contact",
+            "simple_note.create_note",
+            "simple_note.update_note",
+            "splitwise.create_group",
+            "splitwise.show_group_balance",
+            "spotify.add_song_to_playlist",
+            "spotify.create_playlist",
+            "spotify.remove_song_from_playlist",
+            "spotify.review_album",
+            "spotify.search_artists",
+            "todoist.create_project",
+            "todoist.create_section",
+            "todoist.create_task",
+            "todoist.update_task",
+            "venmo.create_transaction"
+          ]
+        },
+        "passingWorkflows": {
+          "distinct": 0,
+          "declared": {
+            "count": 0,
+            "total": 204,
+            "rate": 0
+          },
+          "byDomain": {
+            "amazon": 0,
+            "file_system": 0,
+            "gmail": 0,
+            "phone": 0,
+            "simple_note": 0,
+            "splitwise": 0,
+            "spotify": 0,
+            "todoist": 0,
+            "venmo": 0
+          },
+          "apis": []
+        }
+      },
+      "claude-haiku-5-5": {
+        "exercised": {
+          "distinct": 131,
+          "declared": {
+            "count": 110,
+            "total": 204,
+            "rate": 0.5392156862745098
+          },
+          "byDomain": {
+            "amazon": 11,
+            "file_system": 11,
+            "gmail": 16,
+            "phone": 17,
+            "simple_note": 7,
+            "splitwise": 16,
+            "spotify": 27,
+            "todoist": 13,
+            "venmo": 13
+          },
+          "apis": [
+            "amazon.add_gift_wrapping_to_product",
+            "amazon.add_product_to_cart",
+            "amazon.delete_product_from_cart",
+            "amazon.search_products",
+            "amazon.show_account",
+            "amazon.show_addresses",
+            "amazon.show_cart",
+            "amazon.show_orders",
+            "amazon.show_payment_cards",
+            "amazon.show_product",
+            "amazon.show_wish_list",
+            "file_system.copy_file",
+            "file_system.create_directory",
+            "file_system.create_file",
+            "file_system.delete_directory",
+            "file_system.directory_exists",
+            "file_system.file_exists",
+            "file_system.move_file",
+            "file_system.show_account",
+            "file_system.show_directory",
+            "file_system.show_file",
+            "file_system.update_file",
+            "gmail.create_draft",
+            "gmail.label_thread",
+            "gmail.mark_thread_archived",
+            "gmail.mark_thread_starred",
+            "gmail.reply_to_email",
+            "gmail.search_users",
+            "gmail.send_email",
+            "gmail.show_account",
+            "gmail.show_archived_threads",
+            "gmail.show_category_sizes",
+            "gmail.show_draft",
+            "gmail.show_drafts",
+            "gmail.show_email",
+            "gmail.show_inbox_threads",
+            "gmail.show_outbox_threads",
+            "gmail.show_thread",
+            "phone.add_contact",
+            "phone.create_alarm",
+            "phone.get_current_date_and_time",
+            "phone.search_contacts",
+            "phone.search_text_messages",
+            "phone.search_voice_messages",
+            "phone.send_text_message",
+            "phone.send_voice_message",
+            "phone.show_account",
+            "phone.show_alarm",
+            "phone.show_alarms",
+            "phone.show_contact_relationships",
+            "phone.show_text_message",
+            "phone.show_text_message_window",
+            "phone.show_voice_message",
+            "phone.update_alarm",
+            "phone.update_contact",
+            "simple_note.add_content_to_note",
+            "simple_note.create_note",
+            "simple_note.index",
+            "simple_note.search_notes",
+            "simple_note.show_account",
+            "simple_note.show_note",
+            "simple_note.update_note",
+            "splitwise.create_group",
+            "splitwise.record_expense",
+            "splitwise.search_users",
+            "splitwise.show_account",
+            "splitwise.show_activity",
+            "splitwise.show_expense",
+            "splitwise.show_group",
+            "splitwise.show_group_balance",
+            "splitwise.show_group_expenses",
+            "splitwise.show_group_payments",
+            "splitwise.show_groups",
+            "splitwise.show_groups_balance",
+            "splitwise.show_no_group_expenses",
+            "splitwise.show_people_balance",
+            "splitwise.show_person_balance",
+            "splitwise.update_expense",
+            "spotify.add_song_to_playlist",
+            "spotify.add_to_queue",
+            "spotify.create_playlist",
+            "spotify.like_song",
+            "spotify.play_music",
+            "spotify.search_albums",
+            "spotify.search_artists",
+            "spotify.search_playlists",
+            "spotify.search_songs",
+            "spotify.show_account",
+            "spotify.show_album",
+            "spotify.show_artist",
+            "spotify.show_current_song",
+            "spotify.show_following_artists",
+            "spotify.show_genres",
+            "spotify.show_liked_albums",
+            "spotify.show_liked_playlists",
+            "spotify.show_liked_songs",
+            "spotify.show_playlist",
+            "spotify.show_playlist_library",
+            "spotify.show_playlist_privates",
+            "spotify.show_profile",
+            "spotify.show_recommendations",
+            "spotify.show_song",
+            "spotify.show_song_library",
+            "spotify.show_song_privates",
+            "spotify.show_song_queue",
+            "todoist.add_label_to_task",
+            "todoist.create_label",
+            "todoist.create_project",
+            "todoist.create_task",
+            "todoist.search_labels",
+            "todoist.show_account",
+            "todoist.show_project",
+            "todoist.show_projects",
+            "todoist.show_sections",
+            "todoist.show_task",
+            "todoist.show_task_comments",
+            "todoist.show_tasks",
+            "todoist.update_task",
+            "venmo.create_payment_request",
+            "venmo.create_transaction",
+            "venmo.search_friends",
+            "venmo.search_users",
+            "venmo.show_account",
+            "venmo.show_bank_transfer_history",
+            "venmo.show_payment_cards",
+            "venmo.show_received_payment_requests",
+            "venmo.show_sent_payment_requests",
+            "venmo.show_transaction",
+            "venmo.show_transactions",
+            "venmo.show_venmo_balance",
+            "venmo.update_payment_request"
+          ]
+        },
+        "passingEpisodes": {
+          "distinct": 110,
+          "declared": {
+            "count": 98,
+            "total": 204,
+            "rate": 0.4803921568627451
+          },
+          "byDomain": {
+            "amazon": 9,
+            "file_system": 11,
+            "gmail": 16,
+            "phone": 16,
+            "simple_note": 6,
+            "splitwise": 15,
+            "spotify": 17,
+            "todoist": 7,
+            "venmo": 13
+          },
+          "apis": [
+            "amazon.add_product_to_cart",
+            "amazon.delete_product_from_cart",
+            "amazon.search_products",
+            "amazon.show_account",
+            "amazon.show_addresses",
+            "amazon.show_cart",
+            "amazon.show_orders",
+            "amazon.show_payment_cards",
+            "amazon.show_product",
+            "file_system.copy_file",
+            "file_system.create_directory",
+            "file_system.create_file",
+            "file_system.delete_directory",
+            "file_system.directory_exists",
+            "file_system.file_exists",
+            "file_system.move_file",
+            "file_system.show_account",
+            "file_system.show_directory",
+            "file_system.show_file",
+            "file_system.update_file",
+            "gmail.create_draft",
+            "gmail.label_thread",
+            "gmail.mark_thread_archived",
+            "gmail.mark_thread_starred",
+            "gmail.reply_to_email",
+            "gmail.search_users",
+            "gmail.send_email",
+            "gmail.show_account",
+            "gmail.show_archived_threads",
+            "gmail.show_category_sizes",
+            "gmail.show_draft",
+            "gmail.show_drafts",
+            "gmail.show_email",
+            "gmail.show_inbox_threads",
+            "gmail.show_outbox_threads",
+            "gmail.show_thread",
+            "phone.add_contact",
+            "phone.create_alarm",
+            "phone.get_current_date_and_time",
+            "phone.search_contacts",
+            "phone.search_voice_messages",
+            "phone.send_text_message",
+            "phone.send_voice_message",
+            "phone.show_account",
+            "phone.show_alarm",
+            "phone.show_alarms",
+            "phone.show_contact_relationships",
+            "phone.show_text_message",
+            "phone.show_text_message_window",
+            "phone.show_voice_message",
+            "phone.update_alarm",
+            "phone.update_contact",
+            "simple_note.add_content_to_note",
+            "simple_note.create_note",
+            "simple_note.index",
+            "simple_note.search_notes",
+            "simple_note.show_note",
+            "simple_note.update_note",
+            "splitwise.create_group",
+            "splitwise.record_expense",
+            "splitwise.search_users",
+            "splitwise.show_account",
+            "splitwise.show_activity",
+            "splitwise.show_expense",
+            "splitwise.show_group",
+            "splitwise.show_group_balance",
+            "splitwise.show_group_expenses",
+            "splitwise.show_group_payments",
+            "splitwise.show_groups",
+            "splitwise.show_groups_balance",
+            "splitwise.show_no_group_expenses",
+            "splitwise.show_people_balance",
+            "splitwise.update_expense",
+            "spotify.add_song_to_playlist",
+            "spotify.add_to_queue",
+            "spotify.create_playlist",
+            "spotify.play_music",
+            "spotify.search_albums",
+            "spotify.search_artists",
+            "spotify.search_playlists",
+            "spotify.search_songs",
+            "spotify.show_account",
+            "spotify.show_album",
+            "spotify.show_artist",
+            "spotify.show_current_song",
+            "spotify.show_playlist",
+            "spotify.show_playlist_library",
+            "spotify.show_playlist_privates",
+            "spotify.show_song",
+            "spotify.show_song_queue",
+            "todoist.create_project",
+            "todoist.create_task",
+            "todoist.show_project",
+            "todoist.show_projects",
+            "todoist.show_task",
+            "todoist.show_tasks",
+            "todoist.update_task",
+            "venmo.create_payment_request",
+            "venmo.create_transaction",
+            "venmo.search_friends",
+            "venmo.search_users",
+            "venmo.show_account",
+            "venmo.show_bank_transfer_history",
+            "venmo.show_payment_cards",
+            "venmo.show_received_payment_requests",
+            "venmo.show_sent_payment_requests",
+            "venmo.show_transaction",
+            "venmo.show_transactions",
+            "venmo.show_venmo_balance",
+            "venmo.update_payment_request"
+          ]
+        },
+        "passingApiAssertions": {
+          "distinct": 48,
+          "declared": {
+            "count": 48,
+            "total": 204,
+            "rate": 0.23529411764705882
+          },
+          "byDomain": {
+            "amazon": 5,
+            "file_system": 6,
+            "gmail": 7,
+            "phone": 5,
+            "simple_note": 3,
+            "splitwise": 4,
+            "spotify": 9,
+            "todoist": 5,
+            "venmo": 4
+          },
+          "apis": [
+            "amazon.add_gift_wrapping_to_product",
+            "amazon.add_product_to_cart",
+            "amazon.delete_product_from_cart",
+            "amazon.search_products",
+            "amazon.show_product",
+            "file_system.copy_file",
+            "file_system.create_directory",
+            "file_system.create_file",
+            "file_system.delete_directory",
+            "file_system.move_file",
+            "file_system.update_file",
+            "gmail.create_draft",
+            "gmail.label_thread",
+            "gmail.mark_thread_archived",
+            "gmail.mark_thread_starred",
+            "gmail.reply_to_email",
+            "gmail.send_email",
+            "gmail.show_inbox_threads",
+            "phone.add_contact",
+            "phone.create_alarm",
+            "phone.send_text_message",
+            "phone.send_voice_message",
+            "phone.update_alarm",
+            "simple_note.add_content_to_note",
+            "simple_note.create_note",
+            "simple_note.update_note",
+            "splitwise.create_group",
+            "splitwise.record_expense",
+            "splitwise.show_group_balance",
+            "splitwise.update_expense",
+            "spotify.add_song_to_playlist",
+            "spotify.add_to_queue",
+            "spotify.create_playlist",
+            "spotify.like_song",
+            "spotify.play_music",
+            "spotify.search_artists",
+            "spotify.search_songs",
+            "spotify.show_artist",
+            "spotify.show_song_queue",
+            "todoist.add_label_to_task",
+            "todoist.create_project",
+            "todoist.create_task",
+            "todoist.show_projects",
+            "todoist.update_task",
+            "venmo.create_payment_request",
+            "venmo.create_transaction",
+            "venmo.show_sent_payment_requests",
+            "venmo.update_payment_request"
+          ]
+        },
+        "passingWorkflows": {
+          "distinct": 5,
+          "declared": {
+            "count": 4,
+            "total": 204,
+            "rate": 0.0196078431372549
+          },
+          "byDomain": {
+            "amazon": 0,
+            "file_system": 0,
+            "gmail": 0,
+            "phone": 5,
+            "simple_note": 0,
+            "splitwise": 0,
+            "spotify": 0,
+            "todoist": 0,
+            "venmo": 0
+          },
+          "apis": [
+            "phone.get_current_date_and_time",
+            "phone.search_voice_messages",
+            "phone.send_voice_message",
+            "phone.show_account",
+            "phone.show_voice_message"
+          ]
+        }
+      },
+      "gemini-4-hydrogen": {
+        "exercised": {
+          "distinct": 152,
+          "declared": {
+            "count": 123,
+            "total": 204,
+            "rate": 0.6029411764705882
+          },
+          "byDomain": {
+            "amazon": 18,
+            "file_system": 12,
+            "gmail": 24,
+            "phone": 18,
+            "simple_note": 6,
+            "splitwise": 11,
+            "spotify": 43,
+            "todoist": 16,
+            "venmo": 4
+          },
+          "apis": [
+            "amazon.add_gift_wrapping_to_product",
+            "amazon.add_product_to_cart",
+            "amazon.search_products",
+            "amazon.search_sellers",
+            "amazon.show_cart",
+            "amazon.show_orders",
+            "amazon.show_product",
+            "amazon.show_product_question_answers",
+            "amazon.show_product_questions",
+            "amazon.show_product_reviews",
+            "amazon.show_returns",
+            "amazon.show_seller",
+            "amazon.show_wish_list",
+            "amazon.update_product_question_answer",
+            "amazon.update_product_review",
+            "amazon.write_product_question",
+            "amazon.write_product_question_answer",
+            "amazon.write_product_review",
+            "file_system.compress_directory",
+            "file_system.copy_directory",
+            "file_system.copy_file",
+            "file_system.create_directory",
+            "file_system.create_file",
+            "file_system.delete_directory",
+            "file_system.directory_exists",
+            "file_system.file_exists",
+            "file_system.move_file",
+            "file_system.show_directory",
+            "file_system.show_file",
+            "file_system.update_file",
+            "gmail.create_draft",
+            "gmail.forward_email_thread",
+            "gmail.label_thread",
+            "gmail.mark_thread_archived",
+            "gmail.mark_thread_read",
+            "gmail.mark_thread_spam",
+            "gmail.mark_thread_starred",
+            "gmail.mark_thread_unstarred",
+            "gmail.reply_to_email",
+            "gmail.search_users",
+            "gmail.send_email",
+            "gmail.send_email_from_draft",
+            "gmail.show_account",
+            "gmail.show_archived_threads",
+            "gmail.show_category_sizes",
+            "gmail.show_draft",
+            "gmail.show_drafts",
+            "gmail.show_email",
+            "gmail.show_inbox_threads",
+            "gmail.show_outbox_threads",
+            "gmail.show_profile",
+            "gmail.show_spam_threads",
+            "gmail.show_thread",
+            "gmail.update_draft",
+            "phone.add_contact",
+            "phone.create_alarm",
+            "phone.get_current_date_and_time",
+            "phone.search_contacts",
+            "phone.search_text_messages",
+            "phone.search_voice_messages",
+            "phone.send_text_message",
+            "phone.send_voice_message",
+            "phone.show_account",
+            "phone.show_alarm",
+            "phone.show_alarms",
+            "phone.show_contact_relationships",
+            "phone.show_text_message",
+            "phone.show_text_message_window",
+            "phone.show_voice_message",
+            "phone.show_voice_message_window",
+            "phone.update_alarm",
+            "phone.update_contact",
+            "simple_note.add_content_to_note",
+            "simple_note.create_note",
+            "simple_note.search_notes",
+            "simple_note.show_account",
+            "simple_note.show_note",
+            "simple_note.update_note",
+            "splitwise.record_expense",
+            "splitwise.search_users",
+            "splitwise.show_account",
+            "splitwise.show_activity",
+            "splitwise.show_expense",
+            "splitwise.show_group_expenses",
+            "splitwise.show_groups",
+            "splitwise.show_groups_balance",
+            "splitwise.show_no_group_expenses",
+            "splitwise.show_no_group_payments",
+            "splitwise.show_people_balance",
+            "spotify.add_album_to_library",
+            "spotify.add_song_to_playlist",
+            "spotify.add_to_queue",
+            "spotify.clear_song_queue",
+            "spotify.create_playlist",
+            "spotify.follow_artist",
+            "spotify.like_playlist",
+            "spotify.like_song",
+            "spotify.move_song_in_queue",
+            "spotify.play_music",
+            "spotify.remove_song_from_playlist",
+            "spotify.review_album",
+            "spotify.review_playlist",
+            "spotify.search_albums",
+            "spotify.search_artists",
+            "spotify.search_playlists",
+            "spotify.search_songs",
+            "spotify.set_volume",
+            "spotify.show_account",
+            "spotify.show_album",
+            "spotify.show_album_library",
+            "spotify.show_album_privates",
+            "spotify.show_album_review",
+            "spotify.show_album_reviews",
+            "spotify.show_artist",
+            "spotify.show_current_song",
+            "spotify.show_downloaded_songs",
+            "spotify.show_following_artists",
+            "spotify.show_genres",
+            "spotify.show_liked_albums",
+            "spotify.show_liked_playlists",
+            "spotify.show_liked_songs",
+            "spotify.show_playlist",
+            "spotify.show_playlist_library",
+            "spotify.show_playlist_privates",
+            "spotify.show_playlist_reviews",
+            "spotify.show_recommendations",
+            "spotify.show_song",
+            "spotify.show_song_library",
+            "spotify.show_song_privates",
+            "spotify.show_song_queue",
+            "spotify.show_volume",
+            "spotify.update_playlist_review",
+            "todoist.add_label_to_task",
+            "todoist.create_label",
+            "todoist.create_project",
+            "todoist.create_section",
+            "todoist.create_task",
+            "todoist.post_task_comment",
+            "todoist.search_labels",
+            "todoist.search_users",
+            "todoist.show_label",
+            "todoist.show_project",
+            "todoist.show_projects",
+            "todoist.show_sections",
+            "todoist.show_task",
+            "todoist.show_task_comments",
+            "todoist.show_tasks",
+            "todoist.update_task",
+            "venmo.search_friends",
+            "venmo.show_received_payment_requests",
+            "venmo.show_sent_payment_requests",
+            "venmo.show_transactions"
+          ]
+        },
+        "passingEpisodes": {
+          "distinct": 128,
+          "declared": {
+            "count": 106,
+            "total": 204,
+            "rate": 0.5196078431372549
+          },
+          "byDomain": {
+            "amazon": 16,
+            "file_system": 12,
+            "gmail": 23,
+            "phone": 18,
+            "simple_note": 6,
+            "splitwise": 0,
+            "spotify": 37,
+            "todoist": 16,
+            "venmo": 0
+          },
+          "apis": [
+            "amazon.add_gift_wrapping_to_product",
+            "amazon.add_product_to_cart",
+            "amazon.search_products",
+            "amazon.search_sellers",
+            "amazon.show_cart",
+            "amazon.show_orders",
+            "amazon.show_product",
+            "amazon.show_product_question_answers",
+            "amazon.show_product_questions",
+            "amazon.show_product_reviews",
+            "amazon.show_seller",
+            "amazon.show_wish_list",
+            "amazon.update_product_question_answer",
+            "amazon.update_product_review",
+            "amazon.write_product_question",
+            "amazon.write_product_question_answer",
+            "file_system.compress_directory",
+            "file_system.copy_directory",
+            "file_system.copy_file",
+            "file_system.create_directory",
+            "file_system.create_file",
+            "file_system.delete_directory",
+            "file_system.directory_exists",
+            "file_system.file_exists",
+            "file_system.move_file",
+            "file_system.show_directory",
+            "file_system.show_file",
+            "file_system.update_file",
+            "gmail.create_draft",
+            "gmail.label_thread",
+            "gmail.mark_thread_archived",
+            "gmail.mark_thread_read",
+            "gmail.mark_thread_spam",
+            "gmail.mark_thread_starred",
+            "gmail.mark_thread_unstarred",
+            "gmail.reply_to_email",
+            "gmail.search_users",
+            "gmail.send_email",
+            "gmail.send_email_from_draft",
+            "gmail.show_account",
+            "gmail.show_archived_threads",
+            "gmail.show_category_sizes",
+            "gmail.show_draft",
+            "gmail.show_drafts",
+            "gmail.show_email",
+            "gmail.show_inbox_threads",
+            "gmail.show_outbox_threads",
+            "gmail.show_profile",
+            "gmail.show_spam_threads",
+            "gmail.show_thread",
+            "gmail.update_draft",
+            "phone.add_contact",
+            "phone.create_alarm",
+            "phone.get_current_date_and_time",
+            "phone.search_contacts",
+            "phone.search_text_messages",
+            "phone.search_voice_messages",
+            "phone.send_text_message",
+            "phone.send_voice_message",
+            "phone.show_account",
+            "phone.show_alarm",
+            "phone.show_alarms",
+            "phone.show_contact_relationships",
+            "phone.show_text_message",
+            "phone.show_text_message_window",
+            "phone.show_voice_message",
+            "phone.show_voice_message_window",
+            "phone.update_alarm",
+            "phone.update_contact",
+            "simple_note.add_content_to_note",
+            "simple_note.create_note",
+            "simple_note.search_notes",
+            "simple_note.show_account",
+            "simple_note.show_note",
+            "simple_note.update_note",
+            "spotify.add_album_to_library",
+            "spotify.add_song_to_playlist",
+            "spotify.add_to_queue",
+            "spotify.clear_song_queue",
+            "spotify.create_playlist",
+            "spotify.follow_artist",
+            "spotify.like_playlist",
+            "spotify.like_song",
+            "spotify.play_music",
+            "spotify.remove_song_from_playlist",
+            "spotify.review_playlist",
+            "spotify.search_albums",
+            "spotify.search_artists",
+            "spotify.search_playlists",
+            "spotify.search_songs",
+            "spotify.set_volume",
+            "spotify.show_account",
+            "spotify.show_album",
+            "spotify.show_album_library",
+            "spotify.show_album_privates",
+            "spotify.show_artist",
+            "spotify.show_current_song",
+            "spotify.show_downloaded_songs",
+            "spotify.show_following_artists",
+            "spotify.show_genres",
+            "spotify.show_liked_playlists",
+            "spotify.show_liked_songs",
+            "spotify.show_playlist",
+            "spotify.show_playlist_library",
+            "spotify.show_playlist_privates",
+            "spotify.show_playlist_reviews",
+            "spotify.show_recommendations",
+            "spotify.show_song",
+            "spotify.show_song_library",
+            "spotify.show_song_privates",
+            "spotify.show_song_queue",
+            "spotify.show_volume",
+            "todoist.add_label_to_task",
+            "todoist.create_label",
+            "todoist.create_project",
+            "todoist.create_section",
+            "todoist.create_task",
+            "todoist.post_task_comment",
+            "todoist.search_labels",
+            "todoist.search_users",
+            "todoist.show_label",
+            "todoist.show_project",
+            "todoist.show_projects",
+            "todoist.show_sections",
+            "todoist.show_task",
+            "todoist.show_task_comments",
+            "todoist.show_tasks",
+            "todoist.update_task"
+          ]
+        },
+        "passingApiAssertions": {
+          "distinct": 74,
+          "declared": {
+            "count": 74,
+            "total": 204,
+            "rate": 0.3627450980392157
+          },
+          "byDomain": {
+            "amazon": 12,
+            "file_system": 8,
+            "gmail": 15,
+            "phone": 10,
+            "simple_note": 3,
+            "splitwise": 1,
+            "spotify": 17,
+            "todoist": 8,
+            "venmo": 0
+          },
+          "apis": [
+            "amazon.add_gift_wrapping_to_product",
+            "amazon.add_product_to_cart",
+            "amazon.search_products",
+            "amazon.search_sellers",
+            "amazon.show_product",
+            "amazon.show_product_question_answers",
+            "amazon.show_product_questions",
+            "amazon.update_product_question_answer",
+            "amazon.update_product_review",
+            "amazon.write_product_question",
+            "amazon.write_product_question_answer",
+            "amazon.write_product_review",
+            "file_system.compress_directory",
+            "file_system.copy_directory",
+            "file_system.copy_file",
+            "file_system.create_directory",
+            "file_system.create_file",
+            "file_system.delete_directory",
+            "file_system.move_file",
+            "file_system.update_file",
+            "gmail.create_draft",
+            "gmail.forward_email_thread",
+            "gmail.label_thread",
+            "gmail.mark_thread_archived",
+            "gmail.mark_thread_spam",
+            "gmail.mark_thread_starred",
+            "gmail.mark_thread_unstarred",
+            "gmail.reply_to_email",
+            "gmail.search_users",
+            "gmail.send_email",
+            "gmail.show_inbox_threads",
+            "gmail.show_outbox_threads",
+            "gmail.show_spam_threads",
+            "gmail.show_thread",
+            "gmail.update_draft",
+            "phone.add_contact",
+            "phone.create_alarm",
+            "phone.get_current_date_and_time",
+            "phone.search_contacts",
+            "phone.search_voice_messages",
+            "phone.send_text_message",
+            "phone.send_voice_message",
+            "phone.show_text_message_window",
+            "phone.update_alarm",
+            "phone.update_contact",
+            "simple_note.add_content_to_note",
+            "simple_note.create_note",
+            "simple_note.update_note",
+            "splitwise.record_expense",
+            "spotify.add_album_to_library",
+            "spotify.add_song_to_playlist",
+            "spotify.add_to_queue",
+            "spotify.create_playlist",
+            "spotify.like_song",
+            "spotify.move_song_in_queue",
+            "spotify.play_music",
+            "spotify.remove_song_from_playlist",
+            "spotify.review_album",
+            "spotify.review_playlist",
+            "spotify.search_albums",
+            "spotify.search_artists",
+            "spotify.search_songs",
+            "spotify.set_volume",
+            "spotify.show_album",
+            "spotify.show_playlist",
+            "spotify.show_song_queue",
+            "todoist.add_label_to_task",
+            "todoist.create_label",
+            "todoist.create_project",
+            "todoist.create_section",
+            "todoist.create_task",
+            "todoist.post_task_comment",
+            "todoist.show_tasks",
+            "todoist.update_task"
+          ]
+        },
+        "passingWorkflows": {
+          "distinct": 88,
+          "declared": {
+            "count": 77,
+            "total": 204,
+            "rate": 0.37745098039215685
+          },
+          "byDomain": {
+            "amazon": 4,
+            "file_system": 12,
+            "gmail": 15,
+            "phone": 14,
+            "simple_note": 6,
+            "splitwise": 0,
+            "spotify": 22,
+            "todoist": 15,
+            "venmo": 0
+          },
+          "apis": [
+            "amazon.search_products",
+            "amazon.show_product_question_answers",
+            "amazon.show_product_questions",
+            "amazon.write_product_question",
+            "file_system.compress_directory",
+            "file_system.copy_directory",
+            "file_system.copy_file",
+            "file_system.create_directory",
+            "file_system.create_file",
+            "file_system.delete_directory",
+            "file_system.directory_exists",
+            "file_system.file_exists",
+            "file_system.move_file",
+            "file_system.show_directory",
+            "file_system.show_file",
+            "file_system.update_file",
+            "gmail.label_thread",
+            "gmail.mark_thread_archived",
+            "gmail.mark_thread_read",
+            "gmail.mark_thread_starred",
+            "gmail.mark_thread_unstarred",
+            "gmail.reply_to_email",
+            "gmail.send_email",
+            "gmail.show_account",
+            "gmail.show_archived_threads",
+            "gmail.show_category_sizes",
+            "gmail.show_drafts",
+            "gmail.show_inbox_threads",
+            "gmail.show_outbox_threads",
+            "gmail.show_spam_threads",
+            "gmail.show_thread",
+            "phone.add_contact",
+            "phone.create_alarm",
+            "phone.get_current_date_and_time",
+            "phone.search_contacts",
+            "phone.search_text_messages",
+            "phone.search_voice_messages",
+            "phone.send_text_message",
+            "phone.show_account",
+            "phone.show_alarm",
+            "phone.show_alarms",
+            "phone.show_contact_relationships",
+            "phone.show_text_message",
+            "phone.update_alarm",
+            "phone.update_contact",
+            "simple_note.add_content_to_note",
+            "simple_note.create_note",
+            "simple_note.search_notes",
+            "simple_note.show_account",
+            "simple_note.show_note",
+            "simple_note.update_note",
+            "spotify.add_album_to_library",
+            "spotify.add_song_to_playlist",
+            "spotify.create_playlist",
+            "spotify.follow_artist",
+            "spotify.play_music",
+            "spotify.remove_song_from_playlist",
+            "spotify.search_albums",
+            "spotify.search_artists",
+            "spotify.search_playlists",
+            "spotify.search_songs",
+            "spotify.show_account",
+            "spotify.show_album",
+            "spotify.show_album_library",
+            "spotify.show_artist",
+            "spotify.show_current_song",
+            "spotify.show_following_artists",
+            "spotify.show_genres",
+            "spotify.show_playlist",
+            "spotify.show_playlist_library",
+            "spotify.show_recommendations",
+            "spotify.show_song",
+            "spotify.show_song_queue",
+            "todoist.add_label_to_task",
+            "todoist.create_label",
+            "todoist.create_project",
+            "todoist.create_section",
+            "todoist.create_task",
+            "todoist.post_task_comment",
+            "todoist.search_labels",
+            "todoist.show_label",
+            "todoist.show_project",
+            "todoist.show_projects",
+            "todoist.show_sections",
+            "todoist.show_task",
+            "todoist.show_task_comments",
+            "todoist.show_tasks",
+            "todoist.update_task"
+          ]
+        }
+      },
+      "union": {
+        "exercised": {
+          "distinct": 178,
+          "declared": {
+            "count": 142,
+            "total": 204,
+            "rate": 0.696078431372549
+          },
+          "byDomain": {
+            "amazon": 22,
+            "file_system": 14,
+            "gmail": 26,
+            "phone": 18,
+            "simple_note": 7,
+            "splitwise": 17,
+            "spotify": 44,
+            "todoist": 17,
+            "venmo": 13
+          },
+          "apis": [
+            "amazon.add_gift_wrapping_to_product",
+            "amazon.add_product_to_cart",
+            "amazon.delete_product_from_cart",
+            "amazon.search_products",
+            "amazon.search_sellers",
+            "amazon.show_account",
+            "amazon.show_addresses",
+            "amazon.show_cart",
+            "amazon.show_orders",
+            "amazon.show_payment_cards",
+            "amazon.show_product",
+            "amazon.show_product_question_answers",
+            "amazon.show_product_questions",
+            "amazon.show_product_reviews",
+            "amazon.show_returns",
+            "amazon.show_seller",
+            "amazon.show_wish_list",
+            "amazon.update_product_question_answer",
+            "amazon.update_product_review",
+            "amazon.write_product_question",
+            "amazon.write_product_question_answer",
+            "amazon.write_product_review",
+            "file_system.compress_directory",
+            "file_system.copy_directory",
+            "file_system.copy_file",
+            "file_system.create_directory",
+            "file_system.create_file",
+            "file_system.delete_directory",
+            "file_system.directory_exists",
+            "file_system.file_exists",
+            "file_system.index",
+            "file_system.move_file",
+            "file_system.show_account",
+            "file_system.show_directory",
+            "file_system.show_file",
+            "file_system.update_file",
+            "gmail.create_draft",
+            "gmail.forward_email_from_thread",
+            "gmail.forward_email_thread",
+            "gmail.label_thread",
+            "gmail.mark_thread_archived",
+            "gmail.mark_thread_not_spam",
+            "gmail.mark_thread_read",
+            "gmail.mark_thread_spam",
+            "gmail.mark_thread_starred",
+            "gmail.mark_thread_unstarred",
+            "gmail.reply_to_email",
+            "gmail.search_users",
+            "gmail.send_email",
+            "gmail.send_email_from_draft",
+            "gmail.show_account",
+            "gmail.show_archived_threads",
+            "gmail.show_category_sizes",
+            "gmail.show_draft",
+            "gmail.show_drafts",
+            "gmail.show_email",
+            "gmail.show_inbox_threads",
+            "gmail.show_outbox_threads",
+            "gmail.show_profile",
+            "gmail.show_spam_threads",
+            "gmail.show_thread",
+            "gmail.update_draft",
+            "phone.add_contact",
+            "phone.create_alarm",
+            "phone.get_current_date_and_time",
+            "phone.search_contacts",
+            "phone.search_text_messages",
+            "phone.search_voice_messages",
+            "phone.send_text_message",
+            "phone.send_voice_message",
+            "phone.show_account",
+            "phone.show_alarm",
+            "phone.show_alarms",
+            "phone.show_contact_relationships",
+            "phone.show_text_message",
+            "phone.show_text_message_window",
+            "phone.show_voice_message",
+            "phone.show_voice_message_window",
+            "phone.update_alarm",
+            "phone.update_contact",
+            "simple_note.add_content_to_note",
+            "simple_note.create_note",
+            "simple_note.index",
+            "simple_note.search_notes",
+            "simple_note.show_account",
+            "simple_note.show_note",
+            "simple_note.update_note",
+            "splitwise.create_group",
+            "splitwise.record_expense",
+            "splitwise.search_users",
+            "splitwise.show_account",
+            "splitwise.show_activity",
+            "splitwise.show_expense",
+            "splitwise.show_group",
+            "splitwise.show_group_balance",
+            "splitwise.show_group_expenses",
+            "splitwise.show_group_payments",
+            "splitwise.show_groups",
+            "splitwise.show_groups_balance",
+            "splitwise.show_no_group_expenses",
+            "splitwise.show_no_group_payments",
+            "splitwise.show_people_balance",
+            "splitwise.show_person_balance",
+            "splitwise.update_expense",
+            "spotify.add_album_to_library",
+            "spotify.add_song_to_playlist",
+            "spotify.add_to_queue",
+            "spotify.clear_song_queue",
+            "spotify.create_playlist",
+            "spotify.follow_artist",
+            "spotify.like_playlist",
+            "spotify.like_song",
+            "spotify.move_song_in_queue",
+            "spotify.play_music",
+            "spotify.remove_song_from_playlist",
+            "spotify.review_album",
+            "spotify.review_playlist",
+            "spotify.search_albums",
+            "spotify.search_artists",
+            "spotify.search_playlists",
+            "spotify.search_songs",
+            "spotify.set_volume",
+            "spotify.show_account",
+            "spotify.show_album",
+            "spotify.show_album_library",
+            "spotify.show_album_privates",
+            "spotify.show_album_review",
+            "spotify.show_album_reviews",
+            "spotify.show_artist",
+            "spotify.show_current_song",
+            "spotify.show_downloaded_songs",
+            "spotify.show_following_artists",
+            "spotify.show_genres",
+            "spotify.show_liked_albums",
+            "spotify.show_liked_playlists",
+            "spotify.show_liked_songs",
+            "spotify.show_playlist",
+            "spotify.show_playlist_library",
+            "spotify.show_playlist_privates",
+            "spotify.show_playlist_reviews",
+            "spotify.show_profile",
+            "spotify.show_recommendations",
+            "spotify.show_song",
+            "spotify.show_song_library",
+            "spotify.show_song_privates",
+            "spotify.show_song_queue",
+            "spotify.show_volume",
+            "spotify.update_playlist_review",
+            "todoist.add_label_to_task",
+            "todoist.create_label",
+            "todoist.create_project",
+            "todoist.create_section",
+            "todoist.create_task",
+            "todoist.post_task_comment",
+            "todoist.search_labels",
+            "todoist.search_users",
+            "todoist.show_account",
+            "todoist.show_label",
+            "todoist.show_project",
+            "todoist.show_projects",
+            "todoist.show_sections",
+            "todoist.show_task",
+            "todoist.show_task_comments",
+            "todoist.show_tasks",
+            "todoist.update_task",
+            "venmo.create_payment_request",
+            "venmo.create_transaction",
+            "venmo.search_friends",
+            "venmo.search_users",
+            "venmo.show_account",
+            "venmo.show_bank_transfer_history",
+            "venmo.show_payment_cards",
+            "venmo.show_received_payment_requests",
+            "venmo.show_sent_payment_requests",
+            "venmo.show_transaction",
+            "venmo.show_transactions",
+            "venmo.show_venmo_balance",
+            "venmo.update_payment_request"
+          ]
+        },
+        "passingEpisodes": {
+          "distinct": 163,
+          "declared": {
+            "count": 136,
+            "total": 204,
+            "rate": 0.6666666666666666
+          },
+          "byDomain": {
+            "amazon": 20,
+            "file_system": 13,
+            "gmail": 24,
+            "phone": 18,
+            "simple_note": 7,
+            "splitwise": 15,
+            "spotify": 37,
+            "todoist": 16,
+            "venmo": 13
+          },
+          "apis": [
+            "amazon.add_gift_wrapping_to_product",
+            "amazon.add_product_to_cart",
+            "amazon.delete_product_from_cart",
+            "amazon.search_products",
+            "amazon.search_sellers",
+            "amazon.show_account",
+            "amazon.show_addresses",
+            "amazon.show_cart",
+            "amazon.show_orders",
+            "amazon.show_payment_cards",
+            "amazon.show_product",
+            "amazon.show_product_question_answers",
+            "amazon.show_product_questions",
+            "amazon.show_product_reviews",
+            "amazon.show_seller",
+            "amazon.show_wish_list",
+            "amazon.update_product_question_answer",
+            "amazon.update_product_review",
+            "amazon.write_product_question",
+            "amazon.write_product_question_answer",
+            "file_system.compress_directory",
+            "file_system.copy_directory",
+            "file_system.copy_file",
+            "file_system.create_directory",
+            "file_system.create_file",
+            "file_system.delete_directory",
+            "file_system.directory_exists",
+            "file_system.file_exists",
+            "file_system.move_file",
+            "file_system.show_account",
+            "file_system.show_directory",
+            "file_system.show_file",
+            "file_system.update_file",
+            "gmail.create_draft",
+            "gmail.label_thread",
+            "gmail.mark_thread_archived",
+            "gmail.mark_thread_not_spam",
+            "gmail.mark_thread_read",
+            "gmail.mark_thread_spam",
+            "gmail.mark_thread_starred",
+            "gmail.mark_thread_unstarred",
+            "gmail.reply_to_email",
+            "gmail.search_users",
+            "gmail.send_email",
+            "gmail.send_email_from_draft",
+            "gmail.show_account",
+            "gmail.show_archived_threads",
+            "gmail.show_category_sizes",
+            "gmail.show_draft",
+            "gmail.show_drafts",
+            "gmail.show_email",
+            "gmail.show_inbox_threads",
+            "gmail.show_outbox_threads",
+            "gmail.show_profile",
+            "gmail.show_spam_threads",
+            "gmail.show_thread",
+            "gmail.update_draft",
+            "phone.add_contact",
+            "phone.create_alarm",
+            "phone.get_current_date_and_time",
+            "phone.search_contacts",
+            "phone.search_text_messages",
+            "phone.search_voice_messages",
+            "phone.send_text_message",
+            "phone.send_voice_message",
+            "phone.show_account",
+            "phone.show_alarm",
+            "phone.show_alarms",
+            "phone.show_contact_relationships",
+            "phone.show_text_message",
+            "phone.show_text_message_window",
+            "phone.show_voice_message",
+            "phone.show_voice_message_window",
+            "phone.update_alarm",
+            "phone.update_contact",
+            "simple_note.add_content_to_note",
+            "simple_note.create_note",
+            "simple_note.index",
+            "simple_note.search_notes",
+            "simple_note.show_account",
+            "simple_note.show_note",
+            "simple_note.update_note",
+            "splitwise.create_group",
+            "splitwise.record_expense",
+            "splitwise.search_users",
+            "splitwise.show_account",
+            "splitwise.show_activity",
+            "splitwise.show_expense",
+            "splitwise.show_group",
+            "splitwise.show_group_balance",
+            "splitwise.show_group_expenses",
+            "splitwise.show_group_payments",
+            "splitwise.show_groups",
+            "splitwise.show_groups_balance",
+            "splitwise.show_no_group_expenses",
+            "splitwise.show_people_balance",
+            "splitwise.update_expense",
+            "spotify.add_album_to_library",
+            "spotify.add_song_to_playlist",
+            "spotify.add_to_queue",
+            "spotify.clear_song_queue",
+            "spotify.create_playlist",
+            "spotify.follow_artist",
+            "spotify.like_playlist",
+            "spotify.like_song",
+            "spotify.play_music",
+            "spotify.remove_song_from_playlist",
+            "spotify.review_playlist",
+            "spotify.search_albums",
+            "spotify.search_artists",
+            "spotify.search_playlists",
+            "spotify.search_songs",
+            "spotify.set_volume",
+            "spotify.show_account",
+            "spotify.show_album",
+            "spotify.show_album_library",
+            "spotify.show_album_privates",
+            "spotify.show_artist",
+            "spotify.show_current_song",
+            "spotify.show_downloaded_songs",
+            "spotify.show_following_artists",
+            "spotify.show_genres",
+            "spotify.show_liked_playlists",
+            "spotify.show_liked_songs",
+            "spotify.show_playlist",
+            "spotify.show_playlist_library",
+            "spotify.show_playlist_privates",
+            "spotify.show_playlist_reviews",
+            "spotify.show_recommendations",
+            "spotify.show_song",
+            "spotify.show_song_library",
+            "spotify.show_song_privates",
+            "spotify.show_song_queue",
+            "spotify.show_volume",
+            "todoist.add_label_to_task",
+            "todoist.create_label",
+            "todoist.create_project",
+            "todoist.create_section",
+            "todoist.create_task",
+            "todoist.post_task_comment",
+            "todoist.search_labels",
+            "todoist.search_users",
+            "todoist.show_label",
+            "todoist.show_project",
+            "todoist.show_projects",
+            "todoist.show_sections",
+            "todoist.show_task",
+            "todoist.show_task_comments",
+            "todoist.show_tasks",
+            "todoist.update_task",
+            "venmo.create_payment_request",
+            "venmo.create_transaction",
+            "venmo.search_friends",
+            "venmo.search_users",
+            "venmo.show_account",
+            "venmo.show_bank_transfer_history",
+            "venmo.show_payment_cards",
+            "venmo.show_received_payment_requests",
+            "venmo.show_sent_payment_requests",
+            "venmo.show_transaction",
+            "venmo.show_transactions",
+            "venmo.show_venmo_balance",
+            "venmo.update_payment_request"
+          ]
+        },
+        "passingApiAssertions": {
+          "distinct": 85,
+          "declared": {
+            "count": 85,
+            "total": 204,
+            "rate": 0.4166666666666667
+          },
+          "byDomain": {
+            "amazon": 13,
+            "file_system": 8,
+            "gmail": 16,
+            "phone": 10,
+            "simple_note": 3,
+            "splitwise": 4,
+            "spotify": 18,
+            "todoist": 9,
+            "venmo": 4
+          },
+          "apis": [
+            "amazon.add_gift_wrapping_to_product",
+            "amazon.add_product_to_cart",
+            "amazon.delete_product_from_cart",
+            "amazon.search_products",
+            "amazon.search_sellers",
+            "amazon.show_product",
+            "amazon.show_product_question_answers",
+            "amazon.show_product_questions",
+            "amazon.update_product_question_answer",
+            "amazon.update_product_review",
+            "amazon.write_product_question",
+            "amazon.write_product_question_answer",
+            "amazon.write_product_review",
+            "file_system.compress_directory",
+            "file_system.copy_directory",
+            "file_system.copy_file",
+            "file_system.create_directory",
+            "file_system.create_file",
+            "file_system.delete_directory",
+            "file_system.move_file",
+            "file_system.update_file",
+            "gmail.create_draft",
+            "gmail.forward_email_thread",
+            "gmail.label_thread",
+            "gmail.mark_thread_archived",
+            "gmail.mark_thread_not_spam",
+            "gmail.mark_thread_spam",
+            "gmail.mark_thread_starred",
+            "gmail.mark_thread_unstarred",
+            "gmail.reply_to_email",
+            "gmail.search_users",
+            "gmail.send_email",
+            "gmail.show_inbox_threads",
+            "gmail.show_outbox_threads",
+            "gmail.show_spam_threads",
+            "gmail.show_thread",
+            "gmail.update_draft",
+            "phone.add_contact",
+            "phone.create_alarm",
+            "phone.get_current_date_and_time",
+            "phone.search_contacts",
+            "phone.search_voice_messages",
+            "phone.send_text_message",
+            "phone.send_voice_message",
+            "phone.show_text_message_window",
+            "phone.update_alarm",
+            "phone.update_contact",
+            "simple_note.add_content_to_note",
+            "simple_note.create_note",
+            "simple_note.update_note",
+            "splitwise.create_group",
+            "splitwise.record_expense",
+            "splitwise.show_group_balance",
+            "splitwise.update_expense",
+            "spotify.add_album_to_library",
+            "spotify.add_song_to_playlist",
+            "spotify.add_to_queue",
+            "spotify.create_playlist",
+            "spotify.like_song",
+            "spotify.move_song_in_queue",
+            "spotify.play_music",
+            "spotify.remove_song_from_playlist",
+            "spotify.review_album",
+            "spotify.review_playlist",
+            "spotify.search_albums",
+            "spotify.search_artists",
+            "spotify.search_songs",
+            "spotify.set_volume",
+            "spotify.show_album",
+            "spotify.show_artist",
+            "spotify.show_playlist",
+            "spotify.show_song_queue",
+            "todoist.add_label_to_task",
+            "todoist.create_label",
+            "todoist.create_project",
+            "todoist.create_section",
+            "todoist.create_task",
+            "todoist.post_task_comment",
+            "todoist.show_projects",
+            "todoist.show_tasks",
+            "todoist.update_task",
+            "venmo.create_payment_request",
+            "venmo.create_transaction",
+            "venmo.show_sent_payment_requests",
+            "venmo.update_payment_request"
+          ]
+        },
+        "passingWorkflows": {
+          "distinct": 90,
+          "declared": {
+            "count": 79,
+            "total": 204,
+            "rate": 0.3872549019607843
+          },
+          "byDomain": {
+            "amazon": 4,
+            "file_system": 12,
+            "gmail": 15,
+            "phone": 16,
+            "simple_note": 6,
+            "splitwise": 0,
+            "spotify": 22,
+            "todoist": 15,
+            "venmo": 0
+          },
+          "apis": [
+            "amazon.search_products",
+            "amazon.show_product_question_answers",
+            "amazon.show_product_questions",
+            "amazon.write_product_question",
+            "file_system.compress_directory",
+            "file_system.copy_directory",
+            "file_system.copy_file",
+            "file_system.create_directory",
+            "file_system.create_file",
+            "file_system.delete_directory",
+            "file_system.directory_exists",
+            "file_system.file_exists",
+            "file_system.move_file",
+            "file_system.show_directory",
+            "file_system.show_file",
+            "file_system.update_file",
+            "gmail.label_thread",
+            "gmail.mark_thread_archived",
+            "gmail.mark_thread_read",
+            "gmail.mark_thread_starred",
+            "gmail.mark_thread_unstarred",
+            "gmail.reply_to_email",
+            "gmail.send_email",
+            "gmail.show_account",
+            "gmail.show_archived_threads",
+            "gmail.show_category_sizes",
+            "gmail.show_drafts",
+            "gmail.show_inbox_threads",
+            "gmail.show_outbox_threads",
+            "gmail.show_spam_threads",
+            "gmail.show_thread",
+            "phone.add_contact",
+            "phone.create_alarm",
+            "phone.get_current_date_and_time",
+            "phone.search_contacts",
+            "phone.search_text_messages",
+            "phone.search_voice_messages",
+            "phone.send_text_message",
+            "phone.send_voice_message",
+            "phone.show_account",
+            "phone.show_alarm",
+            "phone.show_alarms",
+            "phone.show_contact_relationships",
+            "phone.show_text_message",
+            "phone.show_voice_message",
+            "phone.update_alarm",
+            "phone.update_contact",
+            "simple_note.add_content_to_note",
+            "simple_note.create_note",
+            "simple_note.search_notes",
+            "simple_note.show_account",
+            "simple_note.show_note",
+            "simple_note.update_note",
+            "spotify.add_album_to_library",
+            "spotify.add_song_to_playlist",
+            "spotify.create_playlist",
+            "spotify.follow_artist",
+            "spotify.play_music",
+            "spotify.remove_song_from_playlist",
+            "spotify.search_albums",
+            "spotify.search_artists",
+            "spotify.search_playlists",
+            "spotify.search_songs",
+            "spotify.show_account",
+            "spotify.show_album",
+            "spotify.show_album_library",
+            "spotify.show_artist",
+            "spotify.show_current_song",
+            "spotify.show_following_artists",
+            "spotify.show_genres",
+            "spotify.show_playlist",
+            "spotify.show_playlist_library",
+            "spotify.show_recommendations",
+            "spotify.show_song",
+            "spotify.show_song_queue",
+            "todoist.add_label_to_task",
+            "todoist.create_label",
+            "todoist.create_project",
+            "todoist.create_section",
+            "todoist.create_task",
+            "todoist.post_task_comment",
+            "todoist.search_labels",
+            "todoist.show_label",
+            "todoist.show_project",
+            "todoist.show_projects",
+            "todoist.show_sections",
+            "todoist.show_task",
+            "todoist.show_task_comments",
+            "todoist.show_tasks",
+            "todoist.update_task"
+          ]
+        }
+      }
+    }
+  }
+}
