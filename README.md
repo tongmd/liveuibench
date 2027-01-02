@@ -90,4 +90,4 @@ To update the runtime, review the new LiveUIAgent commit, update the submodule p
 
 [BibTeX](citation.bib) · [CITATION.cff](CITATION.cff) · [Paper PDF](https://arxiv.org/pdf/2610.27977).
 
-Code: [Apache-2.0](LICENSE). Paper and figure: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+This repository is licensed under the [Apache License 2.0](LICENSE). The published paper and figure have a [separate license](https://creativecommons.org/licenses/by/4.0/).
